@@ -123,3 +123,21 @@ for (const [label, cs, vs] of [["all regimes", ALL3, ALL3], ["choppy", [0], ALL3
   for (const r of rows.slice(0, label === "all regimes" ? 48 : 8)) console.log(`${r.e[0].padEnd(46)}${pc(r.a.wr).padStart(10)}${pc(r.bb.wr).padStart(11)}${sg(r.a.wr - r.bb.wr).padStart(7)}${pt(r.a.pts - COST).padStart(9)}${pc(r.c9.wr).padStart(11)}${sg(r.c9.wr - r.bb.wr).padStart(7)}${pt(r.c9.pts - COST).padStart(9)}${`${sg(r.d25)} / ${sg(r.d26)}`.padStart(20)}`);
   console.log("");
 }
+
+// ── the full table, every pair x regime (each third of chop and volatility, and "any") x exit x year, for the page ──
+{
+  const fs = await import("node:fs");
+  const R = [["any", ALL3], ...CHOP.map((c, k) => [c, [k]])], V = [["any", ALL3], ...VOL.map((v, k) => [v, [k]])];
+  const rows = [], csv = ["pair,chop,volatility,exit_kind,stop,target,rr,years,trades,win_rate,every_minute_win_rate,edge,net_points_per_trade"];
+  PAIRS.forEach(([f, s], q) => R.forEach(([cl, cs]) => V.forEach(([vl, vs]) => EXITS.forEach((e, k) => {
+    for (const [yl, ps] of [["2025-2026", ALLPS], ["2025", [0, 1]], ["2026", [2, 3]]]) {
+      const a = sum(X[q], k, ps, cs, vs), bb = sum(base, k, ps, cs, vs);
+      const r = { pair: `${f}/${s}`, chop: cl, vol: vl, kind: e[1], stop: e[2], target: +e[3].toFixed(2), rr: e[4], years: yl, n: a.n, wr: a.wr, base: bb.wr, edge: a.wr - bb.wr, net: a.pts - COST };
+      rows.push(r);
+      csv.push([r.pair, cl, vl, e[1], e[2], r.target, `1:${e[4]}`, yl, a.n, a.wr, bb.wr, r.edge, r.net].map((x) => (typeof x === "number" ? (Number.isFinite(x) ? +x.toFixed(4) : "") : x)).join(","));
+    }
+  }))));
+  fs.writeFileSync("research/ema_cross_regimes_table.csv", csv.join("\n") + "\n");
+  fs.writeFileSync("research/ema_cross_regimes_table.json", JSON.stringify(rows));
+  console.log(`wrote research/ema_cross_regimes_table.csv and .json (${rows.length} rows)`);
+}
