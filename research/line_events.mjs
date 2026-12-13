@@ -46,11 +46,17 @@
 // - Standalone entries: the 5m EMA 12 / 13 bounces lose 6-7 points of win rate in 2026 (beyond 99-100 placebo
 //   markets), but only in H1; price keeps going through the line more than chance, like the VWAP touch in
 //   turn_context.mjs. Breaks, retests and fakeouts as entries sit within 1-2 points of any minute.
+// - --adaptive (2026-12-13, "figure out a way to make it an edge"): each idea taken, reversed or switched to its other
+//   side by its last 60 sessions, as confirmed #4 did for VWAP's slope. 2025 + 2026 as the halves: 22 of 1,092 pass
+//   (placebo median 19, 90th pct 28). Frozen (research/line_events_adapt_frozen.txt) and run on unseen NQ 2010-2018:
+//   4 beat 90 the same way, 5 the other way (chance: about 2 each), all about 0.3 points of win rate. Those 4 on
+//   unseen ES 2010-2018: none beats 90 (best 72). Nothing confirmed.
 
 import fs from "node:fs";
 import * as Lab from "./lib_levels.mjs";
 import { resample } from "../src/resample.mjs";
-import { atr, ema, macd } from "../src/indicators.mjs";
+import { atr } from "../src/indicators.mjs";
+import { LINES, EVENTS, MODES, eventsOn } from "./lib_line_events.mjs";
 import { rawOffsets } from "../src/levels.mjs";
 import { loadIndicator, Run } from "../tradovate/mock/runtime.mjs";
 import { loadTools, readIndicator } from "../tradovate/mock/library.mjs";
@@ -59,11 +65,13 @@ const args = process.argv.slice(2), arg = (k, d) => { const i = args.indexOf(k);
 const PLACEBOS = Number(arg("--placebos", 100)), YEAR = Number(arg("--year", 2026)), FILE = arg("--file", "data/mnq_1m_beta.bin");
 const FROM = arg("--from", "") ? Date.parse(arg("--from")) : Date.UTC(YEAR, 0, 1);
 const TO = arg("--to", "") ? Date.parse(arg("--to")) : YEAR === 2026 ? Date.UTC(2026, 9, 31) : Date.UTC(YEAR + 1, 0, 1);
-const H2 = arg("--from", "") ? (FROM + TO) / 2 : Date.UTC(YEAR, 6, 1);
+const H2 = arg("--h2", "") ? Date.parse(arg("--h2")) : arg("--from", "") ? (FROM + TO) / 2 : Date.UTC(YEAR, 6, 1);
+// --adaptive: each idea taken, reversed (signals) or switched to its other side (filters) by its record over the last
+// TRAIL sessions; only sessions from --score-from are scored, the ones before feed the window
+const ADAPT = args.includes("--adaptive"), TRAIL = Number(arg("--trail", 60)), SCORE_FROM = arg("--score-from", "") ? Date.parse(arg("--score-from")) : FROM;
 const OPEN = args.includes("--entry-open"), TAG = arg("--tag", "");
 const ONLY = arg("--only", "") ? arg("--only").split("|").map((s) => s.trim()) : null;
 const MIN = 60000, FLAT = 15 * 60 + 5, FIRST = 8 * 60 + 30, LAST = 14 * 60 + 55, R18 = 0.00064, RECENT = 5;
-const FAKE = 3, RETEST = 10, HOLD = 10, TOUCH = 0.15;
 const t0 = Date.now(), secs = () => ((Date.now() - t0) / 1000).toFixed(0);
 
 // ── the box (as light_check.mjs), plus the fast row on 1-minute bars ──
@@ -86,62 +94,6 @@ const BASES = {
   potM5: (x, i) => pot(x.m5[i - 1], x.m5[i]),
   potF1: (x, i) => pot(x.f1[i - 1], x.f1[i]),
 };
-
-// ── lines and events on one bar series ──
-const LINES = ["EMA 3", "EMA 13", "EMA 12", "EMA 26", "VWAP", "MACD zero", "MACD signal"];
-const EVENTS = ["break", "fakeout", "retest", "bounce"];
-const MODES = ["1m", "5m", "both"];
-function rthVwap(T) {
-  const n = T.close.length, v = new Float64Array(n).fill(NaN); let td = -1, pv = 0, vv = 0;
-  for (let i = 0; i < n; i++) {
-    if (T.tday[i] !== td) { td = T.tday[i]; pv = 0; vv = 0; }
-    const ct = T.ctMin[i]; if (ct < FIRST || ct >= 15 * 60 + 15) continue;
-    const tp = (T.high[i] + T.low[i] + T.close[i]) / 3; pv += tp * T.volume[i]; vv += T.volume[i]; v[i] = vv > 0 ? pv / vv : T.close[i];
-  }
-  return v;
-}
-// events[line][event] = Int8Array(n) of calls on this series' bars
-function eventsOn(T) {
-  const n = T.close.length, C = T.close, H = T.high, L = T.low;
-  const mc = macd(C, 12, 26, 9);
-  const price = { "EMA 3": ema(C, 3), "EMA 13": ema(C, 13), "EMA 12": ema(C, 12), "EMA 26": ema(C, 26), VWAP: rthVwap(T) };
-  const gaps = { "MACD zero": mc.line, "MACD signal": mc.hist };
-  const out = {};
-  for (const ln of LINES) {
-    const ev = Object.fromEntries(EVENTS.map((e) => [e, new Int8Array(n)]));
-    const X = price[ln], G = gaps[ln];
-    // the side of each bar, and whether it touches the line
-    const side = new Int8Array(n), touch = new Uint8Array(n);
-    if (X) {
-      for (let t = 0; t < n; t++) { if (!Number.isFinite(X[t])) continue; side[t] = C[t] > X[t] ? 1 : C[t] < X[t] ? -1 : 0; touch[t] = side[t] === 1 ? (L[t] <= X[t] ? 1 : 0) : side[t] === -1 ? (H[t] >= X[t] ? 1 : 0) : 0; }
-    } else {
-      let sum = 0; const q = [];
-      for (let t = 0; t < n; t++) {
-        const g = G[t]; side[t] = g > 0 ? 1 : g < 0 ? -1 : 0;
-        const avg = q.length >= 50 ? sum / q.length : NaN;
-        if (t > 0 && Number.isFinite(avg) && side[t] && side[t] === side[t - 1] && Math.abs(G[t - 1]) <= TOUCH * avg && Math.abs(g) > Math.abs(G[t - 1])) touch[t] = 1;
-        q.push(Math.abs(g)); sum += Math.abs(g); if (q.length > 100) sum -= q.shift();
-      }
-    }
-    let lastAt = -1e9, lastDir = 0, retested = true, sideStart = 0, td = -1;
-    for (let t = 1; t < n; t++) {
-      // VWAP starts afresh each session: no break from yesterday's line
-      if (ln === "VWAP" && T.tday[t] !== td) { td = T.tday[t]; lastAt = -1e9; lastDir = 0; retested = true; sideStart = t; if (!side[t - 1] || T.tday[t - 1] !== td) continue; }
-      const s = side[t], p = side[t - 1];
-      if (!s) continue;
-      if (p && s !== p) {
-        ev.break[t] = s;
-        if (lastDir === -s && t - lastAt <= FAKE) ev.fakeout[t] = s;
-        lastAt = t; lastDir = s; retested = false; sideStart = t;
-      } else if (s === p && touch[t]) {
-        if (!retested && lastDir === s && t - lastAt <= RETEST) { ev.retest[t] = s; retested = true; }
-        else if (t - sideStart >= HOLD && !touch[t - 1]) ev.bounce[t] = s;
-      }
-    }
-    out[ln] = ev;
-  }
-  return out;
-}
 
 // ── the ideas ──
 const KINDS = []; for (const ln of LINES) for (const ev of EVENTS) for (const md of MODES) KINDS.push({ ln, ev, md, name: `${md} ${ln} ${ev}` });
@@ -191,9 +143,40 @@ function measure(sample) {
   const baseList = {}; for (const [nm, f] of Object.entries(BASES)) { const l = []; for (let i = 31; i < N; i++) if (counted[i]) { const d = f(x, i); if (d) l.push(i, d); } baseList[nm] = l; }
   const cache = new Map();
   const res = (n0, n1, e0, e1, e) => ({ nh: [n0, n1], n: n0 + n1, h1: e0, h2: e1, edge: e });
+  // --adaptive: sessions in order, and which are scored (from SCORE_FROM; the sessions before only feed the trailing window)
+  const dIdx = new Int32Array(N).fill(-1), dHalf = [], dScored = []; { let td = -1, k = -1; for (let i = 0; i < N; i++) if (counted[i]) { if (TD[i] !== td) { td = TD[i]; k++; dHalf.push(half[i]); dScored.push(TS[i] >= SCORE_FROM ? 1 : 0); } dIdx[i] = k; } }
+  const ND = dHalf.length;
   return IDEAS.map((idea) => {
     const key = idea.ev.name; let call = cache.get(key);
     if (!call) { const c = callOf(idea.ev); call = { c, r: recentOf(c) }; cache.set(key, call); if (cache.size > 8) cache.delete(cache.keys().next().value); }
+    if (ADAPT && idea.kind === "signal") {
+      // per session: n, wins and expected wins taking the call, and taking its reverse
+      const F = new Float64Array(ND * 5);
+      for (let i = 0; i < N; i++) { const d = call.c[i]; if (!d || !counted[i]) continue; const k = dIdx[i] * 5, h = half[i], dd = d === 1 ? 0 : 1; F[k]++; F[k + 1] += won(i, d); F[k + 2] += bw[h * 2 + dd] / bn[h * 2 + dd]; F[k + 3] += won(i, -d); F[k + 4] += bw[h * 2 + 1 - dd] / bn[h * 2 + 1 - dd]; }
+      const t = new Float64Array(6); let sn = 0, se = 0;   // trailing sums of n and (wins - expected) for the call
+      for (let k = 0; k < ND; k++) {
+        if (k >= TRAIL) { sn -= F[(k - TRAIL) * 5]; se -= F[(k - TRAIL) * 5 + 1] - F[(k - TRAIL) * 5 + 2]; }
+        const mode = k >= TRAIL && sn >= 30 ? Math.sign(se) : 0, o = k * 5;
+        if (mode && dScored[k] && F[o]) { const h = dHalf[k] * 3; t[h] += F[o]; t[h + 1] += mode > 0 ? F[o + 1] : F[o + 3]; t[h + 2] += mode > 0 ? F[o + 2] : F[o + 4]; }
+        sn += F[o]; se += F[o + 1] - F[o + 2];
+      }
+      const e = (n, w, z) => (n ? (w - z) / n : NaN);
+      return res(t[0], t[3], e(t[0], t[1], t[2]), e(t[3], t[4], t[5]), e(t[0] + t[3], t[1] + t[4], t[2] + t[5]));
+    }
+    if (ADAPT) {
+      // per session: the box signal's n and wins with the filter true, and false; keep the side that won the last TRAIL sessions
+      const l = baseList[idea.base], want = idea.how === "agree" ? 1 : -1, F = new Float64Array(ND * 4);
+      for (let q = 0; q < l.length; q += 2) { const i = l[q], d = l[q + 1], k = dIdx[i] * 4 + (call.r[i] === want * d ? 0 : 2); F[k]++; F[k + 1] += won(i, d); }
+      const t = new Float64Array(8); let tn = 0, tw = 0, un = 0, uw = 0;   // per half: taken n, w, all n, w
+      for (let k = 0; k < ND; k++) {
+        if (k >= TRAIL) { const z = (k - TRAIL) * 4; tn -= F[z]; tw -= F[z + 1]; un -= F[z + 2]; uw -= F[z + 3]; }
+        const mode = k >= TRAIL && tn >= 10 && un >= 10 ? Math.sign(tw / tn - uw / un) : 0, o = k * 4;
+        if (mode && dScored[k]) { const h = dHalf[k] * 4, s = mode > 0 ? 0 : 2; t[h] += F[o + s]; t[h + 1] += F[o + s + 1]; t[h + 2] += F[o] + F[o + 2]; t[h + 3] += F[o + 1] + F[o + 3]; }
+        tn += F[o]; tw += F[o + 1]; un += F[o + 2]; uw += F[o + 3];
+      }
+      const e = (a, b2, c, d2) => (a && c ? b2 / a - d2 / c : NaN);
+      return res(t[0], t[4], e(t[0], t[1], t[2], t[3]), e(t[4], t[5], t[6], t[7]), e(t[0] + t[4], t[1] + t[5], t[2] + t[6], t[3] + t[7]));
+    }
     if (idea.kind === "signal") {
       const t = new Float64Array(6);
       for (let i = 0; i < N; i++) { const d = call.c[i]; if (!d || !counted[i]) continue; const h = half[i], dd = d === 1 ? 0 : 1; t[h * 3]++; t[h * 3 + 1] += won(i, d); t[h * 3 + 2] += bw[h * 2 + dd] / bn[h * 2 + dd]; }

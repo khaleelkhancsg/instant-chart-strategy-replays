@@ -1,0 +1,648 @@
+{
+ "run": "2026-12-13T22:17:30.827Z",
+ "file": "data/nq_1m.bin",
+ "from": 1275868800000,
+ "to": 1546300800000,
+ "open": false,
+ "placebos": 100,
+ "rows": [
+  {
+   "name": "5m EMA 13 bounce: entry",
+   "kind": "signal",
+   "line": "EMA 13",
+   "event": "bounce",
+   "mode": "5m",
+   "base": "",
+   "how": "",
+   "nh": [
+    2000,
+    2149
+   ],
+   "n": 4149,
+   "h1": 0.004755617984269918,
+   "h2": -0.015895672974862902,
+   "edge": -0.005940844843200929,
+   "beatsUp": [
+    25,
+    67,
+    8
+   ],
+   "beatsDn": [
+    75,
+    33,
+    92
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "5m EMA 3 break: flip1 agree",
+   "kind": "filter",
+   "line": "EMA 3",
+   "event": "break",
+   "mode": "5m",
+   "base": "flip1",
+   "how": "agree",
+   "nh": [
+    11675,
+    12361
+   ],
+   "n": 24036,
+   "h1": -0.004503564754859524,
+   "h2": -0.005873439206540765,
+   "edge": -0.005235188046951,
+   "beatsUp": [
+    1,
+    13,
+    5
+   ],
+   "beatsDn": [
+    99,
+    87,
+    95
+   ],
+   "screen": "",
+   "overall": "hurts"
+  },
+  {
+   "name": "1m EMA 3 fakeout: potF1 agree",
+   "kind": "filter",
+   "line": "EMA 3",
+   "event": "fakeout",
+   "mode": "1m",
+   "base": "potF1",
+   "how": "agree",
+   "nh": [
+    71861,
+    70508
+   ],
+   "n": 142369,
+   "h1": 0.0020501894386660835,
+   "h2": -0.0007239432068700813,
+   "edge": 0.0009577140722208943,
+   "beatsUp": [
+    75,
+    85,
+    41
+   ],
+   "beatsDn": [
+    25,
+    15,
+    59
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "both EMA 3 fakeout: potE5 agree",
+   "kind": "filter",
+   "line": "EMA 3",
+   "event": "fakeout",
+   "mode": "both",
+   "base": "potE5",
+   "how": "agree",
+   "nh": [
+    6546,
+    7976
+   ],
+   "n": 14522,
+   "h1": -0.0014090419599926407,
+   "h2": 0.006997105967584294,
+   "edge": 0.003384465970673267,
+   "beatsUp": [
+    86,
+    42,
+    96
+   ],
+   "beatsDn": [
+    14,
+    58,
+    4
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "both EMA 3 retest: potE1 against",
+   "kind": "filter",
+   "line": "EMA 3",
+   "event": "retest",
+   "mode": "both",
+   "base": "potE1",
+   "how": "against",
+   "nh": [
+    23379,
+    43397
+   ],
+   "n": 66776,
+   "h1": 0.006564093827160888,
+   "h2": -0.0034919200652070437,
+   "edge": -0.00021480640810156437,
+   "beatsUp": [
+    46,
+    99,
+    9
+   ],
+   "beatsDn": [
+    54,
+    1,
+    91
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "1m EMA 13 break: potE5 agree",
+   "kind": "filter",
+   "line": "EMA 13",
+   "event": "break",
+   "mode": "1m",
+   "base": "potE5",
+   "how": "agree",
+   "nh": [
+    8905,
+    7811
+   ],
+   "n": 16716,
+   "h1": 0.011308541013901052,
+   "h2": -0.002647608557494241,
+   "edge": 0.004551843000414946,
+   "beatsUp": [
+    92,
+    98,
+    15
+   ],
+   "beatsDn": [
+    8,
+    2,
+    85
+   ],
+   "screen": "",
+   "overall": "helps"
+  },
+  {
+   "name": "1m EMA 13 retest: potE5 against",
+   "kind": "filter",
+   "line": "EMA 13",
+   "event": "retest",
+   "mode": "1m",
+   "base": "potE5",
+   "how": "against",
+   "nh": [
+    7709,
+    8632
+   ],
+   "n": 16341,
+   "h1": 0.002729129140585873,
+   "h2": 0.0017878963182469954,
+   "edge": 0.002303139917014918,
+   "beatsUp": [
+    72,
+    70,
+    60
+   ],
+   "beatsDn": [
+    28,
+    30,
+    40
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "both EMA 12 retest: potF1 agree",
+   "kind": "filter",
+   "line": "EMA 12",
+   "event": "retest",
+   "mode": "both",
+   "base": "potF1",
+   "how": "agree",
+   "nh": [
+    53755,
+    64935
+   ],
+   "n": 118690,
+   "h1": -0.0015327078184384502,
+   "h2": 0.005390384700729556,
+   "edge": 0.0019636147173521246,
+   "beatsUp": [
+    85,
+    28,
+    97
+   ],
+   "beatsDn": [
+    15,
+    72,
+    3
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "1m EMA 12 bounce: potM1 against",
+   "kind": "filter",
+   "line": "EMA 12",
+   "event": "bounce",
+   "mode": "1m",
+   "base": "potM1",
+   "how": "against",
+   "nh": [
+    28862,
+    36956
+   ],
+   "n": 65818,
+   "h1": -0.001071237872929176,
+   "h2": -0.0003192315989632988,
+   "edge": -0.000888393701370338,
+   "beatsUp": [
+    27,
+    37,
+    43
+   ],
+   "beatsDn": [
+    73,
+    63,
+    57
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "both EMA 26 fakeout: potE5 agree",
+   "kind": "filter",
+   "line": "EMA 26",
+   "event": "fakeout",
+   "mode": "both",
+   "base": "potE5",
+   "how": "agree",
+   "nh": [
+    7566,
+    7211
+   ],
+   "n": 14777,
+   "h1": 0.0011351650784775513,
+   "h2": 0.0014948297820600587,
+   "edge": 0.0011803904185985203,
+   "beatsUp": [
+    61,
+    58,
+    64
+   ],
+   "beatsDn": [
+    39,
+    42,
+    36
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "1m EMA 26 bounce: potF1 agree",
+   "kind": "filter",
+   "line": "EMA 26",
+   "event": "bounce",
+   "mode": "1m",
+   "base": "potF1",
+   "how": "agree",
+   "nh": [
+    38874,
+    44593
+   ],
+   "n": 83467,
+   "h1": -0.0023419735577600576,
+   "h2": 0.002467736811382848,
+   "edge": 0.00007486858258859419,
+   "beatsUp": [
+    48,
+    12,
+    88
+   ],
+   "beatsDn": [
+    52,
+    88,
+    12
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "5m EMA 26 bounce: potM1 against",
+   "kind": "filter",
+   "line": "EMA 26",
+   "event": "bounce",
+   "mode": "5m",
+   "base": "potM1",
+   "how": "against",
+   "nh": [
+    25215,
+    29893
+   ],
+   "n": 55108,
+   "h1": 0.00008445764543613121,
+   "h2": 0.00540822709703398,
+   "edge": 0.0029596558631702075,
+   "beatsUp": [
+    96,
+    51,
+    100
+   ],
+   "beatsDn": [
+    4,
+    49,
+    0
+   ],
+   "screen": "",
+   "overall": "helps"
+  },
+  {
+   "name": "1m VWAP break: potM1 agree",
+   "kind": "filter",
+   "line": "VWAP",
+   "event": "break",
+   "mode": "1m",
+   "base": "potM1",
+   "how": "agree",
+   "nh": [
+    27939,
+    34355
+   ],
+   "n": 62294,
+   "h1": 0.0033524126009993327,
+   "h2": 0.002206538681038983,
+   "edge": 0.00253951558435056,
+   "beatsUp": [
+    98,
+    97,
+    84
+   ],
+   "beatsDn": [
+    2,
+    3,
+    16
+   ],
+   "screen": "",
+   "overall": "helps"
+  },
+  {
+   "name": "both VWAP retest: potM1 against",
+   "kind": "filter",
+   "line": "VWAP",
+   "event": "retest",
+   "mode": "both",
+   "base": "potM1",
+   "how": "against",
+   "nh": [
+    31002,
+    43817
+   ],
+   "n": 74819,
+   "h1": -0.005457550944994283,
+   "h2": -0.00009491815239853763,
+   "edge": -0.0026976831906944665,
+   "beatsUp": [
+    7,
+    1,
+    44
+   ],
+   "beatsDn": [
+    93,
+    99,
+    56
+   ],
+   "screen": "",
+   "overall": "hurts"
+  },
+  {
+   "name": "1m VWAP bounce: potE1 against",
+   "kind": "filter",
+   "line": "VWAP",
+   "event": "bounce",
+   "mode": "1m",
+   "base": "potE1",
+   "how": "against",
+   "nh": [
+    39961,
+    44915
+   ],
+   "n": 84876,
+   "h1": -0.0015708951890718303,
+   "h2": -0.003821785052198712,
+   "edge": -0.00278015317690955,
+   "beatsUp": [
+    6,
+    42,
+    5
+   ],
+   "beatsDn": [
+    94,
+    58,
+    95
+   ],
+   "screen": "",
+   "overall": "hurts"
+  },
+  {
+   "name": "5m VWAP bounce: potE1 against",
+   "kind": "filter",
+   "line": "VWAP",
+   "event": "bounce",
+   "mode": "5m",
+   "base": "potE1",
+   "how": "against",
+   "nh": [
+    13293,
+    37276
+   ],
+   "n": 50569,
+   "h1": 0.002998390831413511,
+   "h2": 0.0019379603194279449,
+   "edge": 0.0018142074439744804,
+   "beatsUp": [
+    84,
+    85,
+    72
+   ],
+   "beatsDn": [
+    16,
+    15,
+    28
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "5m VWAP bounce: potM1 agree",
+   "kind": "filter",
+   "line": "VWAP",
+   "event": "bounce",
+   "mode": "5m",
+   "base": "potM1",
+   "how": "agree",
+   "nh": [
+    36119,
+    33391
+   ],
+   "n": 69510,
+   "h1": -0.0032636966512095134,
+   "h2": -0.0015278423475678649,
+   "edge": -0.002194679604822891,
+   "beatsUp": [
+    9,
+    10,
+    28
+   ],
+   "beatsDn": [
+    91,
+    90,
+    72
+   ],
+   "screen": "",
+   "overall": "hurts"
+  },
+  {
+   "name": "both MACD zero break: potF1 against",
+   "kind": "filter",
+   "line": "MACD zero",
+   "event": "break",
+   "mode": "both",
+   "base": "potF1",
+   "how": "against",
+   "nh": [
+    81675,
+    67974
+   ],
+   "n": 149649,
+   "h1": -0.0006431309359354875,
+   "h2": -0.0004878847207224757,
+   "edge": 0.0001614245414935378,
+   "beatsUp": [
+    56,
+    39,
+    45
+   ],
+   "beatsDn": [
+    44,
+    61,
+    55
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "5m MACD zero fakeout: potF1 against",
+   "kind": "filter",
+   "line": "MACD zero",
+   "event": "fakeout",
+   "mode": "5m",
+   "base": "potF1",
+   "how": "against",
+   "nh": [
+    72306,
+    55006
+   ],
+   "n": 127312,
+   "h1": -0.0017788047812298258,
+   "h2": 0.0005571059965035485,
+   "edge": 0.0002093570708264214,
+   "beatsUp": [
+    61,
+    17,
+    66
+   ],
+   "beatsDn": [
+    39,
+    83,
+    34
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "1m MACD zero retest: flip1 against",
+   "kind": "filter",
+   "line": "MACD zero",
+   "event": "retest",
+   "mode": "1m",
+   "base": "flip1",
+   "how": "against",
+   "nh": [
+    8235,
+    11928
+   ],
+   "n": 20163,
+   "h1": 0.0016064607408506903,
+   "h2": -0.0014403606771165034,
+   "edge": 0.00044502223327413937,
+   "beatsUp": [
+    52,
+    70,
+    40
+   ],
+   "beatsDn": [
+    48,
+    30,
+    60
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "1m MACD zero bounce: potF1 against",
+   "kind": "filter",
+   "line": "MACD zero",
+   "event": "bounce",
+   "mode": "1m",
+   "base": "potF1",
+   "how": "against",
+   "nh": [
+    74652,
+    89081
+   ],
+   "n": 163733,
+   "h1": 0.0011255640856712157,
+   "h2": 0.004204312444507641,
+   "edge": 0.0025386912929129535,
+   "beatsUp": [
+    95,
+    64,
+    98
+   ],
+   "beatsDn": [
+    5,
+    36,
+    2
+   ],
+   "screen": "",
+   "overall": "helps"
+  },
+  {
+   "name": "1m MACD signal retest: flip1 against",
+   "kind": "filter",
+   "line": "MACD signal",
+   "event": "retest",
+   "mode": "1m",
+   "base": "flip1",
+   "how": "against",
+   "nh": [
+    6837,
+    11323
+   ],
+   "n": 18160,
+   "h1": 0.00411105448661131,
+   "h2": 0.0007080504111564578,
+   "edge": 0.0028871266642727655,
+   "beatsUp": [
+    90,
+    88,
+    58
+   ],
+   "beatsDn": [
+    10,
+    12,
+    42
+   ],
+   "screen": "",
+   "overall": "helps"
+  }
+ ]
+}

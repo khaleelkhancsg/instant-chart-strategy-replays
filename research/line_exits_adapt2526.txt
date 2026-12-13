@@ -1,0 +1,28 @@
+line exits, data/mnq_1m_beta.bin 2024-09-01 to 2026-10-31, 100 placebo markets, 360 strategies; 108s
+net points a trade after 1.25 points of costs (placebo median beside it); [x/y/z] = placebo markets beaten overall / H1 / H2
+
+screen passes: 1 of 360
+  adaptive 5m EMA 13 bounce, stop 0.25 ATR past, 1:3 n    653  net  -5.58 (placebo -1.16)  won 46.2%  halves -5.12 / -6.05  up [2/6/10] down [98/94/90]  SCREEN: worse  overall: worse
+
+profitable after costs in both halves: 5
+  adaptive 5m EMA 13 retest, stop 0.25 ATR past, 1:3 n   2671  net  +0.27 (placebo -1.54)  won 63.1%  halves +0.29 / +0.25  up [96/93/87] down [4/7/13]  overall: better
+  adaptive 1m EMA 26 break, stop 0.5 ATR past, 1:3 n    633  net  +1.21 (placebo -1.52)  won 77.9%  halves +0.03 / +2.11  up [88/46/72] down [0/2/0]
+  adaptive 5m VWAP bounce, stop 0.25 ATR past, 1:2 n    392  net  +2.68 (placebo -1.89)  won 48.0%  halves +0.09 / +4.83  up [97/75/96] down [3/25/4]  overall: better
+  adaptive 5m VWAP bounce, stop 0.5 ATR past, 1:1  n    371  net  +0.70 (placebo -1.43)  won 48.5%  halves +0.99 / +0.45  up [86/84/78] down [14/16/22]
+  adaptive 5m VWAP bounce, stop 0.5 ATR past, 1:2  n    387  net  +4.74 (placebo -1.86)  won 47.5%  halves +1.69 / +7.15  up [99/87/99] down [1/13/1]  overall: better
+
+best net (n 200+):
+  adaptive 5m VWAP bounce, stop 0.5 ATR past, 1:2  n    387  net  +4.74 (placebo -1.86)  won 47.5%  halves +1.69 / +7.15  up [99/87/99] down [1/13/1]  overall: better
+  adaptive 5m VWAP bounce, stop 0.5 ATR past, 1:3  n    396  net  +3.40 (placebo -2.01)  won 50.3%  halves -1.85 / +8.24  up [100/53/100] down [0/47/0]  overall: better
+  adaptive 5m VWAP bounce, stop 0.25 ATR past, 1:2 n    392  net  +2.68 (placebo -1.89)  won 48.0%  halves +0.09 / +4.83  up [97/75/96] down [3/25/4]  overall: better
+  adaptive both VWAP fakeout, stop 0.5 ATR past, 1:1 n    534  net  +1.39 (placebo -1.50)  won 53.6%  halves -0.84 / +3.94  up [100/64/99] down [0/36/1]  overall: better
+  adaptive 1m EMA 26 break, stop 0.5 ATR past, 1:3 n    633  net  +1.21 (placebo -1.52)  won 77.9%  halves +0.03 / +2.11  up [88/46/72] down [0/2/0]
+  adaptive 5m VWAP bounce, stop 0.25 ATR past, 1:3 n    440  net  +0.96 (placebo -1.31)  won 46.6%  halves -4.13 / +6.24  up [84/22/97] down [16/78/3]
+  adaptive both EMA 13 break, stop 0.5 ATR past, 1:1 n   1310  net  +0.74 (placebo -1.41)  won 52.8%  halves -0.88 / +1.38  up [100/77/96] down [0/19/0]  overall: better
+  adaptive 5m VWAP bounce, stop 0.5 ATR past, 1:1  n    371  net  +0.70 (placebo -1.43)  won 48.5%  halves +0.99 / +0.45  up [86/84/78] down [14/16/22]
+  adaptive 1m VWAP retest, stop 0.25 ATR past, 1:2 n    747  net  +0.63 (placebo -1.73)  won 62.0%  halves -4.79 / +1.37  up [99/15/99] down [1/84/1]  overall: better
+  adaptive 5m VWAP retest, stop 0.5 ATR past, 1:1  n    941  net  +0.60 (placebo -1.41)  won 51.9%  halves -0.30 / +1.55  up [93/72/94] down [7/28/6]  overall: better
+  adaptive both EMA 26 break, stop 0.5 ATR past, 1:3 n   2307  net  +0.53 (placebo -1.34)  won 68.7%  halves -2.86 / +2.78  up [93/20/100] down [7/80/0]  overall: better
+  adaptive 1m EMA 13 bounce, stop 0.25 ATR past, 1:3 n   1371  net  +0.49 (placebo -1.49)  won 45.8%  halves -2.82 / +0.67  up [100/33/95] down [0/63/3]  overall: better
+
+screen passes on each placebo market (against the other 99): median 3, 90th pct 7; the real market: 1

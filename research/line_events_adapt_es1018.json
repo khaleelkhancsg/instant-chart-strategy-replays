@@ -1,0 +1,126 @@
+{
+ "run": "2026-12-13T22:42:31.962Z",
+ "file": "data/es_1m.bin",
+ "from": 1275868800000,
+ "to": 1546300800000,
+ "open": false,
+ "placebos": 100,
+ "rows": [
+  {
+   "name": "1m VWAP break: potM1 agree",
+   "kind": "filter",
+   "line": "VWAP",
+   "event": "break",
+   "mode": "1m",
+   "base": "potM1",
+   "how": "agree",
+   "nh": [
+    35976,
+    51258
+   ],
+   "n": 87234,
+   "h1": -0.0006630438930277927,
+   "h2": -0.00036611290267912766,
+   "edge": -0.00019721276515871633,
+   "beatsUp": [
+    48,
+    48,
+    43
+   ],
+   "beatsDn": [
+    52,
+    52,
+    57
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "both VWAP retest: potM1 against",
+   "kind": "filter",
+   "line": "VWAP",
+   "event": "retest",
+   "mode": "both",
+   "base": "potM1",
+   "how": "against",
+   "nh": [
+    41071,
+    22715
+   ],
+   "n": 63786,
+   "h1": 0.0027897502067258384,
+   "h2": -0.006020138490558824,
+   "edge": -0.0010164510356250878,
+   "beatsUp": [
+    37,
+    86,
+    0
+   ],
+   "beatsDn": [
+    63,
+    14,
+    100
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "1m MACD zero bounce: potF1 against",
+   "kind": "filter",
+   "line": "MACD zero",
+   "event": "bounce",
+   "mode": "1m",
+   "base": "potF1",
+   "how": "against",
+   "nh": [
+    55842,
+    65181
+   ],
+   "n": 121023,
+   "h1": -0.0014710104235086119,
+   "h2": 0.0028970742879702027,
+   "edge": 0.0007947861396360167,
+   "beatsUp": [
+    71,
+    30,
+    94
+   ],
+   "beatsDn": [
+    29,
+    70,
+    6
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "1m MACD signal retest: flip1 against",
+   "kind": "filter",
+   "line": "MACD signal",
+   "event": "retest",
+   "mode": "1m",
+   "base": "flip1",
+   "how": "against",
+   "nh": [
+    10461,
+    12838
+   ],
+   "n": 23299,
+   "h1": 0.006968265713058919,
+   "h2": -0.004224745921139805,
+   "edge": 0.0011694016362409076,
+   "beatsUp": [
+    72,
+    99,
+    11
+   ],
+   "beatsDn": [
+    28,
+    1,
+    89
+   ],
+   "screen": "",
+   "overall": ""
+  }
+ ]
+}

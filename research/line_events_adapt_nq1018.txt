@@ -1,0 +1,25 @@
+line events, data/nq_1m.bin 2010-06-07 to 2019-01-01, 100 placebo markets, 22 ideas; 1522s
+edge in points of win rate (signals: over every minute the same way; filters: the box signal with the filter less without). [x/y/z] = placebo markets beaten overall / H1 / H2
+
+  5m EMA 13 bounce: entry                        n   4149 (2000/2149)  edge  -0.6  halves +0.5 / -1.6  up [25/67/8] down [75/33/92]
+  5m EMA 3 break: flip1 agree                    n  24036 (11675/12361)  edge  -0.5  halves -0.5 / -0.6  up [1/13/5] down [99/87/95]  overall: hurts
+  1m EMA 3 fakeout: potF1 agree                  n 142369 (71861/70508)  edge  +0.1  halves +0.2 / -0.1  up [75/85/41] down [25/15/59]
+  both EMA 3 fakeout: potE5 agree                n  14522 (6546/7976)  edge  +0.3  halves -0.1 / +0.7  up [86/42/96] down [14/58/4]
+  both EMA 3 retest: potE1 against               n  66776 (23379/43397)  edge  -0.0  halves +0.7 / -0.3  up [46/99/9] down [54/1/91]
+  1m EMA 13 break: potE5 agree                   n  16716 (8905/7811)  edge  +0.5  halves +1.1 / -0.3  up [92/98/15] down [8/2/85]  overall: helps
+  1m EMA 13 retest: potE5 against                n  16341 (7709/8632)  edge  +0.2  halves +0.3 / +0.2  up [72/70/60] down [28/30/40]
+  both EMA 12 retest: potF1 agree                n 118690 (53755/64935)  edge  +0.2  halves -0.2 / +0.5  up [85/28/97] down [15/72/3]
+  1m EMA 12 bounce: potM1 against                n  65818 (28862/36956)  edge  -0.1  halves -0.1 / -0.0  up [27/37/43] down [73/63/57]
+  both EMA 26 fakeout: potE5 agree               n  14777 (7566/7211)  edge  +0.1  halves +0.1 / +0.1  up [61/58/64] down [39/42/36]
+  1m EMA 26 bounce: potF1 agree                  n  83467 (38874/44593)  edge  +0.0  halves -0.2 / +0.2  up [48/12/88] down [52/88/12]
+  5m EMA 26 bounce: potM1 against                n  55108 (25215/29893)  edge  +0.3  halves +0.0 / +0.5  up [96/51/100] down [4/49/0]  overall: helps
+  1m VWAP break: potM1 agree                     n  62294 (27939/34355)  edge  +0.3  halves +0.3 / +0.2  up [98/97/84] down [2/3/16]  overall: helps
+  both VWAP retest: potM1 against                n  74819 (31002/43817)  edge  -0.3  halves -0.5 / -0.0  up [7/1/44] down [93/99/56]  overall: hurts
+  1m VWAP bounce: potE1 against                  n  84876 (39961/44915)  edge  -0.3  halves -0.2 / -0.4  up [6/42/5] down [94/58/95]  overall: hurts
+  5m VWAP bounce: potE1 against                  n  50569 (13293/37276)  edge  +0.2  halves +0.3 / +0.2  up [84/85/72] down [16/15/28]
+  5m VWAP bounce: potM1 agree                    n  69510 (36119/33391)  edge  -0.2  halves -0.3 / -0.2  up [9/10/28] down [91/90/72]  overall: hurts
+  both MACD zero break: potF1 against            n 149649 (81675/67974)  edge  +0.0  halves -0.1 / -0.0  up [56/39/45] down [44/61/55]
+  5m MACD zero fakeout: potF1 against            n 127312 (72306/55006)  edge  +0.0  halves -0.2 / +0.1  up [61/17/66] down [39/83/34]
+  1m MACD zero retest: flip1 against             n  20163 (8235/11928)  edge  +0.0  halves +0.2 / -0.1  up [52/70/40] down [48/30/60]
+  1m MACD zero bounce: potF1 against             n 163733 (74652/89081)  edge  +0.3  halves +0.1 / +0.4  up [95/64/98] down [5/36/2]  overall: helps
+  1m MACD signal retest: flip1 against           n  18160 (6837/11323)  edge  +0.3  halves +0.4 / +0.1  up [90/88/58] down [10/12/42]  overall: helps

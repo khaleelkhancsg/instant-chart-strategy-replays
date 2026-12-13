@@ -1,0 +1,7 @@
+line events, data/es_1m.bin 2010-06-07 to 2019-01-01, 100 placebo markets, 4 ideas; 1485s
+edge in points of win rate (signals: over every minute the same way; filters: the box signal with the filter less without). [x/y/z] = placebo markets beaten overall / H1 / H2
+
+  1m VWAP break: potM1 agree                     n  87234 (35976/51258)  edge  -0.0  halves -0.1 / -0.0  up [48/48/43] down [52/52/57]
+  both VWAP retest: potM1 against                n  63786 (41071/22715)  edge  -0.1  halves +0.3 / -0.6  up [37/86/0] down [63/14/100]
+  1m MACD zero bounce: potF1 against             n 121023 (55842/65181)  edge  +0.1  halves -0.1 / +0.3  up [71/30/94] down [29/70/6]
+  1m MACD signal retest: flip1 against           n  23299 (10461/12838)  edge  +0.1  halves +0.7 / -0.4  up [72/99/11] down [28/1/89]

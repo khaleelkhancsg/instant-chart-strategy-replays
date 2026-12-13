@@ -1,0 +1,534 @@
+{
+ "run": "2026-12-13T21:54:54.390Z",
+ "file": "data/mnq_1m_beta.bin",
+ "from": 1767225600000,
+ "to": 1793404800000,
+ "placebos": 100,
+ "rows": [
+  {
+   "name": "fade both EMA 3 retest, stop 0.5 ATR past, 1:1",
+   "nh": [
+    1777,
+    1118
+   ],
+   "n": 2895,
+   "h1": -0.38413056476047175,
+   "h2": -0.32995300607381034,
+   "edge": -0.3632081085906316,
+   "win": 0.5136442141623488,
+   "placeboMedian": -1.5264796468084842,
+   "beatsUp": [
+    100,
+    95,
+    96
+   ],
+   "beatsDn": [
+    0,
+    5,
+    4
+   ],
+   "screen": "better",
+   "overall": "better"
+  },
+  {
+   "name": "fade both EMA 3 retest, stop 0.5 ATR past, 1:2",
+   "nh": [
+    1776,
+    1118
+   ],
+   "n": 2894,
+   "h1": 0.3640903287460308,
+   "h2": -0.000007218848746521931,
+   "edge": 0.2234334323358853,
+   "win": 0.6776088458880443,
+   "placeboMedian": -1.3685894454066494,
+   "beatsUp": [
+    100,
+    98,
+    94
+   ],
+   "beatsDn": [
+    0,
+    2,
+    6
+   ],
+   "screen": "better",
+   "overall": "better"
+  },
+  {
+   "name": "fade both EMA 3 retest, stop 0.5 ATR past, 1:3",
+   "nh": [
+    1775,
+    1118
+   ],
+   "n": 2893,
+   "h1": 0.8171486218546417,
+   "h2": 0.1352921574675072,
+   "edge": 0.5536451558384591,
+   "win": 0.761838921534739,
+   "placeboMedian": -1.2660025225842315,
+   "beatsUp": [
+    99,
+    98,
+    89
+   ],
+   "beatsDn": [
+    1,
+    2,
+    11
+   ],
+   "screen": "",
+   "overall": "better"
+  },
+  {
+   "name": "fade 1m EMA 13 break, stop 0.5 ATR past, 1:1",
+   "nh": [
+    8083,
+    5666
+   ],
+   "n": 13749,
+   "h1": -1.0328063527931401,
+   "h2": -1.0670023434984293,
+   "edge": -1.046898612836501,
+   "win": 0.4941450287293621,
+   "placeboMedian": -1.4545806356166464,
+   "beatsUp": [
+    99,
+    98,
+    90
+   ],
+   "beatsDn": [
+    1,
+    2,
+    10
+   ],
+   "screen": "better",
+   "overall": "better"
+  },
+  {
+   "name": "fade both EMA 13 break, stop 0.25 ATR past, 1:2",
+   "nh": [
+    1364,
+    988
+   ],
+   "n": 2352,
+   "h1": 0.022571681850443802,
+   "h2": 0.9371383129313184,
+   "edge": 0.4067518823214915,
+   "win": 0.6585884353741497,
+   "placeboMedian": -1.4104838694217168,
+   "beatsUp": [
+    98,
+    97,
+    99
+   ],
+   "beatsDn": [
+    2,
+    3,
+    1
+   ],
+   "screen": "better",
+   "overall": "better"
+  },
+  {
+   "name": "fade both EMA 13 break, stop 0.25 ATR past, 1:3",
+   "nh": [
+    1364,
+    988
+   ],
+   "n": 2352,
+   "h1": 1.128349336327095,
+   "h2": 1.0189308127035857,
+   "edge": 1.08238611296824,
+   "win": 0.7491496598639455,
+   "placeboMedian": -1.3169102620030586,
+   "beatsUp": [
+    98,
+    99,
+    96
+   ],
+   "beatsDn": [
+    2,
+    1,
+    4
+   ],
+   "screen": "better",
+   "overall": "better"
+  },
+  {
+   "name": "fade both EMA 13 break, stop 0.5 ATR past, 1:2",
+   "nh": [
+    1364,
+    987
+   ],
+   "n": 2351,
+   "h1": 0.7982019594480929,
+   "h2": 1.859725757239956,
+   "edge": 1.2438523160710486,
+   "win": 0.679710761378137,
+   "placeboMedian": -1.2297171896048533,
+   "beatsUp": [
+    100,
+    96,
+    100
+   ],
+   "beatsDn": [
+    0,
+    4,
+    0
+   ],
+   "screen": "better",
+   "overall": "better"
+  },
+  {
+   "name": "fade both EMA 13 break, stop 0.5 ATR past, 1:3",
+   "nh": [
+    1364,
+    987
+   ],
+   "n": 2351,
+   "h1": 0.9768785404503486,
+   "h2": 2.41024710919349,
+   "edge": 1.5786372717772226,
+   "win": 0.754572522330923,
+   "placeboMedian": -1.1683472077032186,
+   "beatsUp": [
+    99,
+    96,
+    97
+   ],
+   "beatsDn": [
+    1,
+    4,
+    3
+   ],
+   "screen": "better",
+   "overall": "better"
+  },
+  {
+   "name": "fade 1m EMA 12 break, stop 0.5 ATR past, 1:1",
+   "nh": [
+    8365,
+    5912
+   ],
+   "n": 14277,
+   "h1": -1.1387562873265678,
+   "h2": -1.0370301039966645,
+   "edge": -1.0966322279410956,
+   "win": 0.4931708342088674,
+   "placeboMedian": -1.4491395564280674,
+   "beatsUp": [
+    100,
+    96,
+    98
+   ],
+   "beatsDn": [
+    0,
+    4,
+    2
+   ],
+   "screen": "better",
+   "overall": "better"
+  },
+  {
+   "name": "fade 5m EMA 12 break, stop 0.25 ATR past, 1:3",
+   "nh": [
+    1699,
+    1228
+   ],
+   "n": 2927,
+   "h1": 0.4900908108577108,
+   "h2": 0.7886274087859212,
+   "edge": 0.615339509954343,
+   "win": 0.7451315339938503,
+   "placeboMedian": -1.2439397231327374,
+   "beatsUp": [
+    98,
+    97,
+    95
+   ],
+   "beatsDn": [
+    2,
+    3,
+    5
+   ],
+   "screen": "better",
+   "overall": "better"
+  },
+  {
+   "name": "fade 5m EMA 12 break, stop 0.5 ATR past, 1:3",
+   "nh": [
+    1698,
+    1228
+   ],
+   "n": 2926,
+   "h1": 0.9106297699458537,
+   "h2": 1.623264609511053,
+   "edge": 1.209712334192629,
+   "win": 0.7515379357484621,
+   "placeboMedian": -1.183009877194312,
+   "beatsUp": [
+    100,
+    97,
+    98
+   ],
+   "beatsDn": [
+    0,
+    3,
+    2
+   ],
+   "screen": "better",
+   "overall": "better"
+  },
+  {
+   "name": "fade both EMA 12 break, stop 0.25 ATR past, 1:3",
+   "nh": [
+    1436,
+    1038
+   ],
+   "n": 2474,
+   "h1": 1.0780369245549715,
+   "h2": 0.9910831069269194,
+   "edge": 1.041554279972143,
+   "win": 0.7526273241713823,
+   "placeboMedian": -1.2405965273118127,
+   "beatsUp": [
+    98,
+    98,
+    98
+   ],
+   "beatsDn": [
+    2,
+    2,
+    2
+   ],
+   "screen": "better",
+   "overall": "better"
+  },
+  {
+   "name": "fade both EMA 12 break, stop 0.5 ATR past, 1:2",
+   "nh": [
+    1436,
+    1038
+   ],
+   "n": 2474,
+   "h1": 0.7024520685933838,
+   "h2": 1.5841787432002061,
+   "edge": 1.0723923629514605,
+   "win": 0.6798706548100243,
+   "placeboMedian": -1.110951321607556,
+   "beatsUp": [
+    100,
+    93,
+    99
+   ],
+   "beatsDn": [
+    0,
+    7,
+    1
+   ],
+   "screen": "better",
+   "overall": "better"
+  },
+  {
+   "name": "fade both EMA 12 break, stop 0.5 ATR past, 1:3",
+   "nh": [
+    1436,
+    1038
+   ],
+   "n": 2474,
+   "h1": 0.9477523983354265,
+   "h2": 1.735959895676859,
+   "edge": 1.2784554631051948,
+   "win": 0.7506063055780113,
+   "placeboMedian": -1.0832078795175042,
+   "beatsUp": [
+    100,
+    93,
+    98
+   ],
+   "beatsDn": [
+    0,
+    7,
+    2
+   ],
+   "screen": "better",
+   "overall": "better"
+  },
+  {
+   "name": "fade 5m EMA 12 fakeout, stop 0.5 ATR past, 1:2",
+   "nh": [
+    945,
+    687
+   ],
+   "n": 1632,
+   "h1": 1.1694421979135543,
+   "h2": 0.7333841865859697,
+   "edge": 0.9858810129980821,
+   "win": 0.6862745098039216,
+   "placeboMedian": -1.0791547856939203,
+   "beatsUp": [
+    95,
+    95,
+    92
+   ],
+   "beatsDn": [
+    5,
+    5,
+    8
+   ],
+   "screen": "better",
+   "overall": "better"
+  },
+  {
+   "name": "fade 5m EMA 12 fakeout, stop 0.5 ATR past, 1:3",
+   "nh": [
+    944,
+    687
+   ],
+   "n": 1631,
+   "h1": 1.3430550678103634,
+   "h2": 1.5617042490537316,
+   "edge": 1.4351531594806235,
+   "win": 0.756591048436542,
+   "placeboMedian": -1.0383404597769226,
+   "beatsUp": [
+    98,
+    91,
+    97
+   ],
+   "beatsDn": [
+    2,
+    9,
+    3
+   ],
+   "screen": "better",
+   "overall": "better"
+  },
+  {
+   "name": "fade both EMA 26 break, stop 0.25 ATR past, 1:2",
+   "nh": [
+    819,
+    601
+   ],
+   "n": 1420,
+   "h1": 1.586927188197737,
+   "h2": 1.0755069800779802,
+   "edge": 1.370473987437192,
+   "win": 0.6732394366197183,
+   "placeboMedian": -1.2430938410444863,
+   "beatsUp": [
+    99,
+    100,
+    96
+   ],
+   "beatsDn": [
+    1,
+    0,
+    4
+   ],
+   "screen": "better",
+   "overall": "better"
+  },
+  {
+   "name": "fade both EMA 26 break, stop 0.25 ATR past, 1:3",
+   "nh": [
+    819,
+    601
+   ],
+   "n": 1420,
+   "h1": 0.9843550783501357,
+   "h2": 2.030547045555646,
+   "edge": 1.4271447771462706,
+   "win": 0.7570422535211268,
+   "placeboMedian": -0.8854907750621684,
+   "beatsUp": [
+    99,
+    93,
+    95
+   ],
+   "beatsDn": [
+    1,
+    7,
+    5
+   ],
+   "screen": "better",
+   "overall": "better"
+  },
+  {
+   "name": "fade both EMA 26 break, stop 0.5 ATR past, 1:2",
+   "nh": [
+    819,
+    601
+   ],
+   "n": 1420,
+   "h1": 1.676549565121944,
+   "h2": 2.4387440832328497,
+   "edge": 1.9991403435618413,
+   "win": 0.6943661971830986,
+   "placeboMedian": -0.9621761389890232,
+   "beatsUp": [
+    100,
+    100,
+    95
+   ],
+   "beatsDn": [
+    0,
+    0,
+    5
+   ],
+   "screen": "better",
+   "overall": "better"
+  },
+  {
+   "name": "fade both EMA 26 break, stop 0.5 ATR past, 1:3",
+   "nh": [
+    819,
+    601
+   ],
+   "n": 1420,
+   "h1": 2.825304235314919,
+   "h2": 2.782829970820868,
+   "edge": 2.8073274515396203,
+   "win": 0.7683098591549296,
+   "placeboMedian": -0.8518239091898597,
+   "beatsUp": [
+    100,
+    99,
+    95
+   ],
+   "beatsDn": [
+    0,
+    1,
+    5
+   ],
+   "screen": "better",
+   "overall": "better"
+  },
+  {
+   "name": "fade 5m EMA 26 fakeout, stop 0.25 ATR past, 1:3",
+   "nh": [
+    589,
+    469
+   ],
+   "n": 1058,
+   "h1": 1.3107398713940979,
+   "h2": 2.254978299382883,
+   "edge": 1.729310592307841,
+   "win": 0.7703213610586012,
+   "placeboMedian": -1.2850189822699056,
+   "beatsUp": [
+    97,
+    90,
+    97
+   ],
+   "beatsDn": [
+    3,
+    10,
+    3
+   ],
+   "screen": "better",
+   "overall": "better"
+  }
+ ]
+}

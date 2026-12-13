@@ -1018,3 +1018,16 @@ box signals (flip1, potE1, potM1, potE5, potM5, the fast row potF1): 1,092 ideas
 - Full 2025 run read back on 2026 (a lead check): 14 pass (placebo median 14), none holds in 2026.
 - 2025 vs 2026 edges over 464 ideas: same sign 231 times, r -0.07.
 Verdict: no line event improves the box or works as an entry. Trials counted: 1,092 (2026) + 1,092 (2025).
+
+### Making line events an edge (2026-12-13): adaptive, line-anchored exits, fading breaks, adaptive exits
+
+The person: "figure out a way to make it an edge". Four routes, each through the funnel.
+- Adaptive (line_events.mjs --adaptive; each idea taken / reversed / switched by its last 60 sessions, as #4): 2025 + 2026
+  screen 22 of 1,092 (placebo median 19). Frozen; NQ 2010-2018: 4 same way, 5 reversed (chance about 2 each), ~0.3 points of
+  win rate; those 4 on ES 2010-2018: none (best 72 of 100). Not confirmed.
+- Line-anchored exits (line_exits.mjs; stop 0.25 / 0.5 ATR past the line, 1:1-1:3, net after costs, 360 strategies):
+  2026 screen 22 (placebo median 6), 21 of them the wrong way: buying EMA breaks loses 2.5-3.7 points a trade beyond placebo.
+- Fading those breaks (--fade, the 21 mirrors frozen): 2026 up to +2.81 a trade (found there); 2025 unchanged: 0 better,
+  7 worse. Breaks carried on in 2025 and failed in 2026: a regime, not an edge.
+- Adaptive exits (--adaptive: the strategy or its mirror by the last 60 sessions' net): 1 of 360 (wrong way), placebo median 3.
+Verdict: no route makes line events an edge. Trials: 1,092 + 22 + 4 + 360 + 21 + 360.

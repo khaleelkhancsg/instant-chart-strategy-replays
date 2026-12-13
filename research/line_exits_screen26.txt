@@ -1,0 +1,45 @@
+line exits, data/mnq_1m_beta.bin 2026-01-01 to 2026-10-31, 100 placebo markets, 360 strategies; 43s
+net points a trade after 1.25 points of costs (placebo median beside it); [x/y/z] = placebo markets beaten overall / H1 / H2
+
+screen passes: 22 of 360
+  1m EMA 3 fakeout, stop 0.25 ATR past, 1:1        n  19207  net  -1.94 (placebo -2.07)  won 43.7%  halves -1.96 / -1.92  up [98/91/91] down [2/9/9]  SCREEN: better  overall: better
+  both EMA 3 retest, stop 0.5 ATR past, 1:1        n   2895  net  -2.43 (placebo -1.33)  won 47.2%  halves -2.41 / -2.48  up [0/6/4] down [100/94/96]  SCREEN: worse  overall: worse
+  both EMA 3 retest, stop 0.5 ATR past, 1:2        n   2894  net  -2.88 (placebo -1.23)  won 31.7%  halves -3.06 / -2.59  up [0/2/7] down [100/98/93]  SCREEN: worse  overall: worse
+  both EMA 3 retest, stop 0.5 ATR past, 1:3        n   2893  net  -3.16 (placebo -1.30)  won 23.5%  halves -3.45 / -2.70  up [1/1/10] down [99/99/90]  SCREEN: worse  overall: worse
+  1m EMA 13 break, stop 0.5 ATR past, 1:1          n  13749  net  -1.81 (placebo -1.42)  won 48.8%  halves -1.80 / -1.82  up [1/3/6] down [99/97/94]  SCREEN: worse  overall: worse
+  both EMA 13 break, stop 0.25 ATR past, 1:2       n   2352  net  -3.31 (placebo -1.52)  won 31.9%  halves -2.98 / -3.76  up [2/4/1] down [98/96/99]  SCREEN: worse  overall: worse
+  both EMA 13 break, stop 0.25 ATR past, 1:3       n   2352  net  -3.80 (placebo -1.36)  won 24.0%  halves -3.87 / -3.69  up [2/1/4] down [98/99/96]  SCREEN: worse  overall: worse
+  both EMA 13 break, stop 0.5 ATR past, 1:2        n   2351  net  -3.89 (placebo -1.39)  won 31.3%  halves -3.55 / -4.37  up [0/3/0] down [100/97/100]  SCREEN: worse  overall: worse
+  both EMA 13 break, stop 0.5 ATR past, 1:3        n   2351  net  -4.18 (placebo -1.42)  won 24.2%  halves -3.60 / -4.99  up [0/4/3] down [100/96/97]  SCREEN: worse  overall: worse
+  1m EMA 12 break, stop 0.5 ATR past, 1:1          n  14277  net  -1.74 (placebo -1.42)  won 49.0%  halves -1.68 / -1.82  up [3/8/4] down [97/92/96]  SCREEN: worse  overall: worse
+  5m EMA 12 break, stop 0.25 ATR past, 1:3         n   2927  net  -3.37 (placebo -1.46)  won 24.2%  halves -3.23 / -3.57  up [2/3/5] down [98/97/95]  SCREEN: worse  overall: worse
+  5m EMA 12 break, stop 0.5 ATR past, 1:3          n   2926  net  -3.79 (placebo -1.41)  won 24.5%  halves -3.50 / -4.18  up [0/3/2] down [100/97/98]  SCREEN: worse  overall: worse
+  both EMA 12 break, stop 0.25 ATR past, 1:3       n   2474  net  -3.77 (placebo -1.45)  won 23.6%  halves -3.84 / -3.68  up [2/2/2] down [98/98/98]  SCREEN: worse  overall: worse
+  both EMA 12 break, stop 0.5 ATR past, 1:2        n   2474  net  -3.73 (placebo -1.56)  won 31.4%  halves -3.41 / -4.16  up [0/7/1] down [100/93/99]  SCREEN: worse  overall: worse
+  both EMA 12 break, stop 0.5 ATR past, 1:3        n   2474  net  -3.92 (placebo -1.48)  won 24.5%  halves -3.60 / -4.36  up [0/6/2] down [100/94/98]  SCREEN: worse  overall: worse
+  5m EMA 12 fakeout, stop 0.5 ATR past, 1:2        n   1632  net  -3.62 (placebo -1.54)  won 30.9%  halves -3.80 / -3.36  up [5/5/7] down [95/95/93]  SCREEN: worse  overall: worse
+  5m EMA 12 fakeout, stop 0.5 ATR past, 1:3        n   1631  net  -4.00 (placebo -1.47)  won 24.2%  halves -3.88 / -4.17  up [2/10/3] down [98/90/97]  SCREEN: worse  overall: worse
+  both EMA 26 break, stop 0.25 ATR past, 1:2       n   1420  net  -4.22 (placebo -1.73)  won 30.4%  halves -4.38 / -3.99  up [1/1/5] down [99/99/95]  SCREEN: worse  overall: worse
+  both EMA 26 break, stop 0.25 ATR past, 1:3       n   1420  net  -4.12 (placebo -1.80)  won 23.0%  halves -3.73 / -4.65  up [1/7/5] down [99/93/95]  SCREEN: worse  overall: worse
+  both EMA 26 break, stop 0.5 ATR past, 1:2        n   1420  net  -4.61 (placebo -1.67)  won 30.0%  halves -4.33 / -5.00  up [0/0/5] down [100/100/95]  SCREEN: worse  overall: worse
+  both EMA 26 break, stop 0.5 ATR past, 1:3        n   1420  net  -5.44 (placebo -1.70)  won 22.7%  halves -5.45 / -5.41  up [0/1/5] down [100/99/95]  SCREEN: worse  overall: worse
+  5m EMA 26 fakeout, stop 0.25 ATR past, 1:3       n   1058  net  -4.28 (placebo -1.40)  won 22.5%  halves -3.86 / -4.80  up [3/10/6] down [97/90/94]  SCREEN: worse  overall: worse
+
+profitable after costs in both halves: 1
+  both VWAP fakeout, stop 0.5 ATR past, 1:3        n    393  net  +0.91 (placebo -2.00)  won 26.0%  halves +0.75 / +1.11  up [84/77/76] down [16/23/24]
+
+best net (n 200+):
+  1m VWAP bounce, stop 0.5 ATR past, 1:3           n    644  net  +1.46 (placebo -1.23)  won 26.6%  halves +3.21 / -1.02  up [95/98/61] down [5/2/39]  overall: better
+  both VWAP fakeout, stop 0.5 ATR past, 1:1        n    394  net  +1.45 (placebo -1.41)  won 51.3%  halves +3.75 / -1.31  up [92/100/44] down [8/0/56]  overall: better
+  both VWAP fakeout, stop 0.5 ATR past, 1:3        n    393  net  +0.91 (placebo -2.00)  won 26.0%  halves +0.75 / +1.11  up [84/77/76] down [16/23/24]
+  1m VWAP bounce, stop 0.25 ATR past, 1:3          n    644  net  +0.87 (placebo -1.37)  won 26.7%  halves +2.33 / -1.19  up [92/99/51] down [8/1/49]  overall: better
+  both EMA 26 fakeout, stop 0.25 ATR past, 1:1     n    407  net  +0.83 (placebo -1.79)  won 49.6%  halves +2.00 / -0.64  up [97/99/68] down [3/1/32]  overall: better
+  both EMA 26 fakeout, stop 0.5 ATR past, 1:1      n    407  net  +0.77 (placebo -1.38)  won 49.4%  halves +1.94 / -0.70  up [89/96/57] down [11/4/43]
+  both VWAP fakeout, stop 0.5 ATR past, 1:2        n    394  net  +0.44 (placebo -1.70)  won 33.8%  halves +2.09 / -1.54  up [82/91/56] down [18/9/44]
+  5m EMA 26 bounce, stop 0.25 ATR past, 1:1        n    397  net  +0.33 (placebo -1.53)  won 47.1%  halves -1.00 / +2.49  up [88/58/96] down [12/42/4]
+  1m VWAP bounce, stop 0.5 ATR past, 1:2           n    644  net  -0.05 (placebo -1.41)  won 34.3%  halves +1.47 / -2.22  up [81/95/33] down [19/5/67]
+  1m VWAP bounce, stop 0.25 ATR past, 1:2          n    644  net  -0.08 (placebo -1.49)  won 34.8%  halves +1.00 / -1.61  up [92/99/46] down [8/1/54]  overall: better
+  5m EMA 26 bounce, stop 0.5 ATR past, 1:1         n    397  net  -0.38 (placebo -1.21)  won 47.6%  halves -2.02 / +2.26  up [71/41/93] down [29/59/7]
+  both EMA 12 fakeout, stop 0.5 ATR past, 1:3      n    787  net  -0.62 (placebo -1.43)  won 26.3%  halves +0.94 / -2.79  up [70/85/29] down [30/15/71]
+
+screen passes on each placebo market (against the other 99): median 6, 90th pct 18; the real market: 22

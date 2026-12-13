@@ -683,6 +683,10 @@ is the study, on `data/topstepx_raw_1m.bin` for the forward bars (`lib_pct.mjs` 
   bounces off EMA 3/13/12/26, the RTH VWAP and the MACD zero / signal lines, on 1m, 5m and both, as entries and as
   filters on six box signals (1,092 ideas): 2026 passes 9 against a placebo median of 12, none confirms on 2025, and
   the two years' edges correlate -0.07.
+  Making them an edge failed four ways (2026-12-13): adaptive by the last 60 sessions (4 of 22 on NQ 2010-18, none of
+  those on ES); stops anchored past the line (`research/line_exits.mjs`: buying EMA breaks loses beyond placebo in 2026);
+  fading those breaks (+2.81 a trade on 2026, where it was found; nothing on 2025, when breaks carried on); and the
+  adaptive version of the exits (1 of 360, placebo median 3).
 - **No 30-second bars are held.** Getting them takes a working TopstepX key (second bars, recent
   only) or Databento 1-second data (paid). Add one to `TFS` to run the other four
   combinations.
