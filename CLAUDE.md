@@ -679,6 +679,10 @@ is the study, on `data/topstepx_raw_1m.bin` for the forward bars (`lib_pct.mjs` 
     every variant helped one half of 2026 and hurt the other.
   - Every other 2026 screen pass failed its unseen year, including outside data (FRED macro, Treasury
     auctions, mega-cap earnings, CFTC positioning; `research/event_data_build.py`).
+- **Line events do not help the box** (`research/line_events.mjs`, 2026-12-13). Breaks, fakeouts, retests and
+  bounces off EMA 3/13/12/26, the RTH VWAP and the MACD zero / signal lines, on 1m, 5m and both, as entries and as
+  filters on six box signals (1,092 ideas): 2026 passes 9 against a placebo median of 12, none confirms on 2025, and
+  the two years' edges correlate -0.07.
 - **No 30-second bars are held.** Getting them takes a working TopstepX key (second bars, recent
   only) or Databento 1-second data (paid). Add one to `TFS` to run the other four
   combinations.

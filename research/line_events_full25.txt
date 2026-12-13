@@ -1,0 +1,62 @@
+line events, data/mnq_1m_beta.bin 2025-01-01 to 2026-01-01, 100 placebo markets, 1092 ideas; 305s
+edge in points of win rate (signals: over every minute the same way; filters: the box signal with the filter less without). [x/y/z] = placebo markets beaten overall / H1 / H2
+
+screen passes (both halves beat 90 of 100, same tail, 100+ a half): 14 of 1092
+  1m EMA 3 break: flip1 agree                    n   4654 (2243/2411)  edge  +5.0  halves +4.2 / +5.9  up [99/96/100] down [1/4/0]  SCREEN: helps  overall: helps
+  1m EMA 3 retest: flip1 agree                   n   4456 (2166/2290)  edge  +5.1  halves +2.7 / +7.4  up [100/93/100] down [0/7/0]  SCREEN: helps  overall: helps
+  1m EMA 3 retest: flip1 against                 n    488 (234/254)  edge  -4.5  halves -4.5 / -4.3  up [1/7/10] down [99/93/90]  SCREEN: hurts  overall: hurts
+  5m EMA 13 retest: potF1 against                n   2047 (1016/1031)  edge  +3.7  halves +3.3 / +4.2  up [100/100/100] down [0/0/0]  SCREEN: helps  overall: helps
+  1m EMA 12 retest: flip1 agree                  n   2926 (1422/1504)  edge  +3.0  halves +2.4 / +3.7  up [98/92/98] down [2/8/2]  SCREEN: helps  overall: helps
+  5m EMA 12 bounce: potE1 against                n    280 (121/159)  edge  -9.0  halves -6.6 / -10.8  up [2/8/1] down [98/92/99]  SCREEN: hurts  overall: hurts
+  1m EMA 26 break: potM1 against                 n   2447 (1171/1276)  edge  -2.8  halves -3.4 / -2.2  up [0/1/3] down [100/99/97]  SCREEN: hurts  overall: hurts
+  1m VWAP break: potM5 agree                     n    429 (219/210)  edge  +4.0  halves +3.7 / +4.3  up [98/92/93] down [2/8/7]  SCREEN: helps  overall: helps
+  1m VWAP fakeout: potM1 agree                   n    729 (376/353)  edge  -5.0  halves -5.4 / -4.6  up [3/4/7] down [97/96/93]  SCREEN: hurts  overall: hurts
+  1m VWAP bounce: potF1 agree                    n    965 (512/453)  edge  -6.2  halves -6.0 / -6.2  up [0/0/0] down [100/100/100]  SCREEN: hurts  overall: hurts
+  1m MACD zero bounce: potE1 against             n    279 (130/149)  edge  +9.0  halves +10.8 / +7.5  up [97/98/93] down [3/2/7]  SCREEN: helps  overall: helps
+  1m MACD signal break: potE5 agree              n   1549 (779/770)  edge  -4.5  halves -4.2 / -4.9  up [0/2/2] down [100/98/98]  SCREEN: hurts  overall: hurts
+  1m MACD signal retest: potE1 against           n   1057 (497/560)  edge  +4.2  halves +5.2 / +3.3  up [100/95/91] down [0/5/9]  SCREEN: helps  overall: helps
+  1m MACD signal retest: potF1 against           n   3681 (1745/1936)  edge  +2.9  halves +2.9 / +2.9  up [100/96/96] down [0/4/4]  SCREEN: helps  overall: helps
+
+signals, largest edges (n 200+):
+  5m MACD zero break: entry                      n    660 (335/325)  edge  +3.6  halves +4.8 / +2.4  up [97/99/80] down [3/1/20]  overall: helps
+  1m MACD signal bounce: entry                   n    502 (240/262)  edge  +3.6  halves +6.3 / +1.2  up [92/96/65] down [8/4/35]  overall: helps
+  both EMA 26 fakeout: entry                     n    456 (226/230)  edge  +2.5  halves +7.4 / -2.3  up [88/99/29] down [12/1/71]
+  1m MACD zero retest: entry                     n   2419 (1155/1264)  edge  +2.5  halves +4.3 / +0.7  up [99/100/69] down [1/0/31]  overall: helps
+  5m MACD zero retest: entry                     n    359 (185/174)  edge  +2.0  halves +1.6 / +2.4  up [82/68/73] down [18/32/27]
+  1m EMA 13 bounce: entry                        n   2603 (1301/1302)  edge  +1.8  halves +2.6 / +1.1  up [94/93/78] down [6/7/22]  overall: helps
+  1m EMA 12 bounce: entry                        n   2601 (1334/1267)  edge  +1.8  halves +2.3 / +1.2  up [95/91/78] down [5/9/22]  overall: helps
+  5m EMA 26 bounce: entry                        n    482 (235/247)  edge  +1.5  halves -0.0 / +2.9  up [79/58/81] down [21/42/19]
+  both EMA 12 fakeout: entry                     n   1005 (489/516)  edge  +1.3  halves +1.9 / +0.7  up [80/76/71] down [20/24/29]
+  5m EMA 13 bounce: entry                        n    577 (266/311)  edge  +1.3  halves -3.1 / +5.0  up [75/20/93] down [25/80/7]
+  5m VWAP break: entry                           n   1642 (855/787)  edge  +1.0  halves -0.3 / +2.4  up [91/70/94] down [9/30/6]  overall: helps
+  1m EMA 13 retest: entry                        n   9129 (4383/4746)  edge  +1.0  halves +1.9 / +0.1  up [96/100/65] down [4/0/35]  overall: helps
+signals, most negative:
+  both MACD signal break: entry                  n    461 (224/237)  edge  -2.9  halves -0.6 / -4.9  up [15/51/11] down [85/49/89]
+  both VWAP retest: entry                        n    359 (200/159)  edge  -2.9  halves -1.0 / -5.2  up [21/44/12] down [79/56/88]
+  both EMA 26 retest: entry                      n    385 (203/182)  edge  -2.9  halves -1.2 / -4.7  up [18/44/12] down [82/56/88]
+  5m MACD signal retest: entry                   n    578 (261/317)  edge  -3.6  halves -2.2 / -4.8  up [5/30/5] down [95/70/95]  overall: hurts
+  1m VWAP bounce: entry                          n    839 (451/388)  edge  -4.0  halves -3.1 / -4.9  up [4/18/8] down [96/82/92]  overall: hurts
+  both VWAP bounce: entry                        n    200 (111/89)  edge  -4.8  halves -4.3 / -5.5  up [14/25/18] down [86/75/82]
+
+filters, largest edges (n 200+):
+  1m MACD zero bounce: potE1 against             n    279 (130/149)  edge  +9.0  halves +10.8 / +7.5  up [97/98/93] down [3/2/7]  SCREEN: helps  overall: helps
+  both EMA 12 retest: flip1 agree                n    200 (98/102)  edge  +7.0  halves +4.3 / +9.5  up [94/75/95] down [6/25/5]  overall: helps
+  5m EMA 12 bounce: potM1 agree                  n    388 (187/201)  edge  +6.1  halves +2.1 / +9.8  up [96/70/98] down [4/30/2]  overall: helps
+  5m EMA 13 retest: potE5 against                n    230 (116/114)  edge  +5.7  halves +4.4 / +6.9  up [95/82/96] down [5/18/4]  overall: helps
+  1m EMA 13 bounce: potM1 agree                  n    702 (361/341)  edge  +5.6  halves +8.4 / +2.9  up [99/99/82] down [1/1/18]  overall: helps
+  1m EMA 26 fakeout: potM5 agree                 n    389 (195/194)  edge  +5.3  halves +6.0 / +4.6  up [95/93/84] down [5/7/16]  overall: helps
+  1m EMA 12 bounce: potM1 agree                  n    583 (296/287)  edge  +5.3  halves +8.7 / +1.8  up [97/98/70] down [3/2/30]  overall: helps
+  1m EMA 3 retest: flip1 agree                   n   4456 (2166/2290)  edge  +5.1  halves +2.7 / +7.4  up [100/93/100] down [0/7/0]  SCREEN: helps  overall: helps
+  1m EMA 3 break: flip1 agree                    n   4654 (2243/2411)  edge  +5.0  halves +4.2 / +5.9  up [99/96/100] down [1/4/0]  SCREEN: helps  overall: helps
+  5m EMA 13 bounce: potM1 agree                  n    382 (178/204)  edge  +4.8  halves -0.5 / +9.4  up [94/42/95] down [6/58/5]  overall: helps
+  1m EMA 12 bounce: flip1 agree                  n    212 (118/94)  edge  +4.7  halves +9.8 / -2.0  up [90/98/39] down [10/2/61]  overall: helps
+  1m EMA 13 bounce: flip1 agree                  n    215 (118/97)  edge  +4.4  halves +6.3 / +1.9  up [90/90/62] down [10/10/38]  overall: helps
+filters, most negative:
+  both MACD signal break: potE5 agree            n    205 (92/113)  edge  -7.1  halves -6.3 / -7.6  up [3/12/8] down [97/88/92]  overall: hurts
+  5m VWAP retest: potF1 agree                    n    364 (199/165)  edge  -7.4  halves -3.3 / -12.0  up [0/21/0] down [100/79/100]  overall: hurts
+  5m MACD signal break: potE1 agree              n    227 (105/122)  edge  -8.4  halves -2.9 / -13.1  up [2/31/1] down [98/69/99]  overall: hurts
+  1m EMA 3 break: flip1 against                  n    212 (112/100)  edge  -8.5  halves -10.1 / -6.9  up [0/0/16] down [100/100/84]  overall: hurts
+  5m EMA 12 bounce: potE1 against                n    280 (121/159)  edge  -9.0  halves -6.6 / -10.8  up [2/8/1] down [98/92/99]  SCREEN: hurts  overall: hurts
+  5m EMA 13 bounce: potE1 against                n    236 (101/135)  edge  -9.1  halves -5.1 / -12.2  up [2/18/3] down [98/82/97]  overall: hurts
+
+screen passes on each placebo market (judged against the other 99): median 14, 90th percentile 23, max 34; the real market: 14

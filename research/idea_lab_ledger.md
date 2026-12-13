@@ -1008,3 +1008,13 @@ again, ruled #2 by batch 28; its 2024 run was not made.
 1,840 warnings) and 88 (against it, +2.0; Jan-Jun -0.3) of 100, short of the 90 the rule asks. So by the
 rule written before the runs, toward the session VWAP is #2 again, not a new finding, whatever 2025
 says. The IB rows: +2.5 (88) and +0.7 (50); moot, the IB midpoint failed 2025.
+
+### Line events (research/line_events.mjs, 2026-12-13): breaks, fakeouts, retests, bounces off the EMA 3/13/12/26, RTH VWAP and MACD zero / signal lines, 1m, 5m and both
+
+The person asked whether the batches covered line breaks, retests and bounces/rejections; they had not on the box's own
+lines. 7 lines x 4 events x 3 timeframe modes = 84 event kinds, each as an entry and as an agree / against filter on six
+box signals (flip1, potE1, potM1, potE5, potM5, the fast row potF1): 1,092 ideas, 100 placebo markets, 18-point race.
+- Screen 2026: 9 pass (placebo median 12, 90th pct 18). Confirm 2025, frozen: 0 of 9 (the nearest reversed sign).
+- Full 2025 run read back on 2026 (a lead check): 14 pass (placebo median 14), none holds in 2026.
+- 2025 vs 2026 edges over 464 ideas: same sign 231 times, r -0.07.
+Verdict: no line event improves the box or works as an entry. Trials counted: 1,092 (2026) + 1,092 (2025).

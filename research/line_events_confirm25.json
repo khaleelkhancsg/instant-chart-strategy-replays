@@ -1,0 +1,271 @@
+{
+ "run": "2026-12-13T21:11:54.487Z",
+ "file": "data/mnq_1m_beta.bin",
+ "from": 1735689600000,
+ "to": 1767225600000,
+ "open": false,
+ "placebos": 100,
+ "rows": [
+  {
+   "name": "both EMA 3 break: potE1 agree",
+   "kind": "filter",
+   "line": "EMA 3",
+   "event": "break",
+   "mode": "both",
+   "base": "potE1",
+   "how": "agree",
+   "nh": [
+    1728,
+    1782
+   ],
+   "n": 3510,
+   "h1": -0.005080717687591829,
+   "h2": 0.009193030769175603,
+   "edge": 0.00215270542327034,
+   "beatsUp": [
+    59,
+    31,
+    74
+   ],
+   "beatsDn": [
+    41,
+    69,
+    26
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "1m EMA 3 fakeout: potF1 agree",
+   "kind": "filter",
+   "line": "EMA 3",
+   "event": "fakeout",
+   "mode": "1m",
+   "base": "potF1",
+   "how": "agree",
+   "nh": [
+    3062,
+    3394
+   ],
+   "n": 6456,
+   "h1": 0.018248029580724745,
+   "h2": -0.008369584824609255,
+   "edge": 0.0047261219934049414,
+   "beatsUp": [
+    74,
+    97,
+    21
+   ],
+   "beatsDn": [
+    26,
+    3,
+    79
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "1m EMA 3 retest: potE1 against",
+   "kind": "filter",
+   "line": "EMA 3",
+   "event": "retest",
+   "mode": "1m",
+   "base": "potE1",
+   "how": "against",
+   "nh": [
+    3775,
+    4048
+   ],
+   "n": 7823,
+   "h1": -0.005135841492463267,
+   "h2": -0.001538161952237882,
+   "edge": -0.0032644146965055687,
+   "beatsUp": [
+    36,
+    33,
+    44
+   ],
+   "beatsDn": [
+    64,
+    67,
+    56
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "both EMA 3 retest: potE1 against",
+   "kind": "filter",
+   "line": "EMA 3",
+   "event": "retest",
+   "mode": "both",
+   "base": "potE1",
+   "how": "against",
+   "nh": [
+    937,
+    1106
+   ],
+   "n": 2043,
+   "h1": -0.0006439512257008229,
+   "h2": 0.002824367221556545,
+   "edge": 0.001342300637486693,
+   "beatsUp": [
+    59,
+    53,
+    54
+   ],
+   "beatsDn": [
+    41,
+    47,
+    46
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "both EMA 3 retest: potM1 against",
+   "kind": "filter",
+   "line": "EMA 3",
+   "event": "retest",
+   "mode": "both",
+   "base": "potM1",
+   "how": "against",
+   "nh": [
+    1378,
+    1491
+   ],
+   "n": 2869,
+   "h1": -0.006026149284927229,
+   "h2": 0.0072377037619134055,
+   "edge": 0.0009558761534234628,
+   "beatsUp": [
+    54,
+    33,
+    77
+   ],
+   "beatsDn": [
+    46,
+    67,
+    23
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "5m EMA 12 bounce: potF1 agree",
+   "kind": "filter",
+   "line": "EMA 12",
+   "event": "bounce",
+   "mode": "5m",
+   "base": "potF1",
+   "how": "agree",
+   "nh": [
+    236,
+    263
+   ],
+   "n": 499,
+   "h1": -0.017054693317065384,
+   "h2": 0.049812623175999826,
+   "edge": 0.018494069828289716,
+   "beatsUp": [
+    75,
+    30,
+    89
+   ],
+   "beatsDn": [
+    25,
+    70,
+    11
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "1m EMA 26 fakeout: potM5 agree",
+   "kind": "filter",
+   "line": "EMA 26",
+   "event": "fakeout",
+   "mode": "1m",
+   "base": "potM5",
+   "how": "agree",
+   "nh": [
+    195,
+    194
+   ],
+   "n": 389,
+   "h1": 0.05982063913098401,
+   "h2": 0.04614594930669014,
+   "edge": 0.052920902623335986,
+   "beatsUp": [
+    95,
+    93,
+    84
+   ],
+   "beatsDn": [
+    5,
+    7,
+    16
+   ],
+   "screen": "",
+   "overall": "helps"
+  },
+  {
+   "name": "5m EMA 26 fakeout: potM1 against",
+   "kind": "filter",
+   "line": "EMA 26",
+   "event": "fakeout",
+   "mode": "5m",
+   "base": "potM1",
+   "how": "against",
+   "nh": [
+    395,
+    466
+   ],
+   "n": 861,
+   "h1": -0.043382188195501326,
+   "h2": 0.013337385106787392,
+   "edge": -0.012334120546531768,
+   "beatsUp": [
+    27,
+    4,
+    68
+   ],
+   "beatsDn": [
+    73,
+    96,
+    32
+   ],
+   "screen": "",
+   "overall": ""
+  },
+  {
+   "name": "1m MACD signal retest: potM5 agree",
+   "kind": "filter",
+   "line": "MACD signal",
+   "event": "retest",
+   "mode": "1m",
+   "base": "potM5",
+   "how": "agree",
+   "nh": [
+    385,
+    375
+   ],
+   "n": 760,
+   "h1": 0.01991834323272179,
+   "h2": -0.03376706827309239,
+   "edge": -0.00702108664229234,
+   "beatsUp": [
+    35,
+    67,
+    10
+   ],
+   "beatsDn": [
+    65,
+    33,
+    90
+   ],
+   "screen": "",
+   "overall": ""
+  }
+ ]
+}
