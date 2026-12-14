@@ -687,6 +687,25 @@ is the study, on `data/topstepx_raw_1m.bin` for the forward bars (`lib_pct.mjs` 
   those on ES); stops anchored past the line (`research/line_exits.mjs`: buying EMA breaks loses beyond placebo in 2026);
   fading those breaks (+2.81 a trade on 2026, where it was found; nothing on 2025, when breaks carried on); and the
   adaptive version of the exits (1 of 360, placebo median 3).
+- **The learned databox** (2026-12-14): the person labels stretches of the chart with what the whole box
+  should read (✎ Label in the toolbar: drag across time, pick Long / Potentially short / Short / Potentially long /
+  Neutral; click a label to change or remove it), and **Recalculate** fits a model to every label.
+  - `src/databox_model.mjs` (isomorphic): 20 causal features in ATRs (1m EMA 12/26 and 3/13 gaps, MACD histogram and
+    changes, price vs EMA 13/26, the same on the last closed 5m bar, RTH VWAP distance and 15-minute slope, 5/15/30-minute
+    moves, efficiency ratio), softmax regression with classes weighted equally and an L2 penalty, probabilities averaged
+    over 1/3/5 bars. Penalty and smoothing are picked by holding out labels (up to 8 groups); the report gives in-sample
+    and held-out accuracy and the box's own rows on the same bars. Held out far below in-sample means memorising.
+  - Labels: `data/databox_labels.json` ([{from, to, code}], bar times in ms, later labels win). Model:
+    `data/databox_model.json`. Routes in `src/databox_routes.mjs` (POSTs from this machine only); the fit runs
+    `databox_fit.mjs` as a process of its own (`npm run databox:fit` does the same from a terminal).
+  - The `databox` study draws a "Learned" lane (param `learned`) on 1-minute bars once a model is set
+    (`setDataboxModel`; the page fetches it, the server reads it at start). It never gates. Recalculate adds a 1-minute
+    databox to the chart if it has none.
+  - The fit writes the model into the Tradovate databox's `<learned-model>` block, whose Learned row (`learnedRow`)
+    computes the same features step by step with first-value-seeded EMAs. `research/verify_learned_row.mjs`: identical on
+    all 296,175 bars of 2026 with a random five-reading model; `npm run test:learned` holds it, and fails when one feature
+    is shifted a bar.
+  - What it is: the person's read made consistent and causal. It is not a tested predictor.
 - **No 30-second bars are held.** Getting them takes a working TopstepX key (second bars, recent
   only) or Databento 1-second data (paid). Add one to `TFS` to run the other four
   combinations.

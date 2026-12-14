@@ -21,6 +21,8 @@ import { newsBetween, NEWS_KINDS } from "/src/news.mjs";
 import { newsMarks, newsSpans, newsClock } from "/ui.mjs";
 import { FORWARD_2026, Y2026, wilson, houseRates, runRecord, compareRuns, flips, linkSettings, linkDiff, logPosition, logValue, LOG_TRACK, sessionView, stepDays, pickerRows } from "/ui.mjs";
 import { loadIndicator, defaultProps, plotters, audit, formingProblems, Problems } from "/tradovate/mock/runtime.mjs";
+import { setDataboxModel, databoxModel, CODE_NAMES } from "/src/databox_model.mjs";
+import { DATABOX_COLORS } from "/src/studies.mjs";
 
 // A chart popped out into a window of its own (?pop=1&tf=M) follows the window that opened
 // it and keeps nothing: what the page remembers between visits stays the main window's.
@@ -2719,7 +2721,8 @@ async function boot() {
   const paintTool = () => drawBtns.forEach((b) => { const on = b.dataset.tool === S.tool; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
   S.setTool = (t) => { S.tool = t || null; for (const c of charts()) c.setTool(S.tool); paintTool(); };
   S.drawingsChanged = () => { try { saveLocal("mnq.drawings", JSON.stringify(S.drawings)); } catch { /* private mode */ } for (const c of charts()) c.requestDraw(); };
-  S.hookDrawings = (c) => { c.setDrawings(S.drawings); c.onDrawingsChange = S.drawingsChanged; c.onToolDone = () => S.setTool(null); };
+  S.hookDrawings = (c) => { c.setDrawings(S.drawings); c.onDrawingsChange = S.drawingsChanged; c.onToolDone = () => S.setTool(null); hookBoxLabels(c); };
+  initBoxLabels();
   S.hookDrawings(S.chart);
   drawBtns.forEach((b) => (b.onclick = () => S.setTool(S.tool === b.dataset.tool ? null : b.dataset.tool)));
   $("drawClear").onclick = () => { if (!S.drawings.length) return; S.drawings.length = 0; for (const c of charts()) c.setDrawings(S.drawings); S.drawingsChanged(); };
@@ -2957,3 +2960,75 @@ async function boot() {
 window.lab = { S, get chart() { return S.chart; }, get last() { return lastResult; }, recompute };
 
 boot().catch((e) => { console.error(e); toast(e.message, true); });
+
+// ── the learned databox (src/databox_model.mjs, databox_fit.mjs) ──
+// The label tool drags out a stretch of time; a menu asks what the whole box should read there.
+// Labels are saved on the server (data/databox_labels.json). Recalculate fits the model to all of
+// them and the databox indicator draws its reading as a "Learned" row.
+S.boxLabels = [];
+const coloredLabels = () => S.boxLabels.map((l) => ({ ...l, color: DATABOX_COLORS[l.code] }));
+function hookBoxLabels(c) {
+  c.setBoxLabels(coloredLabels());
+  c.onBoxLabel = (sel) => boxLabelMenu(sel, null);
+  c.onBoxLabelClick = ({ index, x, y }) => boxLabelMenu({ x, y, ...S.boxLabels[index] }, index);
+}
+function paintBoxLabels() { for (const c of charts()) c.setBoxLabels(coloredLabels()); const n = $("boxLabelCount"); if (n) n.textContent = S.boxLabels.length ? String(S.boxLabels.length) : ""; }
+async function saveBoxLabels() {
+  paintBoxLabels();
+  try { const r = await fetch("/api/databox/labels", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ labels: S.boxLabels }) }); if (!r.ok) throw new Error((await r.json()).error); }
+  catch (e) { boxReport("The labels were not saved: " + e.message, true); }
+}
+function closeBoxMenu() { const m = document.getElementById("boxLabelMenu"); if (m) m.remove(); }
+// index null: a new stretch; otherwise the label clicked, which can be changed or removed
+function boxLabelMenu(sel, index) {
+  closeBoxMenu();
+  const m = document.createElement("div");
+  m.id = "boxLabelMenu"; m.className = "boxmenu"; m.setAttribute("role", "menu");
+  const span = `${new Date(sel.from).toISOString().slice(0, 16).replace("T", " ")} - ${new Date(sel.to).toISOString().slice(11, 16)} UTC`;
+  m.innerHTML = `<div class="bm-title">${index == null ? "The box should read" : "This label"} <span class="bm-span">${span}</span></div>`;
+  for (const code of [1, 2, 3, 4, 5]) {
+    const b = document.createElement("button");
+    b.innerHTML = `<span class="bm-sw" style="background:${DATABOX_COLORS[code]}"></span>${CODE_NAMES[code]}`;
+    b.onclick = () => { if (index == null) S.boxLabels.push({ from: sel.from, to: sel.to, code }); else S.boxLabels[index] = { ...S.boxLabels[index], code }; closeBoxMenu(); saveBoxLabels(); };
+    m.append(b);
+  }
+  if (index != null) { const del = document.createElement("button"); del.className = "bm-del"; del.textContent = "Remove this label"; del.onclick = () => { S.boxLabels.splice(index, 1); closeBoxMenu(); saveBoxLabels(); }; m.append(del); }
+  const cancel = document.createElement("button"); cancel.className = "bm-cancel"; cancel.textContent = "Cancel"; cancel.onclick = closeBoxMenu; m.append(cancel);
+  document.body.append(m);
+  const w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = Math.max(4, Math.min(innerWidth - w - 4, sel.x + 8)) + "px"; m.style.top = Math.max(4, Math.min(innerHeight - h - 4, sel.y + 8)) + "px";
+}
+function boxReport(text, bad = false) {
+  let p = document.getElementById("boxFitReport");
+  if (!p) { p = document.createElement("div"); p.id = "boxFitReport"; p.className = "boxreport"; document.body.append(p); }
+  p.classList.toggle("bad", bad);
+  p.innerHTML = `<button class="br-close" title="Close">✕</button><pre></pre>`;
+  p.querySelector("pre").textContent = text;
+  p.querySelector(".br-close").onclick = () => p.remove();
+}
+async function fitBoxModel() {
+  const btn = $("boxFit"); if (btn) { btn.disabled = true; btn.textContent = "Fitting…"; }
+  try {
+    const r = await fetch("/api/databox/fit", { method: "POST" }), o = await r.json();
+    if (!r.ok) throw new Error(o.error || "the fit failed");
+    setDataboxModel(o.model);
+    // the Learned row is drawn by the databox indicator on 1-minute bars: add one if the chart has none
+    const set = editSet();
+    if (!set.studies.some((st) => st.type === "databox" && st.tf === 1)) {
+      const st = { ...resolveStudy({ type: "databox", tf: 1 }), id: nextStudyId(set.studies), color: nextColor(set.studies) };
+      set.studies.push(st); OPEN_STUDIES.add(st.id); renderSidebar();
+    }
+    setChanged(set);
+    boxReport(o.text);
+  } catch (e) { boxReport("Recalculate: " + e.message, true); }
+  finally { if (btn) { btn.disabled = false; btn.textContent = "Recalculate"; } }
+}
+async function initBoxLabels() {
+  try { const r = await fetch("/api/databox/labels"); if (r.ok) S.boxLabels = (await r.json()) || []; } catch { /* no server */ }
+  try { const r = await fetch("/api/databox/model"); if (r.ok) { const m = await r.json(); if (m) { setDataboxModel(m); if (S.studies.some((st) => st.type === "databox")) repaintStudies(); } } } catch { /* no model */ }
+  paintBoxLabels();
+  const fit = $("boxFit"); if (fit) fit.onclick = fitBoxModel;
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeBoxMenu(); });
+}
+// the model arrived after the studies were drawn: draw them again with the Learned row
+function repaintStudies() { onParamsChanged(warmupGrew()); }

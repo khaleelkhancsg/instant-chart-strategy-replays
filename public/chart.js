@@ -385,6 +385,7 @@ export class ChartView {
     const DRAW = { price: this._drawPricePane, sub: this._drawSubPane, equity: this._drawEquityPane, daily: this._drawDailyPane };
     for (const k of this.paneOrder) clipped(k, DRAW[k] || ((c) => this._drawStudyPane(c, k)));
     clipped("price", this._drawDrawings);
+    this._drawBoxLabels(ctx);
     this._drawWhyBand(ctx);
     this._drawDimAfterResolution(ctx);
     this._drawSessionBands(ctx);
@@ -396,7 +397,32 @@ export class ChartView {
 
   // ── drawings ──
   setDrawings(list) { this.drawings = list || []; this.selDrawing = -1; this.requestDraw(); }
-  setTool(t) { this.tool = t || null; this._draft = null; this.requestDraw(); }
+  setTool(t) { this.tool = t || null; this._draft = null; this._lab = null; this.requestDraw(); }
+  // The learned databox's labels: [{from, to, code, color}] (bar times, ms). The "boxlabel" tool
+  // drags out a new one (onBoxLabel) or clicks one (onBoxLabelClick).
+  setBoxLabels(list) { this.boxLabels = list || []; this.requestDraw(); }
+  _boxLabelAt(mx) {
+    if (!this.data || !this.boxLabels) return -1;
+    const ts = this._tsAt(this.iAt(mx));
+    for (let k = this.boxLabels.length - 1; k >= 0; k--) { const l = this.boxLabels[k]; if (ts >= l.from && ts < l.to + 60000) return k; }
+    return -1;
+  }
+  _drawBoxLabels(ctx) {
+    if (!this.data || !this.data.bars.count) return;
+    const list = this._lab ? [...(this.boxLabels || []), { from: Math.min(this._lab.a, this._lab.b), to: Math.max(this._lab.a, this._lab.b), color: "#5fa8ff", draft: true }] : this.boxLabels || [];
+    if (!list.length) return;
+    const P = this.panes.price, lanePanes = (this.data.studyOverlays || []).filter((o) => o.lanes && this.panes[o.key] && this.panes[o.key].height > 0).map((o) => this.panes[o.key]);
+    ctx.save();
+    for (const l of list) {
+      const xa = Math.max(this.plotL, this.x(this._iAtTs(l.from))), xb = Math.min(this.plotR, this.x(this._iAtTs(l.to + 60000)));
+      if (!(xb > xa)) continue;
+      ctx.globalAlpha = l.draft ? 0.12 : 0.16; ctx.fillStyle = l.color;
+      for (const Q of lanePanes) ctx.fillRect(xa, Q.top, xb - xa, Q.height);
+      if (l.draft) ctx.fillRect(xa, P.top, xb - xa, P.height);
+      ctx.globalAlpha = 0.9; ctx.fillRect(xa, P.top, xb - xa, 5);
+    }
+    ctx.restore();
+  }
   // A fractional local index as a time, and back: whole minutes between bars, carried on past
   // the last bar so a line can run into the space to the right.
   _tsAt(i) {
@@ -1566,6 +1592,7 @@ export class ChartView {
         this._drawCrosshair();
         return;
       }
+      if (this._lab) { this._lab.b = this._tsAt(this.iAt(Math.max(this.plotL, Math.min(mx, this.plotR)))); this.requestDraw(); this.hover = { x: mx, y: my }; this._drawCrosshair(); return; }
       if (dragging && dragPane) {
         this.panY(dragPane, my - lastY);
         lastY = my;
@@ -1618,6 +1645,7 @@ export class ChartView {
     let downAt = null;
     el.addEventListener("pointerdown", (e) => { downAt = [e.clientX, e.clientY]; });
     el.addEventListener("click", (e) => {
+      if (this.tool === "boxlabel") return;
       if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 4 || !this.onClick) return;
       const r = el.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
       if (mx > this.plotR) return;
@@ -1639,6 +1667,12 @@ export class ChartView {
     el.addEventListener("mousedown", (e) => {
       const r = el.getBoundingClientRect();
       const mx = e.clientX - r.left, my = e.clientY - r.top;
+      // with the label tool picked, a press anywhere on the plot starts a stretch of time
+      if (this.tool === "boxlabel" && this.data && mx <= this.plotR) {
+        const ts = this._tsAt(this.iAt(mx));
+        this._lab = { a: ts, b: ts, x0: mx };
+        return;
+      }
       // with a drawing tool picked, a press on the price pane starts a drawing, not a pan
       if (this.tool && this.data && this.priceY && mx <= this.plotR && this._paneAt(my) === "price") {
         const pt = this._drawPoint(mx, my);
@@ -1652,7 +1686,14 @@ export class ChartView {
       el.style.cursor = dragPane ? "ns-resize"
                       : (homePane && this.yZoomed(homePane)) ? "move" : "grabbing";
     });
-    window.addEventListener("mouseup", () => {
+    window.addEventListener("mouseup", (e) => {
+      if (this._lab) {
+        const l = this._lab, r = el.getBoundingClientRect(), mx = e.clientX - r.left;
+        this._lab = null; this.requestDraw();
+        if (Math.abs(mx - l.x0) > 3) { const M = 60000; if (this.onBoxLabel) this.onBoxLabel({ from: Math.floor(Math.min(l.a, l.b) / M) * M, to: Math.floor(Math.max(l.a, l.b) / M) * M, x: e.clientX, y: e.clientY }); }
+        else { const k = this._boxLabelAt(mx); if (k >= 0 && this.onBoxLabelClick) this.onBoxLabelClick({ index: k, x: e.clientX, y: e.clientY }); }
+        return;
+      }
       if (this._draft) {
         const d = this._draft, p = this._drawingPx(d);
         this._draft = null;

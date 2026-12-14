@@ -43,6 +43,7 @@ import { periodKey, developingProfile, priorProfile, compositeLevels, nakedPocs,
          swingVwap, volumeShelf, PCT_ANCHORS, anchorOf, rawOffsets, percentLadder, adrLadder, reachLevels, conformalLevels,
          noiseArea, moveFan, weekOf } from "./levels.mjs";
 import { resample, sliceBars } from "./resample.mjs";
+import { databoxModel, databoxModelKey, learnedCodes, MODEL_WARMUP } from "./databox_model.mjs";
 
 const RTH_OPEN = 510, RTH_CLOSE = 900;        // 08:30 and 15:00 CT
 const SESSION_OPEN = 1020;                     // 17:00 CT
@@ -225,8 +226,8 @@ const blockSessions = (bars, tf) => 10 * blockWeeks(bars, tf) + 2;
 //   - Tradovate seeds an EMA on its first n values and this lab on the first value. The
 //     declared warm-up leaves that gap under a billionth of a point
 //     (test/mock.test.mjs holds the lanes to the indicator).
-export const DATABOX_STATES = ["", "Long", "Potentially short", "Short", "Potentially long"];
-export const DATABOX_COLORS = ["", "#26a65b", "#e0a341", "#d1566e", "#a8d36a"];
+export const DATABOX_STATES = ["", "Long", "Potentially short", "Short", "Potentially long", "Neutral"];
+export const DATABOX_COLORS = ["", "#26a65b", "#e0a341", "#d1566e", "#a8d36a", "#8a8f98"];
 export function databoxRow(h, rule) {
   const n = h.length, code = new Int8Array(n);
   let side = 0;
@@ -692,7 +693,7 @@ export const STUDIES = {
     },
   },
   databox: {
-    name: "EMA + MACD databox", group: "Oscillators", pane: "sub", kind: "trend",
+    name: "EMA + MACD databox", group: "Oscillators", pane: "sub", kind: "trend", cacheKey: () => databoxModelKey(),
     params: [int("emaFast", "EMA fast (1 = price)", 12, 1, 500), int("emaSlow", "EMA slow", 26, 2, 1000),
              int("fast", "MACD fast", 12, 2, 500), int("slow", "MACD slow", 26, 3, 1000), int("signal", "MACD signal", 9, 2, 200),
              { key: "warn", label: "Warnings", type: "select", default: "both",
@@ -700,9 +701,11 @@ export const STUDIES = {
              { key: "emaRule", label: "EMA row warns when the gap is", type: "select", default: "speed",
                options: [["speed", "Closing faster than the bar before"], ["closer", "Closing at all"], ["slowing", "Moving less than the bar before (momentum slowing)"]] },
              { key: "gateOn", label: "Gate and trade split read", type: "select", default: "both",
-               options: [["both", "Both rows on one side"], ["strict", "Both rows Long / Short, no warning"], ["ema", "The EMA row's side"], ["macd", "The MACD row's side"]] }],
+               options: [["both", "Both rows on one side"], ["strict", "Both rows Long / Short, no warning"], ["ema", "The EMA row's side"], ["macd", "The MACD row's side"]] },
+             { key: "learned", label: "Learned row (fitted to your labels; 1-minute)", type: "select", default: "on",
+               options: [["on", "Show it once a model is fitted"], ["off", "Off"]] }],
     label: (p) => `Databox EMA ${p.emaFast}/${p.emaSlow}${p.emaRule === "closer" ? " (warns on any closing gap)" : p.emaRule === "slowing" ? " (warns as momentum slows)" : ""}, MACD ${p.fast}/${p.slow}/${p.signal}`,
-    warmup: (p) => 10 * (Math.max(p.emaFast, p.emaSlow, p.fast, p.slow) + p.signal), gates: ["with", "against"],
+    warmup: (p) => Math.max(10 * (Math.max(p.emaFast, p.emaSlow, p.fast, p.slow) + p.signal), p.learned === "off" || !databoxModel() ? 0 : MODEL_WARMUP), gates: ["with", "against"],
     terms: { with: "Longs while the box reads long, shorts while it reads short", against: "Longs while the box reads short, shorts while it reads long" },
     hint: "Each row as the databox indicator reads it at bar close: green Long, amber Potentially short, red Short, yellow-green Potentially long. On the MACD row a Potentially is the histogram bar smaller than the one before; on the EMA row, the gap between the EMAs closing by more than it did the bar before. research/databox_predict.mjs found no predictive ability in 2026.",
     compute: (b, p) => {
@@ -719,7 +722,10 @@ export const STUDIES = {
           : a === z ? a : 0;
       }
       const lane = (name, codes) => ({ name, codes, states: DATABOX_STATES, colors: DATABOX_COLORS });
-      return { dir, value: m.hist, lines: [], lanes: [lane(`EMA ${p.emaFast}/${p.emaSlow}`, e), lane(`MACD ${p.fast}/${p.slow}/${p.signal}`, mc)] };
+      const lanes = [lane(`EMA ${p.emaFast}/${p.emaSlow}`, e), lane(`MACD ${p.fast}/${p.slow}/${p.signal}`, mc)];
+      // the learned row (src/databox_model.mjs): drawn only, it never gates; its features are 1-minute ones
+      if (p.learned !== "off" && databoxModel() && !(b.tfMin > 1)) lanes.push(lane("Learned", learnedCodes(b)));
+      return { dir, value: m.hist, lines: [], lanes };
     },
   },
   cci: {
@@ -1022,7 +1028,9 @@ export const studyBars = (bars1m, tf) => memo(bars1m, `bars:${tf}`, () => resamp
 export function computeStudy(bars1m, st, sigTf = 1, sigBars = null) {
   const tf = st.tf || sigTf;
   const b = sigBars && (sigBars.tfMin || 1) === tf ? sigBars : studyBars(bars1m, tf);
-  const out = memo(b, `study:${st.type}:${JSON.stringify(st.params)}`, () => STUDIES[st.type].compute(b, st.params));
+  // a study that reads more than its settings (the databox's learned model) adds that to the key
+  const D = STUDIES[st.type], extra = D.cacheKey ? `:${D.cacheKey()}` : "";
+  const out = memo(b, `study:${st.type}:${JSON.stringify(st.params)}${extra}`, () => D.compute(b, st.params));
   return { bars: b, out, tf };
 }
 

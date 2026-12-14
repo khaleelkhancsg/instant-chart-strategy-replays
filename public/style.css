@@ -539,3 +539,19 @@ button:disabled { opacity: .5; cursor: default; }
   .winnav input[type="date"] { width: 124px; }
   .tfpick label, .keysbtn { display: none; }
 }
+
+/* the learned databox: the label menu and the fit report */
+.boxmenu { position: fixed; z-index: 50; min-width: 190px; background: rgba(13,19,27,.98); border: 1px solid var(--line-2); border-radius: 7px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.55); padding: 6px; display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+.boxmenu .bm-title { color: var(--muted, #9aa4b2); padding: 2px 4px 6px; font-size: 11px; }
+.boxmenu .bm-span { display: block; font-family: ui-monospace, monospace; font-size: 10.5px; }
+.boxmenu button { display: flex; align-items: center; gap: 8px; text-align: left; background: transparent; color: inherit; border: 0; border-radius: 4px; padding: 5px 6px; cursor: pointer; font: inherit; }
+.boxmenu button:hover, .boxmenu button:focus-visible { background: rgba(255,255,255,.08); outline: none; }
+.boxmenu .bm-sw { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.boxmenu .bm-del { color: #e88; } .boxmenu .bm-cancel { opacity: .7; }
+.boxreport { position: fixed; z-index: 40; right: 16px; bottom: 16px; max-width: min(760px, calc(100vw - 32px)); background: rgba(13,19,27,.97);
+  border: 1px solid var(--line-2); border-radius: 7px; box-shadow: 0 10px 28px rgba(0,0,0,.55); padding: 10px 30px 10px 12px; }
+.boxreport.bad { border-color: #a44; }
+.boxreport pre { margin: 0; white-space: pre-wrap; font-size: 11.5px; line-height: 1.45; }
+.boxreport .br-close { position: absolute; top: 6px; right: 6px; background: transparent; border: 0; color: inherit; cursor: pointer; }
+#boxLabelCount { font-size: 9px; margin-left: 2px; }

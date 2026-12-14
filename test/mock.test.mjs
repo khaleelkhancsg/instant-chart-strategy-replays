@@ -548,7 +548,8 @@ console.log("\nthe EMA + MACD databox against Tradovate's own EMA and MACD");
     for (const corner of ["topRight", "bottomLeft", "bottomRight"]) eq(keys({ corner }), keys({}));
     eq(keys({ updates: "close" }), keys({}));
     eq(keys({ fastRow: "off" }), keys({}));
-    eq(keys({}), "dbBars0,dbBars1,dbBars2,dbBox,dbEdge,dbHead,dbLabel0,dbLabel1,dbLabel2,dbState0,dbState1,dbState2");
+    eq(keys({ learnedRow: "on" }), keys({}));
+    eq(keys({}), "dbBars0,dbBars1,dbBars2,dbBars3,dbBox,dbEdge,dbHead,dbLabel0,dbLabel1,dbLabel2,dbLabel3,dbState0,dbState1,dbState2,dbState3");
   });
 }
 

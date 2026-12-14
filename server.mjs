@@ -25,6 +25,7 @@ import { evalBase, evalOf } from "./src/evals.mjs";
 import { resolveStudies, gateKey, studyOnSignal, studyEdge } from "./src/studies.mjs";
 import { listIndicators, loadTools, readIndicator } from "./tradovate/mock/library.mjs";
 import { dataRoutes } from "./src/datajobs.mjs";
+import { databoxRoutes } from "./src/databox_routes.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 5178;
@@ -205,6 +206,7 @@ function serveStatic(res, urlPath) {
 }
 
 const dataApi = dataRoutes({ here: HERE, port: PORT, sendJson, readBody });
+const databoxApi = databoxRoutes({ here: HERE, port: PORT, sendJson, readBody });
 
 const server = http.createServer(async (req, res) => {
   // This listens on the whole network, so what a request says can never be what stops the server.
@@ -347,6 +349,9 @@ const server = http.createServer(async (req, res) => {
 
     // ── the data panel ──
     if (p.startsWith("/api/data/")) return await dataApi(req, res, url);
+
+    // ── the learned databox: labels and fits ──
+    if (p.startsWith("/api/databox/")) return await databoxApi(req, res, url);
 
     // ── the chart link ──
     if (p === "/api/chart/events") return chartEvents(req, res);
