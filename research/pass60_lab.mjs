@@ -124,16 +124,23 @@ function dayContext() {
   DAYCTX = { ctx, medV: med("vxnMove"), medA: med("adr") };
   return DAYCTX;
 }
+// dll (2026-12-15): the platform's daily loss limit as Topstep enforces it: the moment the day's live P&L (closed
+// trades + this trade's worst point) touches -dailyLossLimit, the trade is closed there and the day is over. Without
+// it the rules replay only stops taking trades once the day's CLOSED P&L is past the limit.
+let DLL = false;
 function resized(trades, s, R, policy, c0) {
   const end = s + R.windowDays * DAYMS, out = [];
-  let bal = 0, peak = 0, locked = false, day = -1, dayEnd = 0, streak = 0, lastPnl = 0, lastLots = c0;
+  let bal = 0, peak = 0, locked = false, day = -1, dayEnd = 0, streak = 0, lastPnl = 0, lastLots = c0, dayPnl = 0, dayOut = false;
   for (const t of trades) {
     if (t.entryTime < s) continue; if (t.entryTime >= end) break;
-    if (t.tday !== day) { if (day >= 0) { peak = Math.max(peak, dayEnd); if (peak >= R.trailingDD) locked = true; } day = t.tday; }
+    if (t.tday !== day) { if (day >= 0) { peak = Math.max(peak, dayEnd); if (peak >= R.trailingDD) locked = true; } day = t.tday; dayPnl = 0; dayOut = false; }
+    if (DLL && dayOut) continue;
     const floor = locked ? 0 : peak - R.trailingDD, st = { day: (DAYCTX || dayContext()).ctx.get(t.tday), bal, cushion: bal - floor, need: R.profitTarget - bal, daysLeft: (end - t.entryTime) / DAYMS, R, streak, lastPnl, lastLots, perLot: Math.abs(t.pnl / t.contracts) };
     const lots = Math.max(1, Math.min(20, Math.round(policy(st) * (t.contracts / c0)))), k = lots / t.contracts;
-    out.push({ ...t, contracts: lots, pnl: t.pnl * k, gross: t.gross * k, fees: t.fees * k, mae: t.mae * k, mfe: t.mfe * k });
-    bal += t.pnl * k; dayEnd = bal; lastPnl = t.pnl * k; lastLots = lots; streak = lastPnl > 0 ? streak + 1 : 0;
+    let pnl = t.pnl * k, mae = t.mae * k;
+    if (DLL && R.dailyLossLimit > 0 && dayPnl + Math.min(mae, pnl) <= -R.dailyLossLimit) { pnl = -R.dailyLossLimit - dayPnl; mae = Math.min(mae, pnl); dayOut = true; }
+    out.push({ ...t, contracts: lots, pnl, gross: t.gross * k, fees: t.fees * k, mae, mfe: Math.max(t.mfe * k, pnl) });
+    bal += pnl; dayEnd = bal; dayPnl += pnl; lastPnl = pnl; lastLots = lots; streak = lastPnl > 0 ? streak + 1 : 0;
   }
   return out;
 }
@@ -146,6 +153,7 @@ function dayScale(st, p) {
   return c.news ? k * (p.news ?? 1) : k;
 }
 const POLICIES = {
+  fixed: (p) => (st) => p.L0,
   // batch 10: L0 lots on an ordinary day, scaled by the day's expected move; optionally on top of a state rule
   day: (p) => { const inner = p.inner ? POLICIES[p.inner.kind](p.inner) : null; return (st) => (inner ? inner(st) : p.L0) * dayScale(st, p); },
   // press after wins (the person, 2026-12-15): L0, plus `step` lots for each win in a row (up to `steps`), back to L0 after a loss
@@ -250,6 +258,7 @@ function mlTrades(cfg, t) {
 function runStrategyBars(cfg) { const tfMin = cfg.params.timeframeMin ?? cfg.s.timeframeMin ?? 1; return resampleBars(bars, tfMin); }
 
 async function select(t) {
+  DLL = !!t.dll;
   const cfg = await cfgOf(t), tr = t.ml ? mlTrades(cfg, t) : rangeRun(bars, cfg, D("2025-01-01"), NOCLOCK ? LAST : D("2026-08-15")), R = cfg.rules;
   const pol = t.policy ? POLICIES[t.policy.kind](t.policy) : null, c0 = cfg.exec.contracts;
   const r = SEL.map((p) => (pol ? ratePolicy(tr, R, p, pol, c0) : rate(tr, R, p))), worst = Math.min(...r.map((x) => x.pass)), mean = r.reduce((a, x) => a + x.pass, 0) / r.length;
@@ -267,6 +276,7 @@ function named(base, ev, o) {
   if (o.risk) bits.push("RISK " + Object.entries(o.risk).map(([k, v]) => `${k}=${v}`).join(","));
   if (o.basis) bits.push(`BASIS ${o.basis.kind}${o.basis.n ? o.basis.n : ""}`);
   if (o.ml) bits.push("AI " + Object.entries(o.ml).map(([k, v]) => `${k}=${v}`).join(","));
+  if (o.dll) bits.push("DLL-LIVE");
   if (o.policy) bits.push("SIZE " + Object.entries(o.policy).map(([k, v]) => `${k}=${typeof v === "object" ? "(" + Object.entries(v).map(([a, z]) => a + ":" + z).join(",") + ")" : v}`).join(","));
   return { name: `${ACC[ev].tag} ${base}${bits.length ? " " + bits.join(" ") : ""}`, base, ev, ...o };
 }
@@ -359,6 +369,16 @@ const BATCHES = {
   }),
   // 12: the books as shipped, for reference (no overrides)
   12: () => ["3000", "1250"].flatMap((ev) => BOOKS.map((base) => named(base, ev, {}))),
+  // 13 (2026-12-15): the 25K settings again with the $600 daily limit enforced live (the platform liquidates at it):
+  //     each book's best 25K setting, and the books as shipped
+  13: () => {
+    const out = [];
+    for (const base of BOOKS) {
+      const b = bestOf("1250", base); out.push(named(base, "1250", { ...b, dll: true, ...(b.policy ? {} : { policy: { kind: "fixed", L0: (b.exec && b.exec.contracts) || 3 } }) }));
+      out.push(named(base, "1250", { dll: true, policy: { kind: "fixed", L0: base === "donchian_1250" || base === "donchian_shipped" ? 4 : 10 } }));
+    }
+    return out;
+  },
   // 7: risk preservation: breakeven after a gain, trailing stops, stop for the day after a number of losers
   7: () => ["3000", "1250"].flatMap((ev) => BOOKS.flatMap((base) => {
     const b = bestOf(ev, base), out = [];
@@ -378,6 +398,7 @@ const BATCHES = {
 if (args.includes("--confirm")) {
   const name = arg("--confirm"), rows = fs.readFileSync(TRIALS, "utf8").trim().split(/\r?\n/).map((l) => JSON.parse(l)), t = rows.reverse().find((r) => r.name === name);
   if (!t) throw new Error(`no trial named ${name}`);
+  DLL = !!t.dll;
   const cfg = await cfgOf(t), tr = t.ml ? mlTrades(cfg, t) : rangeRun(bars, cfg, D("2026-06-01"), bars.ts[bars.count - 1]), R = cfg.rules;
   const pol = t.policy ? POLICIES[t.policy.kind](t.policy) : null, c0 = cfg.exec.contracts, rt = (x) => (pol ? ratePolicy(x, R, FWD, pol, c0) : rate(x, R, FWD)), real = rt(tr);
   const tw = []; for (let k = 1; k <= 10; k++) tw.push(rt(rangeRun(bars, nullCfg(cfg, k), D("2026-06-01"), bars.ts[bars.count - 1])).pass);

@@ -61,3 +61,19 @@ sizes too small to buy a lot.)
   the VXN's daily move: 12.4 / 22.1.
 - Risk sizing (fixed dollars at the stop) is worse than the books' own sizing everywhere: 25K best 54.4, 50K best 28.2.
 - No new candidates; nothing forward-tested.
+
+## The $600 daily limit (2026-12-15)
+
+The person: "the daily limit for 25k is 600 dollars, the max loss limit is 1000. Is this what was noted when testing?"
+- The $1,000 max loss was modelled as the platform has it: EOD trailing, locked at the start once the EOD peak reaches
+  +$1,000, breached on live equity (a trade's worst point).
+- The $600 daily limit was modelled only as the rules replay's soft lockout: no new trade once the day's CLOSED P&L was at
+  -$600. The books as shipped (donchian_1250, donchian_shipped) also carry the engine's exact day cap, so for them it was
+  right. The loop's 25K book (donchian_eff_rth) does not, so a trade could carry the day past -$600 and count in full.
+- How often (25K best, 1 lot / 2 after a win, 2025-01 to 2026-10-30): 27 of 354 trading days (7.6%) touched -$600 live,
+  20 of them still past it at the trade's close; 21 single trades lost more than $600 (worst -$1,499).
+- Batch 13 re-scores with the limit enforced live (research/pass60_lab.mjs `dll`: the trade closed the moment the day's
+  live P&L touches -$600, and the day over). 25K best: 66.3 / 95.7 / 66.7 / 53.3, worst 53.3 (65.2 before); held back
+  35.9% either way. Not a candidate. The shipped books are unchanged (they already cap).
+- mnqDonchian1m.js's 25K preset now enforces it live (the stop no further than the day limit, booked at the limit once
+  commission is counted); verify_1m.mjs holds it to the engine's exact $600 cap, 365 of 365 trades.

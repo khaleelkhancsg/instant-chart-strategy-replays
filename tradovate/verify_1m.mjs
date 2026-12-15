@@ -7,7 +7,7 @@
 // a side) on data/mnq_1m_beta.bin from 2025-06-01, then checked against runStrategy on the same bars:
 //   1. 50K shipped on 1-minute bars = donchian_shipped on the $3,000 eval, every trade from 2026-01-01
 //   2. 25K best on 1-minute bars = the 60% loop's 25K setting (research/pass60_best_90dv2.json) at its fixed 2 lots,
-//      without the $600 day limit (the engine run has none; the loop applied it in the combine replay)
+//      with the $600 day limit enforced live, as the platform does (the engine's exact day cap)
 //   3. both presets on 2-minute bars = the same trades as on 1-minute bars
 //   4. a forming bar: map() re-called with half-built bars before each final call, "close" and "live" updates,
 //      gives the same trades
@@ -79,7 +79,9 @@ compare("50K shipped, 1-minute bars = donchian_shipped ($3,000 eval), every trad
 const best = JSON.parse(fs.readFileSync(path.join(ROOT, "research", "pass60_best_90dv2.json"), "utf8"))["1250|donchian_eff_rth"];
 const c25 = await L.resolveConfig({ strategy: "donchian_eff_rth", eval: "1250", params: best.params, exec: { ...best.exec, slippageTicks: 1 }, filter: best.filter, rules: { evaluateOn: "intraday", ...(best.rules || {}) }, studies: best.studies });
 c25.exec.dayMaxLosses = best.risk.maxLosses;
-const p25 = { preset: "best25k", __noPress: true, __dayLossLimit: 0 };
+// the $600 day limit as the platform enforces it (live): the engine's exact day cap, as the 50K book has at $1,000
+c25.exec.dayLossStopUsd = 600; c25.exec.dayLossStopMode = "exact"; c25.exec.exactLossIncludesFees = true;
+const p25 = { preset: "best25k", __noPress: true };
 const ind25 = runInd(B1, p25);
 compare("25K best, 1-minute bars = the loop's setting at 2 lots, every trade from 2026-01-01", ind25, labTrades(c25));
 // 3. 2-minute bars
