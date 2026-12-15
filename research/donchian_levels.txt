@@ -1,0 +1,29 @@
+  levels built, 1s
+Levels around a Donchian signal: AHEAD = one between entry and target (into resistance); BROKE = one just behind (cleared).
+Groups learned on one year, the worst skipped in the other; $ a trade per contract; p from 5,000 random skips of as many trades.
+
+25K donchian_1250: 2025 276 trades ($6.81 a contract), 2026 198 ($16.40)
+  AHEAD floor pivots                       skip no  2025 +3.30 / +17.33 -> 2026 +10.05 / +37.39 (share 77% / 23%)  gain +20.99 p 0.077 | 2026-learned: skip no, 2025 gain +10.52
+  BROKE round 100s                         skip no  2025 +6.44 / +9.71 -> 2026 +10.05 / +47.04 (share 83% / 17%)  gain +30.64 p 0.039 | 2026-learned: skip no, 2025 gain +2.90  <-- HOLDS both ways
+  AHEAD any family                         skip yes 2025 - / +6.51 -> 2026 - / +16.40 (share 0% / 100%)  gain - p NaN | 2026-learned: skip yes, 2025 gain +20.45
+  BROKE any family                         skip yes 2025 +7.04 / +6.60 -> 2026 +11.24 / +19.90 (share 40% / 60%)  gain -5.16 p 0.724 | 2026-learned: skip no, 2025 gain -0.20
+  COUNT AHEAD (0 / 1-2 / 3+)               skip 3+  2025 - / +13.65 / +1.12 -> 2026 - / +18.83 / +14.61 (share 0% / 42% / 58%)  gain +2.43 p 0.406 | 2026-learned: skip 3+, 2025 gain +7.29
+
+25K donchian_shipped: 2025 279 trades ($6.61 a contract), 2026 203 ($8.99)
+  BROKE swings 5/5                         skip no  2025 +6.37 / +8.83 -> 2026 +0.61 / +57.27 (share 85% / 15%)  gain +48.29 p 0.008 | 2026-learned: skip no, 2025 gain +2.23  <-- HOLDS both ways
+  AHEAD round 100s                         skip yes 2025 +12.76 / -3.43 -> 2026 +21.64 / -4.04 (share 51% / 49%)  gain +12.65 p 0.050 | 2026-learned: skip yes, 2025 gain +6.15  <-- HOLDS both ways
+  BROKE round 100s                         skip no  2025 +4.71 / +22.34 -> 2026 +3.08 / +41.76 (share 85% / 15%)  gain +32.77 p 0.038 | 2026-learned: skip no, 2025 gain +15.73  <-- HOLDS both ways
+  AHEAD any family                         skip yes 2025 - / +6.28 -> 2026 - / +8.99 (share 0% / 100%)  gain - p NaN | 2026-learned: skip yes, 2025 gain +45.15
+  BROKE any family                         skip yes 2025 +10.21 / +3.68 -> 2026 +3.50 / +13.10 (share 43% / 57%)  gain -5.48 p 0.720 | 2026-learned: skip no, 2025 gain -2.93
+  COUNT AHEAD (0 / 1-2 / 3+)               skip 3+  2025 - / +11.21 / +2.78 -> 2026 - / +23.37 / +0.91 (share 0% / 36% / 64%)  gain +14.38 p 0.090 | 2026-learned: skip 3+, 2025 gain +5.30
+
+50K donchian_shipped: 2025 320 trades ($12.09 a contract), 2026 244 ($6.59)
+  AHEAD naked POCs                         skip no  2025 +12.82 / - -> 2026 +5.76 / +107.28 (share 99% / 1%)  gain +100.69 p 0.052 | 2026-learned: skip no, 2025 gain -22.64
+  AHEAD initial balance 60m                skip yes 2025 +15.21 / +1.53 -> 2026 +11.93 / -10.55 (share 76% / 24%)  gain +5.34 p 0.092 | 2026-learned: skip yes, 2025 gain +3.12
+  BROKE initial balance 60m                skip yes 2025 +13.13 / +2.35 -> 2026 +11.88 / -46.83 (share 91% / 9%)  gain +5.29 p 0.009 | 2026-learned: skip yes, 2025 gain +1.04  <-- HOLDS both ways
+  AHEAD round 100s                         skip yes 2025 +17.42 / +3.20 -> 2026 +16.07 / -3.88 (share 52% / 48%)  gain +9.48 p 0.069 | 2026-learned: skip yes, 2025 gain +5.33
+  AHEAD any family                         skip yes 2025 - / +11.55 -> 2026 +44.94 / +6.43 (share 0% / 100%)  gain +38.35 p 0.568 | 2026-learned: skip yes, 2025 gain +42.80
+  BROKE any family                         skip yes 2025 +17.06 / +7.86 -> 2026 +10.02 / +4.24 (share 41% / 59%)  gain +3.43 p 0.342 | 2026-learned: skip yes, 2025 gain +4.97
+  COUNT AHEAD (0 / 1-2 / 3+)               skip 3+  2025 - / +16.62 / +7.96 -> 2026 +44.94 / +17.06 / +0.50 (share 0% / 36% / 64%)  gain +10.79 p 0.120 | 2026-learned: skip 3+, 2025 gain +5.66
+
+rules: 99; step (1) 5 (luck about 5.0); hold both ways 5. 3s

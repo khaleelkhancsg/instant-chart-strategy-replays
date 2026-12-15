@@ -708,6 +708,9 @@ is the study, on `data/topstepx_raw_1m.bin` for the forward bars (`lib_pct.mjs` 
   The VWAP-distance skip read at the signal (cut 7.99 1m ATRs from 2025) lifts donchian_1250 to 67.9 / 66.7 / 71.8%
   (2025 / 2026 / held back) against random skips' 37.0 / 48.7 / 49.3, but hurts the other two set-ups and was picked
   after seeing 2026: a forward-test lead (`research/donchian_vwapdist_control.mjs`).
+  `research/donchian_levels.mjs`: 15 level families around each Donchian signal (a level between entry and target, one
+  just cleared): 5 of 99 rules hold, luck's count. Only round 100s carry a thread: just through one did better in
+  2019-24, 2025 and 2026 for donchian_1250 and the 25K shipped (`research/donchian_round100_check.mjs`); a lead.
 - **The learned databox** (2026-12-14): the person labels stretches of the chart with what the whole box
   should read (✎ Label in the toolbar: drag across time, pick Long / Potentially short / Short / Potentially long /
   Neutral; click a label to change or remove it), and **Recalculate** fits a model to every label.

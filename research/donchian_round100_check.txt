@@ -1,0 +1,12 @@
+25K donchian_1250
+  2019-2024  2022 trades  AHEAD round 100: no +3.02 / yes +3.16 (25% yes)   BROKE round 100: no +2.22 / yes +14.77 (7% yes)
+  2025       276 trades  AHEAD round 100: no +14.61 / yes -5.89 (38% yes)   BROKE round 100: no +6.44 / yes +9.71 (11% yes)
+  2026       198 trades  AHEAD round 100: no +20.79 / yes +11.13 (45% yes)   BROKE round 100: no +10.05 / yes +47.04 (17% yes)
+25K donchian_shipped
+  2019-2024  2147 trades  AHEAD round 100: no +4.12 / yes +6.87 (24% yes)   BROKE round 100: no +4.45 / yes +9.07 (7% yes)
+  2025       279 trades  AHEAD round 100: no +12.76 / yes -3.43 (38% yes)   BROKE round 100: no +4.71 / yes +22.34 (11% yes)
+  2026       203 trades  AHEAD round 100: no +21.64 / yes -4.04 (49% yes)   BROKE round 100: no +3.08 / yes +41.76 (15% yes)
+50K donchian_shipped
+  2019-2024  2437 trades  AHEAD round 100: no +3.26 / yes +7.47 (25% yes)   BROKE round 100: no +4.11 / yes +6.96 (7% yes)
+  2025       320 trades  AHEAD round 100: no +17.42 / yes +3.20 (38% yes)   BROKE round 100: no +9.64 / yes +34.11 (10% yes)
+  2026       244 trades  AHEAD round 100: no +16.07 / yes -3.88 (48% yes)   BROKE round 100: no +9.19 / yes -7.94 (15% yes)
