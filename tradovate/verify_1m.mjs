@@ -1,0 +1,102 @@
+// Does mnqDonchian1m.js (TradingCustomIndicators/tradovate) trade what the lab's engine trades?
+//
+//   node --max-old-space-size=12288 tradovate/verify_1m.mjs
+//
+// The indicator is loaded as Tradovate would load it (CommonJS, new calculator(), props, init(), map(d, i) once a
+// bar, in order) and run in its research convention (props.__research: orders from the next open, 1 tick of slippage
+// a side) on data/mnq_1m_beta.bin from 2025-06-01, then checked against runStrategy on the same bars:
+//   1. 50K shipped on 1-minute bars = donchian_shipped on the $3,000 eval, every trade from 2026-01-01
+//   2. 25K best on 1-minute bars = the 60% loop's 25K setting (research/pass60_best_90dv2.json) at its fixed 2 lots,
+//      without the $600 day limit (the engine run has none; the loop applied it in the combine replay)
+//   3. both presets on 2-minute bars = the same trades as on 1-minute bars
+//   4. a forming bar: map() re-called with half-built bars before each final call, "close" and "live" updates,
+//      gives the same trades
+//   5. the 25K pressing: 1 lot, 2 after a winning trade, on its own trades
+// Trades are matched by the 2-minute bar they entered and left on, side, size and dollars (to the cent).
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadBars } from "../src/data.mjs";
+import { resample, sliceBars, indexAtOrAfter } from "../src/resample.mjs";
+import { runStrategy } from "../src/run.mjs";
+import { loadIndicator as loadWith } from "./mock/runtime.mjs";
+import { loadTools } from "./mock/library.mjs";
+import * as L from "../mcp/lab.mjs";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, "..");
+const SRC = path.join(ROOT, "..", "TradingCustomIndicators", "tradovate", "mnqDonchian1m.js");
+const MOD = loadWith(fs.readFileSync(SRC, "utf8"), loadTools());
+const D = (s) => Date.parse(s + "T00:00:00Z"), FROM = D("2026-01-01");
+const { bars: ALL } = loadBars(path.join(ROOT, "data", "mnq_1m_beta.bin"));
+const B1 = sliceBars(ALL, indexAtOrAfter(ALL.ts, D("2025-06-01")), ALL.count); B1.count = B1.close.length;
+const B2 = resample(B1, 2); B2.count = B2.close.length;
+const defaults = Object.fromEntries(Object.entries(MOD.params).map(([k, s]) => [k, s.def]));
+const results = [];
+const check = (name, ok, detail) => { results.push(ok); console.log((ok ? "  PASS  " : "  FAIL  ") + name + (detail ? "   " + detail : "")); };
+
+const mkD = (T, i, last, partial) => {
+  const o = T.open[i], c = partial ? (T.open[i] + T.close[i]) / 2 : T.close[i];
+  const h = partial ? Math.max(o, c) : T.high[i], l = partial ? Math.min(o, c) : T.low[i];
+  return { open: () => o, high: () => h, low: () => l, close: () => c, volume: () => T.volume[i], value: () => c,
+           timestamp: () => new Date(T.ts[i]), index: () => i, isLast: () => last };
+};
+// the indicator's trades: each fill and exit at the 2-minute bar (bucket) it happened on
+function runInd(T, props, { forming = false } = {}) {
+  const calc = new MOD.calculator(); calc.props = { ...defaults, ...props, __research: true }; calc.init();
+  const trades = []; let open = null;
+  // the bar's fills and exits, in the order the indicator recorded them
+  const take = (out) => { for (const r of out._ev.closes) { const b = Math.floor(r.B.ms / 120000);
+    for (const e of r.ev.seq) { if (e.t === "fill") open = { inB: b, dir: e.dir, lots: e.lots }; else { trades.push({ ...open, outB: e.atMs !== undefined ? Math.floor(e.atMs / 120000) : b, why: e.why, pnl: e.pnl }); open = null; } } } };
+  for (let i = 0; i < T.count; i++) {
+    if (forming) calc.map(mkD(T, i, true, true), i);           // a tick part-way through the bar: never booked
+    take(calc.map(mkD(T, i, forming, false), i));
+  }
+  if (forming) take(calc.map(mkD(T, T.count - 1, false, false), T.count - 1));   // the last bar, finished
+  return trades;
+}
+// the engine's trades, by 2-minute bar
+function labTrades(cfg) {
+  const tr = runStrategy(ALL, cfg.s, cfg.params, cfg.exec, { filter: cfg.filter, studies: cfg.studies }).trades;
+  const tf = resample(ALL, cfg.params.timeframeMin || 2);
+  return tr.map((t) => ({ inB: Math.floor(tf.ts[t.entryIdx] / 120000), outB: Math.floor(tf.ts[t.exitIdx] / 120000), dir: t.dir, lots: t.contracts, pnl: t.pnl, why: t.reason }));
+}
+function compare(label, mine, lab) {
+  const a = mine.filter((t) => t.inB * 120000 >= FROM), b = lab.filter((t) => t.inB * 120000 >= FROM && t.inB * 120000 <= B1.ts[B1.count - 1] - 86400000 * 2);
+  const key = (t) => t.inB + ":" + t.dir, byKey = new Map(a.map((t) => [key(t), t]));
+  let same = 0, first = null;
+  for (const t of b) { const u = byKey.get(key(t)); if (u && u.outB === t.outB && u.lots === t.lots && Math.abs(u.pnl - t.pnl) < 0.01) same++; else if (!first) first = { lab: t, indicator: u || null }; }
+  const extra = a.filter((t) => t.inB * 120000 <= B1.ts[B1.count - 1] - 86400000 * 2).length - b.length;
+  check(label, same === b.length && extra === 0, `${same} of ${b.length} identical${extra ? `, indicator has ${extra} more` : ""}; lab $${b.reduce((s, t) => s + t.pnl, 0).toFixed(0)}` + (first ? `; first difference ${JSON.stringify(first)}` : ""));
+}
+const sameTrades = (label, a, b) => { const s = (x) => JSON.stringify(x.map((t) => [t.inB, t.outB, t.dir, t.lots, Math.round(t.pnl * 100)])); check(label, s(a) === s(b), `${a.length} and ${b.length} trades`); };
+
+// 1. 50K shipped
+const c50 = await L.resolveConfig({ strategy: "donchian_shipped", eval: "3000" });
+const ind50 = runInd(B1, { preset: "shipped50k" });
+compare("50K shipped, 1-minute bars = donchian_shipped ($3,000 eval), every trade from 2026-01-01", ind50, labTrades(c50));
+// 2. 25K best (fixed 2 lots, no $600 day limit: the engine run's terms)
+const best = JSON.parse(fs.readFileSync(path.join(ROOT, "research", "pass60_best_90dv2.json"), "utf8"))["1250|donchian_eff_rth"];
+const c25 = await L.resolveConfig({ strategy: "donchian_eff_rth", eval: "1250", params: best.params, exec: { ...best.exec, slippageTicks: 1 }, filter: best.filter, rules: { evaluateOn: "intraday", ...(best.rules || {}) }, studies: best.studies });
+c25.exec.dayMaxLosses = best.risk.maxLosses;
+const p25 = { preset: "best25k", __noPress: true, __dayLossLimit: 0 };
+const ind25 = runInd(B1, p25);
+compare("25K best, 1-minute bars = the loop's setting at 2 lots, every trade from 2026-01-01", ind25, labTrades(c25));
+// 3. 2-minute bars
+sameTrades("50K shipped: 2-minute bars give the 1-minute bars' trades", runInd(B2, { preset: "shipped50k" }), ind50);
+sameTrades("25K best: 2-minute bars give the 1-minute bars' trades", runInd(B2, p25), ind25);
+// 4. forming bars (a slice, for time)
+const S1 = sliceBars(B1, indexAtOrAfter(B1.ts, D("2026-02-01")), indexAtOrAfter(B1.ts, D("2026-04-01"))); S1.count = S1.close.length;
+for (const [lab, pr] of [["50K shipped", { preset: "shipped50k" }], ["25K best", p25]]) {
+  const plain = runInd(S1, pr);
+  sameTrades(`${lab}: half-built bars re-mapped before each final call, "close" updates`, runInd(S1, pr, { forming: true }), plain);
+  sameTrades(`${lab}: the same, "live" updates`, runInd(S1, { ...pr, updates: "live" }, { forming: true }), plain);
+}
+// 5. pressing
+const pr = runInd(B1, { preset: "best25k", __dayLossLimit: 0 });
+let bad = 0, last = false;
+for (const t of pr) { if (t.lots !== (last ? 2 : 1)) bad++; last = t.pnl > 0; }
+check("25K best pressing: 1 lot, 2 after a winning trade", bad === 0 && pr.length > 100, `${bad} off of ${pr.length}; 2-lot trades ${pr.filter((t) => t.lots === 2).length}`);
+
+console.log(`\n${results.filter(Boolean).length} of ${results.length} checks pass`);
+process.exit(results.every(Boolean) ? 0 : 1);

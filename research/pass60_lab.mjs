@@ -357,6 +357,8 @@ const BATCHES = {
       }
     return out;
   }),
+  // 12: the books as shipped, for reference (no overrides)
+  12: () => ["3000", "1250"].flatMap((ev) => BOOKS.map((base) => named(base, ev, {}))),
   // 7: risk preservation: breakeven after a gain, trailing stops, stop for the day after a number of losers
   7: () => ["3000", "1250"].flatMap((ev) => BOOKS.flatMap((base) => {
     const b = bestOf(ev, base), out = [];

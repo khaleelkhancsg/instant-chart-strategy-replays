@@ -23,13 +23,14 @@
     "databox:fit": "node --max-old-space-size=8192 databox_fit.mjs",
     "test:mock": "node test/mock.test.mjs",
     "test:learned": "node --max-old-space-size=8192 test/databox_learned.test.mjs",
+    "verify:1m": "node --max-old-space-size=12288 tradovate/verify_1m.mjs",
     "test:ui": "node --max-old-space-size=4096 test/ui.test.mjs",
     "test:levels": "node --max-old-space-size=4096 test/levels.test.mjs",
     "test:store": "node --disable-warning=ExperimentalWarning test/store.test.mjs",
     "test:data": "node --disable-warning=ExperimentalWarning test/data_routes.test.mjs",
     "test:pull": "python bot/test_pull_topstepx_raw.py",
     "test:news": "node --max-old-space-size=8192 test/news.test.mjs",
-    "check": "npm test && npm run audit && npm run parity && npm run test:mcp && npm run test:link && npm run test:mock && npm run test:learned && npm run test:ui && npm run test:levels && npm run test:store && npm run test:data && npm run test:pull && npm run test:news && npm run verify:tradovate"
+    "check": "npm test && npm run audit && npm run parity && npm run test:mcp && npm run test:link && npm run test:mock && npm run test:learned && npm run test:ui && npm run test:levels && npm run test:store && npm run test:data && npm run test:pull && npm run test:news && npm run verify:tradovate && npm run verify:1m"
   },
   "engines": { "node": ">=18" }
 }
