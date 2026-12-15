@@ -16,6 +16,8 @@
 //   7. the $1,250 bot preset with the VWAP skip on = donchian_1250 with a gate refusing signals whose last closed 1-minute
 //      bar is 7.3+ 1-minute ATRs (lab atr 14) past the RTH VWAP on the signal's side, read from the 1-minute bars
 //   8. the $1,250 bot (skip off) on 2-minute bars = on 1-minute bars; half-built bars with the skip on
+//   9. the display tags on every 2026 signal = the lab's own readings: the side of the developing RTH value area
+//      (src/levels.mjs developingProfile), a pin bar against the signal in the 5 two-minute bars before, the round 100s
 // Trades are matched by the 2-minute bar they entered and left on, side, size and dollars (to the cent).
 
 import fs from "node:fs";
@@ -28,6 +30,7 @@ import { loadIndicator as loadWith } from "./mock/runtime.mjs";
 import { loadTools } from "./mock/library.mjs";
 import * as L from "../mcp/lab.mjs";
 import { atr } from "../src/indicators.mjs";
+import { developingProfile } from "../src/levels.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, "..");
 const SRC = path.join(ROOT, "..", "TradingCustomIndicators", "tradovate", "mnqDonchian1m.js");
@@ -126,6 +129,26 @@ compare("$1,250 bot, VWAP skip off, 1-minute bars = donchian_1250 ($1,250 eval),
   const plain = runInd(S1, { preset: "bot1250" });
   sameTrades(`$1,250 bot (skip on): half-built bars re-mapped before each final call, "close" updates`, runInd(S1, { preset: "bot1250" }, { forming: true }), plain);
   sameTrades(`$1,250 bot (skip on): the same, "live" updates`, runInd(S1, { preset: "bot1250", updates: "live" }, { forming: true }), plain);
+}
+
+// 9. the tags
+{
+  const calc = new MOD.calculator(); calc.props = { ...defaults, preset: "bot1250", __research: true }; calc.init();
+  const sigs = [];
+  for (let i = 0; i < B1.count; i++) { const o = calc.map(mkD(B1, i, false, false), i); for (const r of o._ev.closes) if (r.B.sig !== 0 && r.B.ms >= FROM) sigs.push(r.B); }
+  const vp = developingProfile(B1, { anchor: "rth" });
+  const pin = (k) => { const o = B2.open[k], h = B2.high[k], l = B2.low[k], c = B2.close[k], body = Math.max(Math.abs(c - o), 0.25), up = h - Math.max(o, c), dn = Math.min(o, c) - l; return up >= body && dn <= 0.5 * up ? -1 : dn >= body && up <= 0.5 * dn ? 1 : 0; };
+  let vOk = 0, vN = 0, pOk = 0, rOk = 0, first = null;
+  for (const B of sigs) {
+    const i = indexAtOrAfter(B1.ts, B.ms + 120000) - 1, k = indexAtOrAfter(B2.ts, B.ms), d = B.sig;
+    if (Number.isFinite(vp.vah[i])) { vN++; const above = B.c > vp.vah[i], below = B.c < vp.val[i], side = !above && !below ? 1 : (d > 0 ? above : below) ? 0 : 2; if (side === B.valueSide) vOk++; else if (!first) first = { ms: B.ms, lab: side, indicator: B.valueSide, vah: vp.vah[i], val: vp.val[i], c: B.c }; }
+    let ref = false; for (let j = k - 5; j < k; j++) if (j >= 0 && pin(j) === -d) ref = true; if (ref === B.refused) pOk++;
+    const behind = d > 0 ? Math.floor(B.c / 100) * 100 : Math.ceil(B.c / 100) * 100, back = d * (B.c - behind), want = back > 0 && back <= 0.5 * B.atr;
+    if (want === B.tags.some((t) => t.startsWith("cleared"))) rOk++;
+  }
+  check("tags: inside / outside the developing RTH value area = the lab's developingProfile, every 2026 signal in RTH", vOk === vN && vN > 100, `${vOk} of ${vN}` + (first ? `; first difference ${JSON.stringify(first)}` : ""));
+  check("tags: 'broke a refusal' = a pin bar against it in the 5 two-minute bars before", pOk === sigs.length, `${pOk} of ${sigs.length}; ${sigs.filter((B) => B.refused).length} tagged`);
+  check("tags: 'cleared' a round 100 within 0.5 ATR behind", rOk === sigs.length, `${rOk} of ${sigs.length}; ${sigs.filter((B) => B.tags.some((t) => t.startsWith("cleared"))).length} tagged`);
 }
 
 console.log(`\n${results.filter(Boolean).length} of ${results.length} checks pass`);
