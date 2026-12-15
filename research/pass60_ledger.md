@@ -95,3 +95,12 @@ limit, the day is over; the engine's own day cap is off so it acts once, at the 
   combine failed (twin 13.8%). Its win rate went from 74.1% (2025) and 72.4% (2026 to Jul 14) to 62.4% Jul 15 - Oct 30,
   under its 68.9% break-even: -$2,743 (Aug -$1,615, Oct -$1,862). NOT CONFIRMED.
 - The held-back months have now been used for 9 confirmations; they no longer test anything cleanly.
+
+## Same book, both accounts (2026-12-15)
+
+Held back (Jul 15 - Sep 30 starts, 90-day clock, live day limit, twins 10 seeds):
+- 25K donchian_shipped (its 25K settings): 43.6% pass, twin 29.1%; selection 46.4 / 40.8 / 17.8 / 41.0.
+- 25K donchian_1250: 44.9%, twin 42.4%; selection 53.6 / 37.5 / 76.7 / 52.4.
+- 50K donchian_shipped: 56.4%, twin 28.1%; selection 43.6 / 46.2 / 21.1 / 44.8.
+The same book passes 13 points less on the 25K in these months, with the same lead over its twin as in
+selection: about 2.5 independent samples, so within noise. None confirmed.

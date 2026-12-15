@@ -1,1 +1,4 @@
 {"name":"25K donchian_eff_rth contracts=2 dayBreakerUsd=0 dayProfitBlockUsd=400 tpAtrMult=1.25 slAtrMult=4 staleBars=20 startCt=510 endCt=840 GATE daylevels@1m:nochase RISK maxLosses=1 BASIS atr14 SIZE kind=fixed,L0=2","at":"2026-12-15T19:41:45.260Z","selection":[65.7,62,63.3,77.1],"forward":0,"fail":100,"twin":13.8,"confirmed":false}
+{"name":"25K donchian_shipped","at":"2026-12-15T21:04:57.336Z","selection":[46.4,40.8,17.8,41],"forward":43.6,"fail":56.4,"twin":29.1,"confirmed":false}
+{"name":"25K donchian_1250","at":"2026-12-15T21:04:58.354Z","selection":[53.6,37.5,76.7,52.4],"forward":44.9,"fail":55.1,"twin":42.4,"confirmed":false}
+{"name":"50K donchian_shipped","at":"2026-12-15T21:04:59.217Z","selection":[43.6,46.2,21.1,44.8],"forward":56.4,"fail":43.6,"twin":28.1,"confirmed":false}
