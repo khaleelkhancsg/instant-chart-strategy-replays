@@ -388,7 +388,8 @@ Nothing external is involved: no API, and no page outside the chart.
   verify:1m` (tradovate/verify_1m.mjs) holds every 2026 trade to the engine's (241, 365, 195, and 130 with the skip, to
   the cent), its display-only tags (round 100 cleared / into, developing RTH value side, a pin against the signal in the 5
   bars before; signed + / - with a net) to the lab's own readings on all 1,298 2026 signals, its 5-session HVN lines to
-  compositeLevels on all 216 2026 sessions, 1- against 2-minute bars, and half-built bars in both update modes. Two
+  compositeLevels on all 216 2026 sessions, and `dayStops` "show" (the default: signals go on after the bot's own day stops; the daily loss limit still
+  stops orders) against "bot" day by day; the engine checks run with `dayStops: "bot"`, 1- against 2-minute bars, and half-built bars in both update modes. Two
   things the engine does that an indicator must copy: a session that closes early is flattened at its last bar, and a
   stop whose loss passes the exact day limit once commission is counted is booked at the limit.
 

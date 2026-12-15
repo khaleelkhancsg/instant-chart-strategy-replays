@@ -18,6 +18,8 @@
 //   8. the $1,250 bot (skip off) on 2-minute bars = on 1-minute bars; half-built bars with the skip on
 //   9. the display tags on every 2026 signal = the lab's own readings: the side of the developing RTH value area
 //      (src/levels.mjs developingProfile), a pin bar against the signal in the 5 two-minute bars before, the round 100s
+//  11. dayStops "show" (the indicator's default): each day's trades up to the bot's day stop are the bot's own, it goes on
+//      trading after the bot's stops, and never opens a trade after the platform's daily loss limit that day
 //  10. the HVN lines: each 2026 session's nodes = the lab's compositeLevels (5 sessions, 4 nodes) at its first bar
 // Trades are matched by the 2-minute bar they entered and left on, side, size and dollars (to the cent).
 
@@ -52,11 +54,11 @@ const mkD = (T, i, last, partial) => {
 };
 // the indicator's trades: each fill and exit at the 2-minute bar (bucket) it happened on
 function runInd(T, props, { forming = false } = {}) {
-  const calc = new MOD.calculator(); calc.props = { ...defaults, ...props, __research: true }; calc.init();
+  const calc = new MOD.calculator(); calc.props = { ...defaults, dayStops: "bot", ...props, __research: true }; calc.init();
   const trades = []; let open = null;
   // the bar's fills and exits, in the order the indicator recorded them
   const take = (out) => { for (const r of out._ev.closes) { const b = Math.floor(r.B.ms / 120000);
-    for (const e of r.ev.seq) { if (e.t === "fill") open = { inB: b, dir: e.dir, lots: e.lots }; else { trades.push({ ...open, outB: e.atMs !== undefined ? Math.floor(e.atMs / 120000) : b, why: e.why, pnl: e.pnl }); open = null; } } } };
+    for (const e of r.ev.seq) { if (e.t === "fill") open = { inB: b, dir: e.dir, lots: e.lots, sk: r.B.sk }; else { trades.push({ ...open, outB: e.atMs !== undefined ? Math.floor(e.atMs / 120000) : b, why: e.why, pnl: e.pnl }); open = null; } } } };
   for (let i = 0; i < T.count; i++) {
     if (forming) calc.map(mkD(T, i, true, true), i);           // a tick part-way through the bar: never booked
     take(calc.map(mkD(T, i, forming, false), i));
@@ -164,6 +166,20 @@ compare("$1,250 bot, VWAP skip off, 1-minute bars = donchian_1250 ($1,250 eval),
     check("HVN lines: every 2026 session's 4 nodes = the lab's compositeLevels (5 sessions)", same === nS && nS > 150, `${same} of ${nS} sessions` + (firstH ? `; first difference ${JSON.stringify(firstH)}` : ""));
   }
   check("tags: 'cleared' a round 100 within 0.5 ATR behind", rOk === sigs.length, `${rOk} of ${sigs.length}; ${sigs.filter((B) => B.tags.some((t) => t.t.startsWith("cleared") && t.s === 1)).length} tagged`);
+}
+
+// 11. dayStops "show"
+{
+  for (const [name, pr, lim] of [["$1,250 bot", { preset: "bot1250" }, 600], ["50K shipped", { preset: "shipped50k" }, 1000]]) {
+    const bot = runInd(B1, { ...pr, dayStops: "bot" }), show = runInd(B1, { ...pr, dayStops: "show" });
+    const byDay = (tr) => { const m = new Map(); for (const t of tr) { if (t.inB * 120000 < FROM) continue; const d = t.sk; if (!m.has(d)) m.set(d, []); m.get(d).push(t); } return m; };
+    const bd = byDay(bot), sd = byDay(show); let prefixOk = 0, days = 0, more = 0, pastLimit = 0;
+    const key = (t) => [t.inB, t.outB, t.dir, t.lots, Math.round(t.pnl * 100)].join(":");
+    for (const [d, bt] of bd) { days++; const st = sd.get(d) || []; if (bt.every((t, j) => st[j] && key(st[j]) === key(t))) prefixOk++; if (st.length > bt.length) more++; }
+    for (const [, st] of sd) { let day = 0; for (const t of st) { if (day <= -lim + 0.01) pastLimit++; day += t.pnl; } }
+    check(`${name}, dayStops "show": each day's trades begin with the bot's, it trades on after the bot's stops, never past the daily loss limit`, prefixOk === days && more > 0 && pastLimit === 0,
+      `${prefixOk} of ${days} days begin with the bot's trades; ${more} days trade on; ${show.length - bot.length} more trades; ${pastLimit} opened past the limit`);
+  }
 }
 
 console.log(`\n${results.filter(Boolean).length} of ${results.length} checks pass`);
