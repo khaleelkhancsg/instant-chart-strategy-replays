@@ -1,0 +1,43 @@
+Absorption, consolidation and profiles at the Donchian breakout. Groups learned on one year, the worst skipped in the other.
+$ a trade per contract; p from 5,000 random skips of as many trades.
+
+25K donchian_1250: 2025 276 trades ($6.81 a contract), 2026 198 ($16.40)
+  wick against      2025 low +5.72 / mid +3.88 / high +10.83 -> 2026 +20.86 / +4.94 / +26.05; skip mid: gain +6.99 p 0.122 | 2026-learned skip mid, 2025 gain +1.46
+  effort/result     2025 low +13.84 / mid +3.44 / high +3.15 -> 2026 +25.72 / +5.51 / +18.56; skip high: gain -1.01 p 0.561 | 2026-learned skip mid, 2025 gain +0.50
+  breakout volume   2025 low +11.73 / mid +5.23 / high +3.48 -> 2026 +7.78 / +29.37 / +13.75; skip high: gain +1.10 p 0.408 | 2026-learned skip low, 2025 gain -0.90
+  consolidation     2025 low +8.85 / mid +0.85 / high +10.74 -> 2026 +25.39 / +29.77 / -6.22; skip mid: gain -7.31 p 0.895 | 2026-learned skip high, 2025 gain -1.72
+  edge tests        2025 0-1 +5.93 / 2-3 +6.12 / 4+ +20.61 -> 2026 +16.90 / +13.86 / +25.13; skip 0-1: gain -0.46 p 0.530 | 2026-learned skip 2-3, 2025 gain +0.50
+  thin ahead 5d     2025 low -1.27 / mid +6.84 / high +14.87 -> 2026 +12.39 / +11.19 / +24.89; skip low: gain +2.29 p 0.342 | 2026-learned skip low, 2025 gain +1.26
+  thin ahead week   2025 low -14.33 / mid +18.99 / high +15.77 -> 2026 +11.30 / +27.43 / +11.72; skip low: gain +3.05 p 0.303 | 2026-learned skip low, 2025 gain +7.32
+  thin ahead month  2025 low -3.42 / mid +20.41 / high +3.45 -> 2026 +11.03 / +34.32 / +8.03; skip low: gain +4.29 p 0.265 | 2026-learned skip high, 2025 gain +1.63
+  vs value day      2025 outside, its way +6.89 / inside +6.27 / outside, against - -> 2026 +18.01 / +5.27 / -; skip inside: gain +1.61 p 0.289 | 2026-learned skip inside, 2025 gain +0.08
+  vs value week     2025 outside, its way -2.57 / inside +19.32 / outside, against - -> 2026 +13.98 / +23.63 / +5.03; skip outside, its way: gain +4.73 p 0.339 | 2026-learned skip outside, its way, 2025 gain +13.33
+  vs value month    2025 outside, its way +3.68 / inside +4.01 / outside, against +42.46 -> 2026 +24.49 / +1.32 / +38.06; skip outside, its way: gain -7.31 p 0.838 | 2026-learned skip inside, 2025 gain +3.39
+
+25K donchian_shipped: 2025 279 trades ($6.61 a contract), 2026 203 ($8.99)
+  wick against      2025 low -0.13 / mid +11.54 / high +8.29 -> 2026 +5.28 / +5.70 / +16.68; skip low: gain +1.55 p 0.382 | 2026-learned skip low, 2025 gain +0.18
+  effort/result     2025 low +15.33 / mid +12.71 / high -8.21 -> 2026 +36.35 / -16.67 / +8.86; skip high: gain +0.06 p 0.494 | 2026-learned skip mid, 2025 gain -1.59
+  breakout volume   2025 low +14.55 / mid +6.58 / high -1.30 -> 2026 +18.03 / -4.46 / +8.59; skip high: gain +0.22 p 0.483 | 2026-learned skip mid, 2025 gain +0.02
+  consolidation     2025 low -5.48 / mid +10.23 / high +15.08 -> 2026 -3.34 / +32.09 / +1.29; skip low: gain +7.22 p 0.118 | 2026-learned skip low, 2025 gain +3.95
+  edge tests        2025 0-1 +6.49 / 2-3 +4.76 / 4+ +22.05 -> 2026 +8.05 / +4.69 / +29.55; skip 2-3: gain +2.68 p 0.331 | 2026-learned skip 2-3, 2025 gain +1.31
+  thin ahead 5d     2025 low -1.76 / mid +12.30 / high +9.28 -> 2026 +8.04 / +7.82 / +11.21; skip low: gain +0.57 p 0.462 | 2026-learned skip low, 2025 gain +5.26
+  thin ahead week   2025 low -3.05 / mid +16.72 / high +6.16 -> 2026 +10.55 / +22.13 / -6.05; skip low: gain -1.06 p 0.563 | 2026-learned skip high, 2025 gain -0.87
+  thin ahead month  2025 low -5.83 / mid +23.15 / high +2.50 -> 2026 +3.28 / +9.57 / +16.53; skip low: gain +3.95 p 0.267 | 2026-learned skip low, 2025 gain +7.25
+  vs value day      2025 outside, its way +9.06 / inside -3.39 / outside, against - -> 2026 +10.39 / +4.92 / -; skip inside: gain +1.40 p 0.381 | 2026-learned skip inside, 2025 gain +2.45
+  vs value week     2025 outside, its way -3.91 / inside +12.71 / outside, against +40.59 -> 2026 +7.02 / +10.94 / +14.57; skip outside, its way: gain +2.62 p 0.387 | 2026-learned skip outside, its way, 2025 gain +10.00
+  vs value month    2025 outside, its way +1.86 / inside +6.42 / outside, against +23.12 -> 2026 +8.64 / +4.10 / +27.81; skip outside, its way: gain +0.27 p 0.483 | 2026-learned skip inside, 2025 gain +0.21
+
+50K donchian_shipped: 2025 320 trades ($12.09 a contract), 2026 244 ($6.59)
+  wick against      2025 low +7.65 / mid +17.09 / high +11.49 -> 2026 -5.73 / +12.74 / +12.67; skip low: gain +6.12 p 0.102 | 2026-learned skip low, 2025 gain +1.39
+  effort/result     2025 low +17.03 / mid +14.69 / high +4.59 -> 2026 +18.31 / -7.03 / +8.97; skip high: gain -1.18 p 0.585 | 2026-learned skip mid, 2025 gain -2.55
+  breakout volume   2025 low +18.97 / mid +11.45 / high +5.91 -> 2026 +3.44 / +0.05 / +15.07; skip high: gain -4.54 p 0.817 | 2026-learned skip low, 2025 gain -3.20
+  consolidation     2025 low +3.09 / mid +16.12 / high +16.97 -> 2026 +4.49 / +26.35 / -7.49; skip low: gain +1.20 p 0.402 | 2026-learned skip high, 2025 gain -2.56
+  edge tests        2025 0-1 +13.93 / 2-3 +9.57 / 4+ +13.88 -> 2026 +3.54 / +7.19 / +17.45; skip 2-3: gain -0.40 p 0.523 | 2026-learned skip 0-1, 2025 gain -2.01
+  thin ahead 5d     2025 low +3.55 / mid +22.70 / high +9.94 -> 2026 +7.11 / +11.51 / +0.87; skip low: gain -0.30 p 0.513 | 2026-learned skip low, 2025 gain +3.64
+  thin ahead week   2025 low +3.21 / mid +24.31 / high +8.66 -> 2026 +9.79 / +9.42 / +0.16; skip low: gain -1.68 p 0.619 | 2026-learned skip high, 2025 gain +1.74
+  thin ahead month  2025 low -2.41 / mid +34.54 / high +3.99 -> 2026 +3.66 / +12.75 / +3.97; skip low: gain +1.80 p 0.355 | 2026-learned skip high, 2025 gain +5.00
+  vs value day      2025 outside, its way +15.39 / inside -2.21 / outside, against - -> 2026 +9.71 / -2.99 / -; skip inside: gain +3.12 p 0.204 | 2026-learned skip inside, 2025 gain +3.30
+  vs value week     2025 outside, its way +6.23 / inside +13.53 / outside, against +46.27 -> 2026 +4.44 / +11.70 / -0.86; skip outside, its way: gain +2.84 p 0.362 | 2026-learned skip outside, against, 2025 gain -2.52
+  vs value month    2025 outside, its way +3.63 / inside +13.77 / outside, against +33.74 -> 2026 +3.23 / +2.92 / +32.63; skip outside, its way: gain +2.67 p 0.320 | 2026-learned skip inside, 2025 gain -1.88
+
+rules: 33; step (1) 0 (luck about 1.7); hold both ways 0
