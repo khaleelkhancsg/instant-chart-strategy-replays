@@ -1,0 +1,32 @@
+
+25K donchian_eff_rth (as shipped in the lab)
+  2025 H1                 408 trades  won  75.2%  avg win $ 81.3  avg loss $217.8  PF 1.13  $  7.26 a trade per lot
+  2025 H2                 351 trades  won  76.9%  avg win $ 63.1  avg loss $169.8  PF 1.24  $  9.39 a trade per lot
+  2026 Q1                 185 trades  won  67.6%  avg win $ 81.6  avg loss $208.6  PF 0.82  $-12.49 a trade per lot
+  2026 Apr-Jul14          203 trades  won  72.9%  avg win $ 92.5  avg loss $240.6  PF 1.03  $  2.25 a trade per lot
+  selection all          1147 trades  won  74.1%  avg win $ 77.5  avg loss $207.1  PF 1.07  $  3.84 a trade per lot
+  HELD BACK Jul15-Oct30   269 trades  won  71.4%  avg win $ 75.9  avg loss $205.1  PF 0.92  $ -4.56 a trade per lot
+
+25K donchian_eff_rth contracts=2 dayBreakerUsd=0 dayProfitBlockUsd=400 tpAtrMult=1.25 slAtrMult=5 staleBars=40 GATE periodlevels:week@1m:nochase SIZE kind=press,L0=1,step=1,steps=1
+  2025 H1                 281 trades  won  80.1%  avg win $ 61.6  avg loss $159.7  PF 1.55  $ 17.49 a trade per lot
+  2025 H2                 237 trades  won  79.7%  avg win $ 50.9  avg loss $146.0  PF 1.37  $ 11.06 a trade per lot
+  2026 Q1                 134 trades  won  69.4%  avg win $ 66.0  avg loss $171.9  PF 0.87  $ -6.79 a trade per lot
+  2026 Apr-Jul14          100 trades  won  71.0%  avg win $ 81.6  avg loss $204.8  PF 0.98  $ -1.44 a trade per lot
+  selection all           752 trades  won  76.9%  avg win $ 61.3  avg loss $166.3  PF 1.22  $  8.62 a trade per lot
+  HELD BACK Jul15-Oct30   162 trades  won  71.6%  avg win $ 62.3  avg loss $178.5  PF 0.88  $ -6.08 a trade per lot
+
+25K donchian_eff_rth contracts=2 dayBreakerUsd=0 dayProfitBlockUsd=400 tpAtrMult=1.25 slAtrMult=5 staleBars=40 GATE periodlevels:week@1m:nochase RISK maxLosses=1 SIZE kind=press,L0=1,step=1,steps=1
+  2025 H1                 228 trades  won  79.4%  avg win $ 65.2  avg loss $159.0  PF 1.58  $ 19.01 a trade per lot
+  2025 H2                 197 trades  won  81.7%  avg win $ 52.9  avg loss $157.2  PF 1.51  $ 14.53 a trade per lot
+  2026 Q1                 108 trades  won  75.0%  avg win $ 65.5  avg loss $186.6  PF 1.05  $  2.50 a trade per lot
+  2026 Apr-Jul14           90 trades  won  74.4%  avg win $ 82.7  avg loss $193.2  PF 1.25  $ 12.18 a trade per lot
+  selection all           623 trades  won  78.7%  avg win $ 63.6  avg loss $170.0  PF 1.38  $ 13.74 a trade per lot
+  HELD BACK Jul15-Oct30   120 trades  won  70.0%  avg win $ 68.7  avg loss $192.7  PF 0.83  $ -9.71 a trade per lot
+
+25K donchian_eff_rth contracts=2 dayBreakerUsd=0 dayProfitBlockUsd=400 tpAtrMult=1.25 slAtrMult=5 staleBars=40 GATE periodlevels:week@1m:nochase RISK maxLosses=2 SIZE kind=press,L0=1,step=1,steps=1
+  2025 H1                 273 trades  won  80.2%  avg win $ 61.8  avg loss $157.4  PF 1.59  $ 18.43 a trade per lot
+  2025 H2                 227 trades  won  80.2%  avg win $ 51.3  avg loss $148.8  PF 1.40  $ 11.66 a trade per lot
+  2026 Q1                 126 trades  won  69.0%  avg win $ 66.4  avg loss $176.7  PF 0.84  $ -8.87 a trade per lot
+  2026 Apr-Jul14           96 trades  won  70.8%  avg win $ 82.1  avg loss $204.8  PF 0.97  $ -1.55 a trade per lot
+  selection all           722 trades  won  77.0%  avg win $ 61.6  avg loss $167.6  PF 1.23  $  8.88 a trade per lot
+  HELD BACK Jul15-Oct30   152 trades  won  71.1%  avg win $ 64.7  avg loss $180.9  PF 0.88  $ -6.39 a trade per lot
