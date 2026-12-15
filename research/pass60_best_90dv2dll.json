@@ -1,0 +1,200 @@
+{
+ "3000|donchian_shipped": {
+  "params": {
+   "period": 20,
+   "adxMin": 25,
+   "effMin": 0.5
+  },
+  "exec": {
+   "contracts": 7,
+   "dayBreakerUsd": 300,
+   "dayProfitBlockUsd": 750,
+   "tpAtrMult": 1.75,
+   "slAtrMult": 5,
+   "staleBars": 20
+  },
+  "filter": {},
+  "rules": {},
+  "studies": [
+   {
+    "type": "periodlevels",
+    "tf": 1,
+    "params": {
+     "period": "week"
+    },
+    "gate": "inside"
+   }
+  ],
+  "policy": {
+   "kind": "house",
+   "L0": 6,
+   "H": 500
+  },
+  "risk": {
+   "maxLosses": 1
+  },
+  "from": "50K donchian_shipped period=20 adxMin=25 effMin=0.5 contracts=7 dayBreakerUsd=300 dayProfitBlockUsd=750 tpAtrMult=1.75 slAtrMult=5 staleBars=20 GATE periodlevels:week@1m:inside RISK maxLosses=1 SIZE kind=house,L0=6,H=500",
+  "worst": 51.9
+ },
+ "3000|donchian_1250": {
+  "params": {},
+  "exec": {
+   "tpAtrMult": 1.75,
+   "slAtrMult": 2,
+   "staleBars": 20
+  },
+  "filter": {
+   "startCt": 510,
+   "endCt": 840
+  },
+  "rules": {},
+  "studies": [
+   {
+    "type": "vwap",
+    "tf": 1,
+    "params": {
+     "anchor": "session"
+    },
+    "gate": "with"
+   }
+  ],
+  "policy": {
+   "kind": "both",
+   "L0": 6,
+   "step": 1,
+   "steps": 2,
+   "f": 0.25
+  },
+  "from": "50K donchian_1250 tpAtrMult=1.75 slAtrMult=2 staleBars=20 startCt=510 endCt=840 GATE vwap:session@1m:with SIZE kind=both,L0=6,step=1,steps=2,f=0.25",
+  "worst": 55.2
+ },
+ "3000|donchian_eff_rth": {
+  "params": {},
+  "exec": {
+   "contracts": 3,
+   "dayBreakerUsd": 0,
+   "dayProfitBlockUsd": 1000,
+   "tpAtrMult": 1.75,
+   "slAtrMult": 4,
+   "staleBars": 0
+  },
+  "filter": {},
+  "rules": {},
+  "studies": [
+   {
+    "type": "vwap",
+    "tf": 1,
+    "params": {
+     "anchor": "rth"
+    },
+    "gate": "with"
+   }
+  ],
+  "policy": {
+   "kind": "day",
+   "src": "both",
+   "cap": 1.5,
+   "news": 1,
+   "L0": 4
+  },
+  "from": "50K donchian_eff_rth contracts=3 dayBreakerUsd=0 dayProfitBlockUsd=1000 tpAtrMult=1.75 slAtrMult=4 staleBars=0 GATE vwap:rth@1m:with SIZE kind=day,src=both,cap=1.5,news=1,L0=4",
+  "worst": 37.8
+ },
+ "1250|donchian_shipped": {
+  "params": {
+   "period": 20,
+   "adxMin": 25,
+   "effMin": 0.5
+  },
+  "exec": {
+   "contracts": 3,
+   "dayBreakerUsd": 200,
+   "dayProfitBlockUsd": 400,
+   "tpAtrMult": 1.75,
+   "slAtrMult": 4,
+   "staleBars": 20
+  },
+  "filter": {},
+  "rules": {},
+  "policy": {
+   "kind": "fixed",
+   "L0": 3
+  },
+  "risk": {
+   "maxLosses": 2
+  },
+  "from": "25K donchian_shipped period=20 adxMin=25 effMin=0.5 contracts=3 dayBreakerUsd=200 dayProfitBlockUsd=400 tpAtrMult=1.75 slAtrMult=4 staleBars=20 RISK maxLosses=2 SIZE kind=fixed,L0=3",
+  "worst": 48.6
+ },
+ "1250|donchian_1250": {
+  "params": {},
+  "exec": {
+   "contracts": 3,
+   "dayBreakerUsd": 0,
+   "dayProfitBlockUsd": 250,
+   "tpAtrMult": 1.25,
+   "slAtrMult": 7,
+   "staleBars": 20
+  },
+  "filter": {
+   "startCt": 510,
+   "endCt": 780
+  },
+  "rules": {},
+  "studies": [
+   {
+    "type": "vwap",
+    "tf": 1,
+    "params": {
+     "anchor": "session"
+    },
+    "gate": "with"
+   }
+  ],
+  "policy": {
+   "kind": "clock",
+   "L0": 3,
+   "a": 0.5,
+   "f": 0.5,
+   "max": 20
+  },
+  "risk": {
+   "trail": 3,
+   "trailFrom": 0.5
+  },
+  "from": "25K donchian_1250 contracts=3 dayBreakerUsd=0 dayProfitBlockUsd=250 tpAtrMult=1.25 slAtrMult=7 staleBars=20 startCt=510 endCt=780 GATE vwap:session@1m:with RISK trail=3,trailFrom=0.5 SIZE kind=clock,L0=3,a=0.5,f=0.5,max=20",
+  "worst": 58
+ },
+ "1250|donchian_eff_rth": {
+  "params": {},
+  "exec": {
+   "contracts": 2,
+   "dayBreakerUsd": 0,
+   "dayProfitBlockUsd": 400,
+   "tpAtrMult": 1.25,
+   "slAtrMult": 4,
+   "staleBars": 20
+  },
+  "filter": {
+   "startCt": 510,
+   "endCt": 840
+  },
+  "rules": {},
+  "studies": [
+   {
+    "type": "daylevels",
+    "tf": 1,
+    "gate": "nochase"
+   }
+  ],
+  "policy": {
+   "kind": "fixed",
+   "L0": 2
+  },
+  "risk": {
+   "maxLosses": 1
+  },
+  "from": "25K donchian_eff_rth contracts=2 dayBreakerUsd=0 dayProfitBlockUsd=400 tpAtrMult=1.25 slAtrMult=4 staleBars=20 startCt=510 endCt=840 GATE daylevels@1m:nochase RISK maxLosses=1 BASIS atr14 SIZE kind=fixed,L0=2",
+  "worst": 62
+ }
+}

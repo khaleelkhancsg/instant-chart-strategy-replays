@@ -1,0 +1,45 @@
+batch 4: 318 new trials (1692 in all), 53s. Selection pass %: 2025 H1 / 2025 H2 / 2026 Q1 / 2026 Apr-Jul14, worst; [fail %]
+
+50K donchian_shipped: 328 trials; best by the worst period:
+   48.6  47.3  51.1  56.2  worst  47.3  mean 50.8  [51.4/52.7/48.9/43.8] open 0/0/0/0 days 12/17/14/12  544 tr +$24649  50K donchian_shipped period=20 adxMin=25 effMin=0.5 contracts=7 dayBreakerUsd=300 dayProfitBlockUsd=750 tpAtrMult=1.75 slAtrMult=5 staleBars=20 SIZE kind=clock,L0=7,a=0.5,f=0.25,max=20
+   46.4  47.8  51.1  57.1  worst  46.4  mean 50.6  [53.6/52.2/48.9/42.9] open 0/0/0/0 days 11/18/14/12  544 tr +$24649  50K donchian_shipped period=20 adxMin=25 effMin=0.5 contracts=7 dayBreakerUsd=300 dayProfitBlockUsd=750 tpAtrMult=1.75 slAtrMult=5 staleBars=20
+   45.9  47.8  47.8  61.0  worst  45.9  mean 50.6  [54.1/52.2/52.2/39] open 0/0/0/0 days 11/18/13/13  538 tr +$20628  50K donchian_shipped period=20 adxMin=30 effMin=0.5 contracts=7 dayBreakerUsd=300 dayProfitBlockUsd=750 tpAtrMult=1.75 slAtrMult=5 staleBars=20
+   45.9  46.7  47.8  48.6  worst  45.9  mean 47.2  [54.1/53.3/52.2/51.4] open 0/0/0/0 days 12/18/13/12  537 tr +$21164  50K donchian_shipped period=30 adxMin=30 effMin=0.5 contracts=7 dayBreakerUsd=300 dayProfitBlockUsd=750 tpAtrMult=1.75 slAtrMult=5 staleBars=20
+   44.8  46.7  51.1  53.3  worst  44.8  mean 49.0  [55.2/53.3/48.9/46.7] open 0/0/0/0 days 12/18/14/12  543 tr +$27011  50K donchian_shipped contracts=7 dayBreakerUsd=300 dayProfitBlockUsd=750 tpAtrMult=1.75 slAtrMult=5 staleBars=20
+
+50K donchian_1250: 328 trials; best by the worst period:
+   47.5  56.5  62.2  62.9  worst  47.5  mean 57.3  [52.5/43.5/37.8/37.1] open 0/0/0/0 days 19/34/25/17  360 tr +$18258  50K donchian_1250 tpAtrMult=1.75 slAtrMult=2 staleBars=20 startCt=510 endCt=840
+   47.0  56.0  57.8  66.7  worst  47.0  mean 56.8  [53/44/42.2/33.3] open 0/0/0/0 days 19/35/24/18  360 tr +$18258  50K donchian_1250 tpAtrMult=1.75 slAtrMult=2 staleBars=20 startCt=510 endCt=840 SIZE kind=clock,L0=7,a=0.5,f=0.5,max=20
+   46.4  53.3  52.2  64.8  worst  46.4  mean 54.2  [53.6/46.7/47.8/35.2] open 0/0/0/0 days 19/36/23/19  360 tr +$18258  50K donchian_1250 tpAtrMult=1.75 slAtrMult=2 staleBars=20 startCt=510 endCt=840 SIZE kind=clock,L0=7,a=1,f=0.5,max=20
+   43.6  50.5  62.2  62.9  worst  43.6  mean 54.8  [56.4/49.5/37.8/37.1] open 0/0/0/0 days 21/23/23/20  387 tr +$16232  50K donchian_1250 period=45 adxMin=20 effMin=0.5 tpAtrMult=1.75 slAtrMult=2 staleBars=20
+   43.6  46.7  62.2  62.9  worst  43.6  mean 53.9  [56.4/53.3/37.8/37.1] open 0/0/0/0 days 21/22/28/20  381 tr +$17055  50K donchian_1250 period=45 adxMin=25 effMin=0.5 tpAtrMult=1.75 slAtrMult=2 staleBars=20
+
+50K donchian_eff_rth: 292 trials; best by the worst period:
+   36.5  40.8  47.8  36.2  worst  36.2  mean 40.3  [63.5/58.2/52.2/63.8] open 0/1.1/0/0 days 18/42/22/16  982 tr +$724  50K donchian_eff_rth contracts=3 dayBreakerUsd=0 dayProfitBlockUsd=1000 tpAtrMult=1.75 slAtrMult=4 staleBars=0
+   36.5  40.8  47.8  36.2  worst  36.2  mean 40.3  [63.5/58.2/52.2/63.8] open 0/1.1/0/0 days 18/42/22/16  982 tr +$724  50K donchian_eff_rth contracts=3 dayBreakerUsd=0 dayProfitBlockUsd=1000 tpAtrMult=1.75 slAtrMult=4 staleBars=0 startCt=510 endCt=900
+   45.9  34.2  52.2  41.0  worst  34.2  mean 43.3  [54.1/57.1/47.8/59] open 0/8.7/0/0 days 20/42/24/17  616 tr +$11145  50K donchian_eff_rth contracts=3 dayBreakerUsd=0 dayProfitBlockUsd=1000 tpAtrMult=1.75 slAtrMult=4 staleBars=0 startCt=510 endCt=720
+   35.9  35.9  35.6  33.3  worst  33.3  mean 35.2  [56.9/54.3/64.4/66.7] open 7.2/9.8/0/0 days 21/40/18/18  1289 tr $-696  50K donchian_eff_rth contracts=3 dayBreakerUsd=0 dayProfitBlockUsd=1000 tpAtrMult=1 slAtrMult=5 staleBars=20
+   35.9  32.6  35.6  33.3  worst  32.6  mean 34.4  [56.9/55.4/64.4/66.7] open 7.2/12/0/0 days 20/38/18/18  1289 tr +$2401  50K donchian_eff_rth contracts=3 dayBreakerUsd=0 dayProfitBlockUsd=1000 tpAtrMult=1 slAtrMult=7 staleBars=20
+
+25K donchian_shipped: 260 trials; best by the worst period:
+   48.1  49.5  66.7  48.6  worst  48.1  mean 53.2  [51.9/50.5/33.3/51.4] open 0/0/0/0 days 11/18/15/10  611 tr +$6734  25K donchian_shipped period=20 adxMin=25 effMin=0.5 contracts=3 dayBreakerUsd=200 dayProfitBlockUsd=400 tpAtrMult=1.75 slAtrMult=4 staleBars=20
+   46.4  47.8  66.7  52.4  worst  46.4  mean 53.3  [53.6/52.2/33.3/47.6] open 0/0/0/0 days 11/18/15/10  607 tr +$7047  25K donchian_shipped contracts=3 dayBreakerUsd=200 dayProfitBlockUsd=400 tpAtrMult=1.75 slAtrMult=4 staleBars=20
+   46.4  47.8  66.7  52.4  worst  46.4  mean 53.3  [53.6/52.2/33.3/47.6] open 0/0/0/0 days 11/18/15/10  607 tr +$7047  25K donchian_shipped contracts=3 dayBreakerUsd=200 dayProfitBlockUsd=400 tpAtrMult=1.75 slAtrMult=4 staleBars=20 startCt=510 endCt=900
+   46.4  47.8  66.7  52.4  worst  46.4  mean 53.3  [53.6/52.2/33.3/47.6] open 0/0/0/0 days 11/18/15/10  607 tr +$7047  25K donchian_shipped period=30 adxMin=25 effMin=0.5 contracts=3 dayBreakerUsd=200 dayProfitBlockUsd=400 tpAtrMult=1.75 slAtrMult=4 staleBars=20
+   45.9  55.4  54.4  52.4  worst  45.9  mean 52.0  [54.1/44.6/45.6/47.6] open 0/0/0/0 days 12/18/13/10  428 tr +$10831  25K donchian_shipped contracts=3 dayBreakerUsd=200 dayProfitBlockUsd=400 tpAtrMult=1.75 slAtrMult=4 staleBars=20 startCt=510 endCt=720
+
+25K donchian_1250: 260 trials; best by the worst period:
+   49.2  52.2  61.1  61.9  worst  49.2  mean 56.1  [50.8/47.8/38.9/38.1] open 0/0/0/0 days 20/17/22/22  467 tr +$10817  25K donchian_1250 contracts=3 dayBreakerUsd=0 dayProfitBlockUsd=250 tpAtrMult=1.25 slAtrMult=7 staleBars=20 startCt=510 endCt=780 SIZE kind=clock,L0=3,a=0.5,f=0.5,max=20
+   47.5  49.5  56.7  61.9  worst  47.5  mean 53.9  [52.5/50.5/43.3/38.1] open 0/0/0/0 days 21/17/21/19  467 tr +$10817  25K donchian_1250 contracts=3 dayBreakerUsd=0 dayProfitBlockUsd=250 tpAtrMult=1.25 slAtrMult=7 staleBars=20 startCt=510 endCt=780 SIZE kind=clock,L0=3,a=2,f=0.5,max=20
+   48.6  47.3  61.1  61.9  worst  47.3  mean 54.7  [51.4/52.7/38.9/38.1] open 0/0/0/0 days 20/16/22/21  467 tr +$10817  25K donchian_1250 contracts=3 dayBreakerUsd=0 dayProfitBlockUsd=250 tpAtrMult=1.25 slAtrMult=7 staleBars=20 startCt=510 endCt=780 SIZE kind=clock,L0=3,a=1,f=0.5,max=20
+   56.4  57.6  45.6  58.1  worst  45.6  mean 54.4  [43.6/42.4/54.4/41.9] open 0/0/0/0 days 24/19/21/26  467 tr +$10817  25K donchian_1250 contracts=3 dayBreakerUsd=0 dayProfitBlockUsd=250 tpAtrMult=1.25 slAtrMult=7 staleBars=20 startCt=510 endCt=780 SIZE kind=cushion,L0=3,max=3
+   59.7  59.8  45.6  49.5  worst  45.6  mean 53.6  [40.3/39.7/54.4/50.5] open 0/0.5/0/0 days 23/23/21/29  467 tr +$10817  25K donchian_1250 contracts=3 dayBreakerUsd=0 dayProfitBlockUsd=250 tpAtrMult=1.25 slAtrMult=7 staleBars=20 startCt=510 endCt=780 SIZE kind=cushion,L0=3,max=5
+
+25K donchian_eff_rth: 224 trials; best by the worst period:
+   54.1  41.8  43.3  48.6  worst  41.8  mean 47.0  [45.9/58.2/56.7/51.4] open 0/0/0/0 days 12/21/14/15  714 tr +$10196  25K donchian_eff_rth contracts=2 dayBreakerUsd=0 dayProfitBlockUsd=400 tpAtrMult=2.25 slAtrMult=5 staleBars=20 startCt=510 endCt=840 SIZE kind=clock,L0=2,a=0.5,f=0.5,max=20
+   53.0  41.8  42.2  47.6  worst  41.8  mean 46.2  [47/58.2/57.8/52.4] open 0/0/0/0 days 12/21/14/15  714 tr +$10196  25K donchian_eff_rth contracts=2 dayBreakerUsd=0 dayProfitBlockUsd=400 tpAtrMult=2.25 slAtrMult=5 staleBars=20 startCt=510 endCt=840 SIZE kind=clock,L0=2,a=1,f=0.5,max=20
+   50.8  39.1  43.3  48.6  worst  39.1  mean 45.5  [49.2/60.9/56.7/51.4] open 0/0/0/0 days 12/19/14/15  714 tr +$10196  25K donchian_eff_rth contracts=2 dayBreakerUsd=0 dayProfitBlockUsd=400 tpAtrMult=2.25 slAtrMult=5 staleBars=20 startCt=510 endCt=840
+   45.3  39.1  40.0  45.7  worst  39.1  mean 42.5  [54.7/60.9/60/54.3] open 0/0/0/0 days 12/19/14/16  799 tr +$8305  25K donchian_eff_rth contracts=2 dayBreakerUsd=0 dayProfitBlockUsd=400 tpAtrMult=2.25 slAtrMult=5 staleBars=20
+   45.3  39.1  40.0  45.7  worst  39.1  mean 42.5  [54.7/60.9/60/54.3] open 0/0/0/0 days 12/19/14/16  799 tr +$8305  25K donchian_eff_rth contracts=2 dayBreakerUsd=0 dayProfitBlockUsd=400 tpAtrMult=2.25 slAtrMult=5 staleBars=20 startCt=510 endCt=900
+
+CANDIDATES (worst period >= 60%): 0

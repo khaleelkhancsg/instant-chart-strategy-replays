@@ -1,0 +1,1 @@
+{"name":"25K donchian_eff_rth contracts=2 dayBreakerUsd=0 dayProfitBlockUsd=400 tpAtrMult=1.25 slAtrMult=4 staleBars=20 startCt=510 endCt=840 GATE daylevels@1m:nochase RISK maxLosses=1 BASIS atr14 SIZE kind=fixed,L0=2","at":"2026-12-15T19:41:45.260Z","selection":[65.7,62,63.3,77.1],"forward":0,"fail":100,"twin":13.8,"confirmed":false}

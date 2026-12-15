@@ -43,7 +43,12 @@ const FWD = ["forward", "2026-07-15", "2026-10-01"];
 // --clock 90 (2026-12-15, after "none" let a book that hardly trades pass "100%" in a median 280 days): each combine
 // runs up to 90 days, fewer only where the bars end first; same measure otherwise, with the median days to pass shown.
 const CLOCKARG = arg("--clock", "30"), NOCLOCK = CLOCKARG !== "30", CLOCKDAYS = CLOCKARG === "none" ? Infinity : Number(CLOCKARG);
-const SUFFIX = !NOCLOCK ? "" : CLOCKARG === "none" ? "_noclock" : `_${CLOCKARG}dv2`;
+// --dll (2026-12-15, "rerun the 60% loop with the live $600 limit"): every setting has the day limit enforced LIVE, as
+// the platform does ($600 on the 25K, $1,000 on the 50K): each combine's trades go through resized(), a trade is closed
+// the moment the day's live P&L touches the limit, and the day is over. The engine's own day cap is switched off so the
+// limit acts once, at the size actually traded. Its own trials file.
+const DLLALL = args.includes("--dll");
+const SUFFIX = (!NOCLOCK ? "" : CLOCKARG === "none" ? "_noclock" : `_${CLOCKARG}dv2`) + (DLLALL ? "dll" : "");
 const TRIALS = `research/pass60_trials${SUFFIX}.jsonl`, BESTFILE = `research/pass60_best${SUFFIX}.json`;
 const LAST = bars.ts[bars.count - 1], DAYMS0 = 86400000;
 // the window starts of a period, and the rules each start is replayed with (no clock: as many days as the bars hold)
@@ -57,6 +62,7 @@ const t0 = Date.now(), secs = () => ((Date.now() - t0) / 1000).toFixed(0);
 
 async function cfgOf(t) {
   const c = await L.resolveConfig({ strategy: t.base, eval: t.ev, params: t.params, exec: { slippageTicks: 1, ...(t.exec || {}) }, filter: t.filter, rules: { evaluateOn: "intraday", ...(t.rules || {}) }, studies: t.studies });
+  if (DLLALL) c.exec = { ...c.exec, dayLossStopUsd: 0 };
   // risk preservation (batch 7): stops that only tighten, from the trade's own best price since entry
   if (t.risk) {
     const r = t.risk;
@@ -138,7 +144,7 @@ function resized(trades, s, R, policy, c0) {
     const floor = locked ? 0 : peak - R.trailingDD, st = { day: (DAYCTX || dayContext()).ctx.get(t.tday), bal, cushion: bal - floor, need: R.profitTarget - bal, daysLeft: (end - t.entryTime) / DAYMS, R, streak, lastPnl, lastLots, perLot: Math.abs(t.pnl / t.contracts) };
     const lots = Math.max(1, Math.min(20, Math.round(policy(st) * (t.contracts / c0)))), k = lots / t.contracts;
     let pnl = t.pnl * k, mae = t.mae * k;
-    if (DLL && R.dailyLossLimit > 0 && dayPnl + Math.min(mae, pnl) <= -R.dailyLossLimit) { pnl = -R.dailyLossLimit - dayPnl; mae = Math.min(mae, pnl); dayOut = true; }
+    if (DLL && R.dailyLossLimit > 0 && dayPnl + Math.min(mae, pnl) <= -R.dailyLossLimit) { pnl = -R.dailyLossLimit - dayPnl; mae = pnl; dayOut = true; }   // closed at the limit: its worst point is the limit (fixed 2026-12-15: kept the deeper MAE)
     out.push({ ...t, contracts: lots, pnl, gross: t.gross * k, fees: t.fees * k, mae, mfe: Math.max(t.mfe * k, pnl) });
     bal += pnl; dayEnd = bal; dayPnl += pnl; lastPnl = pnl; lastLots = lots; streak = lastPnl > 0 ? streak + 1 : 0;
   }
@@ -257,7 +263,11 @@ function mlTrades(cfg, t) {
 // the strategy's own bars, as runStrategy makes them (for srcLast)
 function runStrategyBars(cfg) { const tfMin = cfg.params.timeframeMin ?? cfg.s.timeframeMin ?? 1; return resampleBars(bars, tfMin); }
 
-async function select(t) {
+// every setting through the live limit: no engine cap, a fixed-size rule where it has none
+const withDll = (t, c0) => (DLLALL ? { ...t, dll: true, ...(t.policy ? {} : { policy: { kind: "fixed", L0: c0 } }) } : t);
+async function select(t0) {
+  let t = t0;
+  if (DLLALL) { const c = await cfgOf(t0); t = withDll(t0, c.exec.contracts); }
   DLL = !!t.dll;
   const cfg = await cfgOf(t), tr = t.ml ? mlTrades(cfg, t) : rangeRun(bars, cfg, D("2025-01-01"), NOCLOCK ? LAST : D("2026-08-15")), R = cfg.rules;
   const pol = t.policy ? POLICIES[t.policy.kind](t.policy) : null, c0 = cfg.exec.contracts;
@@ -398,6 +408,7 @@ const BATCHES = {
 if (args.includes("--confirm")) {
   const name = arg("--confirm"), rows = fs.readFileSync(TRIALS, "utf8").trim().split(/\r?\n/).map((l) => JSON.parse(l)), t = rows.reverse().find((r) => r.name === name);
   if (!t) throw new Error(`no trial named ${name}`);
+  if (DLLALL) { const c0 = await cfgOf(t); Object.assign(t, withDll(t, c0.exec.contracts)); }
   DLL = !!t.dll;
   const cfg = await cfgOf(t), tr = t.ml ? mlTrades(cfg, t) : rangeRun(bars, cfg, D("2026-06-01"), bars.ts[bars.count - 1]), R = cfg.rules;
   const pol = t.policy ? POLICIES[t.policy.kind](t.policy) : null, c0 = cfg.exec.contracts, rt = (x) => (pol ? ratePolicy(x, R, FWD, pol, c0) : rate(x, R, FWD)), real = rt(tr);

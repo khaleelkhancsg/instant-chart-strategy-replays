@@ -77,3 +77,21 @@ The person: "the daily limit for 25k is 600 dollars, the max loss limit is 1000.
   35.9% either way. Not a candidate. The shipped books are unchanged (they already cap).
 - mnqDonchian1m.js's 25K preset now enforces it live (the stop no further than the day limit, booked at the limit once
   commission is counted); verify_1m.mjs holds it to the engine's exact $600 cap, 365 of 365 trades.
+
+## The loop again with the day limit enforced live (2026-12-15, `--dll`, research/pass60_trials_90dv2dll.jsonl)
+
+The person: "rerun the 60% loop with the live $600 limit". Every setting's trades go through the per-combine replay with the
+day limit enforced live ($600 on the 25K, $1,000 on the 50K): a trade is closed the moment the day's live P&L touches the
+limit, the day is over; the engine's own day cap is off so it acts once, at the size traded.
+- A first run kept a liquidated trade's deeper worst point, so the trailing floor saw losses it never took (it also made
+  batch 13's 53.3% too low); fixed, the run deleted and redone.
+- Checked against the engine's exact cap on the books that have one: the same pass rates in 15 of 16 periods. The odd one
+  (50K shipped, Apr-Jul: 44.8 against 37.1) is two days (Jun 9, Aug 5) where the engine stops a stop-entry out on its fill
+  bar at the capped stop, counting a high that may have printed before the fill; the replay counts only what is known to
+  come after it. Market-entry books (the 25K ones) fill at the open: exact.
+- 4,296 settings, batches 1-5 and 7-12. Best: 25K 62.0% worst period, 50K 55.2%.
+- One candidate: 25K donchian_eff_rth, 2 lots, target 1.25 / stop 4 ATR, out after 40 minutes, 08:30-14:00, prior-day
+  levels "no chase", stop after 1 loser: 65.7 / 62.0 / 63.3 / 77.1. Forward (Jul 15 - Sep 30 starts): 0.0% passed, every
+  combine failed (twin 13.8%). Its win rate went from 74.1% (2025) and 72.4% (2026 to Jul 14) to 62.4% Jul 15 - Oct 30,
+  under its 68.9% break-even: -$2,743 (Aug -$1,615, Oct -$1,862). NOT CONFIRMED.
+- The held-back months have now been used for 9 confirmations; they no longer test anything cleanly.
