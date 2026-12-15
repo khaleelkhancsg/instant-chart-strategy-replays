@@ -1,0 +1,48 @@
+Book: 25K contracts=2 dayBreakerUsd=0 dayProfitBlockUsd=400 tpAtrMult=1.25 slAtrMult=5 staleBars=40 GATE periodlevels:week@1m:nochase RISK maxLosses=2 SIZE kind=press,L0=1,step=1,steps=1
+874 trades, 2025-01-01 to 2026-10-30; target 1.25 ATR, stop 5 ATR
+
+1. How far against before the exit (ATR; $ per contract at the median ATR)
+  ended at target   661 trades  mean 1.03 ATR ($48)  median 0.73  75th 1.53  90th 2.40  never more than 0.5: 40%
+  ended at stop      91 trades  mean 5.03 ATR ($232)  median 5.02  75th 5.03  90th 5.05  never more than 0.5: 0%
+  ended at other    122 trades  mean 3.55 ATR ($164)  median 3.65  75th 4.30  90th 4.72  never more than 0.5: 0%
+
+2. Adding a lot at d ATR against (a limit there; out with the trade). Per added lot, after costs:
+     d   reached   then target / stop / other    added lot: mean pts   (2025 | 2026 + held back)
+   0.5     591     64% /  15% /  21%             2.46             (7.53 | -3.65)
+   1.0     462     54% /  20% /  26%             2.72             (6.65 | -1.77)
+   1.5     376     45% /  24% /  31%             3.16             (7.08 | -1.25)
+   2.0     304     33% /  30% /  37%             0.08             (4.05 | -4.27)
+   2.5     250     23% /  36% /  41%            -2.99             (0.20 | -6.23)
+   3.0     217     18% /  41% /  41%             0.02             (-0.82 | 0.82)
+   4.0     128      7% /  59% /  34%            -2.27             (2.93 | -7.31)
+
+3. Deciding at the close of the 1-minute bar that first reached d (adding at the next bar's open): can a model fitted on 2025
+   tell the trades that end at the target from the rest, on 2026 + held back?
+     d   train / test   AUC test   (shuffled labels: 95th pct)   added lot, mean pts on test: always | model's top half | its bottom half
+   0.5    323 / 268    0.618      (0.554)                       -3.23 |   5.39 | -11.86
+   1.0    246 / 216    0.588      (0.566)                       -2.45 |  -1.17 |  -3.74
+   1.5    199 / 177    0.573      (0.571)                       -2.20 |   3.78 |  -8.25
+   2.0    159 / 145    0.433      (0.588)                       -2.82 | -10.83 |   5.31
+   2.5    126 / 124    0.586      (0.607)                       -5.87 |  -8.34 |  -3.40
+   3.0    106 / 111    0.521      (0.616)                       -0.38 |  -6.01 |   5.35
+   4.0     63 / 65     0.503      (0.723)                       -8.32 | -13.76 |  -2.70
+
+4. Single readings at the add point: AUC for "ends at the target" (0.5 = no information; under 0.5 = the reading points the other way)
+  add at 0.5 ATR against (2025 n 323, 2026 + held back n 268); the 8 strongest, both periods:
+    1m EMA 3/13 gap change (with the trade)  0.595  0.596
+    time of day                              0.428  0.411
+    5m MACD histogram change (with the trade) 0.546  0.604
+    5m EMA 12/26 gap change (with the trade) 0.535  0.609
+    1m MACD histogram change (with the trade) 0.581  0.560
+    1m EMA 12/26 gap change (with the trade) 0.568  0.571
+    price - 1m EMA 13 (with the trade)       0.562  0.575
+    price - 1m EMA 26 (with the trade)       0.559  0.578
+  add at 1 ATR against (2025 n 246, 2026 + held back n 216); the 8 strongest, both periods:
+    1m EMA 3/13 gap change (with the trade)  0.553  0.663
+    1m MACD histogram change (with the trade) 0.576  0.620
+    time of day                              0.430  0.401
+    the bar's close (with the trade)         0.552  0.613
+    relative volume                          0.526  0.369   (flips)
+    price - 5m EMA 26 (with the trade)       0.574  0.573
+    the bar's range (ATR)                    0.565  0.425   (flips)
+    1m EMA 12/26 gap change (with the trade) 0.571  0.562
