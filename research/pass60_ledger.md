@@ -104,3 +104,13 @@ Held back (Jul 15 - Sep 30 starts, 90-day clock, live day limit, twins 10 seeds)
 - 50K donchian_shipped: 56.4%, twin 28.1%; selection 43.6 / 46.2 / 21.1 / 44.8.
 The same book passes 13 points less on the 25K in these months, with the same lead over its twin as in
 selection: about 2.5 independent samples, so within noise. None confirmed.
+
+## Thousands of made-up charts (2026-12-15)
+
+research/stochastic_pass.mjs, the three shipped set-ups, 90-day clock, live equity, costs in.
+- 2,000 random-walk charts (every 1-minute bar's direction flipped): no-edge pass rate 27.0% on the 25K, 23.1% on the 50K.
+  Real, 2025 - Oct 2026: 25K donchian_1250 50.8% (2 of 2,000 charts as high), 50K donchian_shipped 41.7% (2), 25K
+  donchian_shipped 39.5% (32). One period's no-edge 5-95% range is about 5-50%, so single-period gaps are noise.
+- 5,000 combines of real days reshuffled in 5-day blocks, per pool (25K 1250 / 25K shipped / 50K shipped):
+  all 47.0 / 38.3 / 37.2; 2025 45.0 / 41.9 / 42.5; 2026 to Jul 14 58.9 / 35.5 / 28.3; held back 38.5 / 36.6 / 43.0.
+  Unshuffled runs reproduce the calendar rate (all: 50.7 vs 50.8, 39.3 vs 39.5, 39.3 vs 41.7).

@@ -1,0 +1,18 @@
+RANDOM-WALK CHARTS: 2000 charts (every 1-minute bar's direction flipped at random), each book run on each
+
+                               2025 H1         2025 H2         2026 Q1  2026 Apr-Jul14       held back             all
+25K donchian_shipped         46.4 real       40.8 real       17.8 real       41.0 real       43.6 real       39.5 real
+  no-edge average                 26.9            27.7            27.3            25.6            26.6            27.0
+  no-edge 5-95%              11.0-45.9       11.4-46.7        6.7-51.1        6.7-48.6        5.1-53.8       18.2-36.5
+  charts >= real               96/2000        248/2000       1465/2000        266/2000        291/2000         32/2000
+
+25K donchian_1250            53.6 real       37.5 real       76.7 real       52.4 real       43.6 real       50.8 real
+  no-edge average                 26.8            27.3            27.2            26.8            26.9            27.0
+  no-edge 5-95%               8.8-48.1        8.2-49.5        4.4-56.7        5.7-53.3        2.6-59.0       17.1-37.8
+  charts >= real               47/2000        449/2000          7/2000        116/2000        355/2000          2/2000
+
+50K donchian_shipped         43.6 real       46.2 real       21.1 real       37.1 real       56.4 real       41.7 real
+  no-edge average                 23.2            23.5            23.6            21.7            22.9            23.1
+  no-edge 5-95%               8.3-42.0        7.6-42.9        3.3-48.9        3.8-44.8        2.6-50.0       14.9-32.4
+  charts >= real               81/2000         51/2000       1113/2000        248/2000         52/2000          2/2000
+

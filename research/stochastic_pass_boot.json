@@ -1,0 +1,109 @@
+{
+ "draws": 5000,
+ "block": 5,
+ "template": 65,
+ "books": {
+  "25K donchian_shipped": {
+   "2025": {
+    "pool": "2025",
+    "days": 258,
+    "pass": 41.9,
+    "fail": 58.1,
+    "se": 0.6977664365674233,
+    "consecutive": 43.29896907216495
+   },
+   "2026 to Jul 14": {
+    "pool": "2026 to Jul 14",
+    "days": 138,
+    "pass": 35.52,
+    "fail": 64.48,
+    "se": 0.6768056737350834,
+    "consecutive": 13.513513513513514
+   },
+   "held back Jul 15-Oct 30": {
+    "pool": "held back Jul 15-Oct 30",
+    "days": 78,
+    "pass": 36.62,
+    "fail": 63.38,
+    "se": 0.6813186625948242,
+    "consecutive": 78.57142857142857
+   },
+   "all 2025-Oct 2026": {
+    "pool": "all 2025-Oct 2026",
+    "days": 474,
+    "pass": 38.28,
+    "fail": 61.72,
+    "se": 0.687406953703554,
+    "consecutive": 39.26829268292683
+   }
+  },
+  "25K donchian_1250": {
+   "2025": {
+    "pool": "2025",
+    "days": 258,
+    "pass": 44.96,
+    "fail": 55.04,
+    "se": 0.7035052807193419,
+    "consecutive": 40.72164948453608
+   },
+   "2026 to Jul 14": {
+    "pool": "2026 to Jul 14",
+    "days": 138,
+    "pass": 58.9,
+    "fail": 41.1,
+    "se": 0.6958146304871723,
+    "consecutive": 66.21621621621621
+   },
+   "held back Jul 15-Oct 30": {
+    "pool": "held back Jul 15-Oct 30",
+    "days": 78,
+    "pass": 38.48,
+    "fail": 61.52,
+    "se": 0.6880827857169514,
+    "consecutive": 35.714285714285715
+   },
+   "all 2025-Oct 2026": {
+    "pool": "all 2025-Oct 2026",
+    "days": 474,
+    "pass": 47.04,
+    "fail": 52.96,
+    "se": 0.7058666162951752,
+    "consecutive": 50.73170731707317
+   }
+  },
+  "50K donchian_shipped": {
+   "2025": {
+    "pool": "2025",
+    "days": 258,
+    "pass": 42.48,
+    "fail": 57.52,
+    "se": 0.6990636022566187,
+    "consecutive": 37.628865979381445
+   },
+   "2026 to Jul 14": {
+    "pool": "2026 to Jul 14",
+    "days": 138,
+    "pass": 28.28,
+    "fail": 71.72,
+    "se": 0.6369052676811521,
+    "consecutive": 14.864864864864865
+   },
+   "held back Jul 15-Oct 30": {
+    "pool": "held back Jul 15-Oct 30",
+    "days": 78,
+    "pass": 43.02,
+    "fail": 56.98,
+    "se": 0.7001827761377739,
+    "consecutive": 78.57142857142857
+   },
+   "all 2025-Oct 2026": {
+    "pool": "all 2025-Oct 2026",
+    "days": 474,
+    "pass": 37.16,
+    "fail": 62.84,
+    "se": 0.6833936493705512,
+    "consecutive": 39.26829268292683
+   }
+  }
+ }
+}
