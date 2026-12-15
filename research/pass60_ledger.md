@@ -47,3 +47,17 @@ expected move, 10-day range, both; capped; half size on red-folder days), alone 
 3,510 settings on one measure; the best selection scores fell 25-30 points on the forward months, the size of drop selection
 alone predicts. The forward months are the only bars nothing was chosen on, and each confirmation spends them. A 60% that holds
 needs bars after Oct 30 (a working TopstepX key, `npm run data:pull`) to confirm against.
+
+## Batch 11 (2026-12-15): stops and targets in other volatilities, and risk sizing
+
+The person: "what about with adjusted stops and take profits? obviously considering risk and general volatility". The bracket
+(and entry trigger) measured in: the book's 14-bar ATR (28 minutes), a 60-, 195- or 600-bar ATR (2 hours, a session, about 3
+sessions), or the VXN's expected move for the day, each scaled to the 14-bar ATR's 2019-2024 median; target 0.75-2.5, stop
+1.5-6; the book's own sizing (with its pressing / day rule) or risk sizing ($R = lots x median stop $ a lot x 0.75 / 1 / 1.25).
+800 trials. (A first try, research/geometry_vol.mjs, deleted: it set exec.atrPeriod, which the brackets do not read, and risk
+sizes too small to buy a lot.)
+- The 28-minute ATR is the best ruler on both accounts: 25K best worst-period 64.4% (target 1.25, stop 4; below the 65.2%
+  already found), 50K 58.6% (equal to the best). 2-hour ATR: 29.5 / 58.6; a session: 16.8 / 32.4; 3 sessions: 26.7 / 35.6;
+  the VXN's daily move: 12.4 / 22.1.
+- Risk sizing (fixed dollars at the stop) is worse than the books' own sizing everywhere: 25K best 54.4, 50K best 28.2.
+- No new candidates; nothing forward-tested.

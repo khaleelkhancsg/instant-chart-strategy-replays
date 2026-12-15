@@ -68,6 +68,20 @@ async function cfgOf(t) {
     } };
     if (r.maxLosses) c.exec.dayMaxLosses = r.maxLosses;
   }
+  // the volatility the bracket (and entry trigger) is measured in (batch 11): an ATR over n of the book's bars, or the
+  // VXN's expected move for the day; each scaled to the book's own 14-bar ATR median over 2019-2024
+  if (t.basis) {
+    const base0 = c.s, bs = t.basis;
+    c.s = { ...base0, compute(b, p) {
+      const o = base0.compute(b, p), n = b.close.length, raw = new Float64Array(n);
+      if (bs.kind === "atr") raw.set(atr(b.high, b.low, b.close, bs.n));
+      else { const { ctx } = dayContext(); for (let i = 0; i < n; i++) { const d = ctx.get(b.tday[i]); raw[i] = d ? d.vxnMove : NaN; } }
+      const ref = atr(b.high, b.low, b.close, 14), cut = D("2025-01-01"), A = [], R = [];
+      for (let i = 0; i < n; i++) if (b.ts[i] < cut && Number.isFinite(raw[i]) && raw[i] > 0 && ref[i] > 0) { A.push(raw[i]); R.push(ref[i]); }
+      const med = (v) => { const z = [...v].sort((x, y) => x - y); return z[z.length >> 1]; }, k = A.length ? med(R) / med(A) : 1;
+      return { ...o, atr: Float64Array.from(raw, (v) => v * k) };
+    } };
+  }
   // level exits (batch 5): leave a long at the next open once a bar reaches one of the study's levels from below, a short from above
   if (t.levelExit) {
     const base = c.s, le = t.levelExit;
@@ -251,6 +265,7 @@ function named(base, ev, o) {
   if (o.studies) bits.push("GATE " + o.studies.map((x) => `${x.type}${x.params ? ":" + Object.values(x.params).join("/") : ""}@${x.tf}m:${x.gate}`).join("+"));
   if (o.levelExit) bits.push(`EXIT-AT ${o.levelExit.type}${o.levelExit.params ? ":" + Object.values(o.levelExit.params).join("/") : ""}`);
   if (o.risk) bits.push("RISK " + Object.entries(o.risk).map(([k, v]) => `${k}=${v}`).join(","));
+  if (o.basis) bits.push(`BASIS ${o.basis.kind}${o.basis.n ? o.basis.n : ""}`);
   if (o.ml) bits.push("AI " + Object.entries(o.ml).map(([k, v]) => `${k}=${v}`).join(","));
   if (o.policy) bits.push("SIZE " + Object.entries(o.policy).map(([k, v]) => `${k}=${typeof v === "object" ? "(" + Object.entries(v).map(([a, z]) => a + ":" + z).join(",") + ")" : v}`).join(","));
   return { name: `${ACC[ev].tag} ${base}${bits.length ? " " + bits.join(" ") : ""}`, base, ev, ...o };
@@ -327,6 +342,21 @@ const BATCHES = {
     }
     return out;
   })),
+  // 11: stops and targets in different volatilities, with the book's own sizing or risk sizing (lots so that a full stop
+  //     costs $R, R = the book's lots x the median stop $ a lot at that setting, x 0.75 / 1 / 1.25). On the 25K
+  //     donchian_eff_rth and 50K donchian_shipped best settings.
+  11: () => [["1250", "donchian_eff_rth"], ["3000", "donchian_shipped"]].flatMap(([ev, base]) => {
+    const b = bestOf(ev, base), lots = (b.exec && b.exec.contracts) || 2, out = [], noPol = { ...b }; delete noPol.policy;
+    // the median 14-bar ATR of the 2-minute bars in 2019-2024, points: about what one ATR is on an ordinary bar
+    const b2 = resampleBars(bars, 2), a14 = atr(b2.high, b2.low, b2.close, 14), v = []; for (let i = 0; i < b2.ts.length; i++) if (b2.ts[i] < D("2025-01-01") && a14[i] > 0) v.push(a14[i]);
+    v.sort((x, y) => x - y); const medAtr = v[v.length >> 1];
+    for (const basis of [{ kind: "atr", n: 14 }, { kind: "atr", n: 60 }, { kind: "atr", n: 195 }, { kind: "atr", n: 600 }, { kind: "vxn" }])
+      for (const tp of [0.75, 1, 1.25, 1.75, 2.5]) for (const sl of [1.5, 2.5, 4, 6]) {
+        out.push(named(base, ev, merge(b, { exec: { tpAtrMult: tp, slAtrMult: sl } }) && { ...b, ...merge(b, { exec: { tpAtrMult: tp, slAtrMult: sl } }), basis }));
+        for (const m of [0.75, 1, 1.25]) out.push(named(base, ev, { ...noPol, ...merge(noPol, { exec: { tpAtrMult: tp, slAtrMult: sl, sizingMode: "risk", riskDollars: Math.round(m * lots * sl * medAtr * 2), maxContracts: 20 } }), basis }));
+      }
+    return out;
+  }),
   // 7: risk preservation: breakeven after a gain, trailing stops, stop for the day after a number of losers
   7: () => ["3000", "1250"].flatMap((ev) => BOOKS.flatMap((base) => {
     const b = bestOf(ev, base), out = [];
