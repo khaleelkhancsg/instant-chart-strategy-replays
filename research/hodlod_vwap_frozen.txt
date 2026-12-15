@@ -1,0 +1,11 @@
+Frozen 2026-12-15, before the 2025 run. The only 2026 screen pass (1 of 264; placebo markets median 2):
+through VWAP: target 0.05 E, stop 0.2 E, first touch, approach, vs yesterday
+Confirm on 2025, unchanged: net > 0 and beating 95 of 100 placebo markets over the year, the same way.
+
+2025 result: +0.02 a trade, 79 of 100 placebo markets. NOT CONFIRMED.
+
+Frozen 2026-12-15, after seeing 2025 (so a LEAD, judged on data neither year touched): NQ 2010-2018 (data/nq_1m.bin).
+1. The lead: "through VWAP: target 0.1 E, stop 0.2 E, first touch, vs yesterday" (2026 +4.49, 92 of 100; 2025 +4.68,
+   99 of 100). Passes if net > 0 and beating 95 of 100 placebo markets over 2010-2018, the same way.
+2. The family: the 36 "first touch" through-VWAP strategies. Passes if more of them beat 90 of 100 placebo markets than
+   the 90th percentile of what placebo markets get against the other 99.

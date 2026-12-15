@@ -1,0 +1,29 @@
+HOD/LOD fade and through-VWAP, data/mnq_1m_beta.bin 2025-01-01 to 2026-01-01, 100 placebo markets, 264 strategies; 16s
+net points a trade after 1.25 points of costs (placebo median beside it); [x/y/z] = placebo markets beaten overall / H1 / H2
+
+A. fade the projected extreme: screen passes 2 of 192 (0 better, 0 also net > 0 both halves)
+  fade extreme: range 0.75 E, vs yesterday, stop 0.15 E, target 0.15 E                   n    81  net  -10.54 (placebo -1.61)  won 40.7%  halves -9.65 / -12.06  up [2/6/10] down [98/94/90]  SCREEN: worse  overall (90): worse
+  fade extreme: range 0.75 E, 1 sd past VWAP, vs yesterday, stop 0.15 E, target 0.15 E   n    81  net  -10.54 (placebo -1.01)  won 40.7%  halves -9.65 / -12.06  up [2/7/10] down [98/93/90]  SCREEN: worse  overall (90): worse
+  best net (n 60+):
+  fade extreme: range 1 E, stop 0.3 E, target 0.3 E                                      n   103  net  +16.00 (placebo +0.64)  won 57.3%  halves +22.47 / +3.42  up [97/100/62] down [3/0/38]  overall (90): better
+  fade extreme: range 1 E, 1 sd past VWAP, stop 0.3 E, target 0.3 E                      n   103  net  +16.00 (placebo +0.52)  won 57.3%  halves +22.47 / +3.42  up [97/100/62] down [3/0/38]  overall (90): better
+  fade extreme: range 1 E, 2 sd past VWAP, stop 0.3 E, target 0.3 E                      n    85  net  +15.77 (placebo +0.39)  won 56.5%  halves +17.43 / +11.81  up [97/97/86] down [3/3/14]  overall (90): better
+  fade extreme: range 1 E, stop 0.3 E, target through VWAP                               n   103  net  +12.84 (placebo +0.35)  won 46.6%  halves +15.20 / +8.25  up [86/88/70] down [14/12/30]
+  fade extreme: range 1 E, 1 sd past VWAP, stop 0.3 E, target through VWAP               n   103  net  +12.84 (placebo -0.64)  won 46.6%  halves +15.20 / +8.25  up [86/88/70] down [14/12/30]
+  fade extreme: range 1 E, 2 sd past VWAP, stop 0.3 E, target 0.15 E                     n    85  net  +11.00 (placebo -0.25)  won 71.8%  halves +10.11 / +13.13  up [94/84/94] down [6/16/6]  overall (90): better
+  fade extreme: range 1 E, 2 sd past VWAP, stop 0.3 E, target through VWAP               n    85  net   +9.94 (placebo -0.09)  won 44.7%  halves +7.34 / +16.15  up [80/72/80] down [20/28/20]
+  fade extreme: range 1 E, stop 0.3 E, target VWAP                                       n   103  net   +9.93 (placebo +1.78)  won 49.5%  halves +10.66 / +8.49  up [84/77/70] down [16/23/30]
+
+B. through VWAP: screen passes 1 of 72 (1 better, 1 also net > 0 both halves)
+  through VWAP: target 0.1 E, stop 0.2 E, every touch, vs yesterday                      n   809  net   +0.73 (placebo -2.04)  won 68.0%  halves +0.23 / +1.40  up [95/92/91] down [5/8/9]  SCREEN: better (net > 0 both halves)  overall (90): better
+  best net (n 60+):
+  through VWAP: target 0.1 E, stop 0.2 E, first touch, vs yesterday                      n   231  net   +4.68 (placebo -1.39)  won 72.3%  halves +0.88 / +8.38  up [99/70/99] down [1/30/1]  overall (90): better
+  through VWAP: target 0.2 E, stop 0.2 E, first touch, approach, vs yesterday            n   199  net   +3.96 (placebo -1.76)  won 53.8%  halves +1.03 / +7.23  up [90/71/93] down [10/29/7]  overall (90): better
+  through VWAP: target 0.2 E, stop 0.2 E, first touch, vs yesterday                      n   231  net   +3.61 (placebo -1.49)  won 53.7%  halves -0.64 / +7.74  up [90/59/91] down [10/41/9]  overall (90): better
+  through VWAP: target 0.1 E, stop 0.2 E, first touch, approach, vs yesterday            n   199  net   +2.86 (placebo -1.64)  won 70.4%  halves +0.52 / +5.47  up [93/66/95] down [7/34/5]  overall (90): better
+  through VWAP: target 0.05 E, stop 0.2 E, first touch, vs yesterday                     n   231  net   +1.96 (placebo -1.31)  won 83.5%  halves +0.32 / +3.56  up [96/72/95] down [4/28/5]  overall (90): better
+  through VWAP: target 0.1 E, stop 0.2 E, first touch                                    n   460  net   +1.78 (placebo -1.44)  won 69.1%  halves -1.30 / +4.78  up [99/69/99] down [1/31/1]  overall (90): better
+  through VWAP: target 0.2 E, stop 0.2 E, every touch, vs yesterday                      n   617  net   +0.96 (placebo -2.44)  won 51.4%  halves +0.56 / +1.50  up [87/88/82] down [13/12/18]
+  through VWAP: target 0.1 E, stop 0.2 E, every touch, vs yesterday                      n   809  net   +0.73 (placebo -2.04)  won 68.0%  halves +0.23 / +1.40  up [95/92/91] down [5/8/9]  SCREEN: better (net > 0 both halves)  overall (90): better
+
+screen passes on each placebo market (against the other 99): median 3, 90th pct 12; the real market: 3

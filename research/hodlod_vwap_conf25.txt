@@ -1,0 +1,4 @@
+HOD/LOD fade and through-VWAP, data/mnq_1m_beta.bin 2025-01-01 to 2026-01-01, 100 placebo markets, 1 strategies; 5s
+net points a trade after 1.25 points of costs (placebo median beside it); [x/y/z] = placebo markets beaten overall / H1 / H2
+
+  through VWAP: target 0.05 E, stop 0.2 E, first touch, approach, vs yesterday           n   199  net   +0.02 (placebo -1.93)  won 81.4%  halves +1.48 / -1.61  up [79/83/49] down [21/17/51]

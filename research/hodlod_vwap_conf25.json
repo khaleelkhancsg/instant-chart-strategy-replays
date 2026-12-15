@@ -1,0 +1,35 @@
+{
+ "run": "2026-12-15T21:36:51.172Z",
+ "file": "data/mnq_1m_beta.bin",
+ "from": 1735689600000,
+ "to": 1767225600000,
+ "placebos": 100,
+ "rows": [
+  {
+   "name": "through VWAP: target 0.05 E, stop 0.2 E, first touch, approach, vs yesterday",
+   "nh": [
+    105,
+    94
+   ],
+   "n": 199,
+   "h1": 1.4832573893798067,
+   "h2": -1.614310604431205,
+   "edge": 0.0200845681826453,
+   "win": 0.8140703517587939,
+   "placeboMedian": -1.9348324333483562,
+   "beatsUp": [
+    79,
+    83,
+    49
+   ],
+   "beatsDn": [
+    21,
+    17,
+    51
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  }
+ ]
+}

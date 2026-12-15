@@ -693,6 +693,11 @@ is the study, on `data/topstepx_raw_1m.bin` for the forward bars (`lib_pct.mjs` 
   those on ES); stops anchored past the line (`research/line_exits.mjs`: buying EMA breaks loses beyond placebo in 2026);
   fading those breaks (+2.81 a trade on 2026, where it was found; nothing on 2025, when breaks carried on); and the
   adaptive version of the exits (1 of 360, placebo median 3).
+- **Fading the day's projected high/low, and trading through VWAP** (`research/hodlod_vwap.mjs`, 2026-12-15). The
+  range projected from the VXN (E), a VWAP stretch, yesterday's direction; and stop orders at RTH VWAP for a move through
+  it. 264 strategies against 100 placebo markets: 2026 passes 1 (placebo median 2), not confirmed on 2025. Fading the
+  extreme does worse than placebo in 2025 and 2026 (expansion days keep going); the through-VWAP family leans right in
+  both years (a lead) but its best, frozen, is placebo-level on NQ 2010-2018.
 - **The learned databox** (2026-12-14): the person labels stretches of the chart with what the whole box
   should read (✎ Label in the toolbar: drag across time, pick Long / Potentially short / Short / Potentially long /
   Neutral; click a label to change or remove it), and **Recalculate** fits a model to every label.
