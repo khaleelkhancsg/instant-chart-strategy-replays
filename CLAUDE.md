@@ -705,7 +705,7 @@ is the study, on `data/topstepx_raw_1m.bin` for the forward bars (`lib_pct.mjs` 
   `research/donchian_context.mjs`: seven context readings at entry, thirds learned on 2025 and read on 2026: 3 of 24 hold
   (luck 1.2); the best (skip entries far past VWAP) failed frozen on NQ 2010-2018.
   `research/donchian_ema_support.mjs`: EMA support (side, distance, tested-and-held, EMA 9-200 on 1m and 5m) 0 of 90.
-  The VWAP-distance skip read at the signal (cut 7.99 1m ATRs from 2025) lifts donchian_1250 to 67.9 / 66.7 / 71.8%
+  The VWAP-distance skip read at the signal (cut 7.3 1m ATRs from 2025) lifts donchian_1250 to 67.9 / 66.7 / 71.8%
   (2025 / 2026 / held back) against random skips' 37.0 / 48.7 / 49.3, but hurts the other two set-ups and was picked
   after seeing 2026: a forward-test lead (`research/donchian_vwapdist_control.mjs`).
   `research/donchian_levels.mjs`: 15 level families around each Donchian signal (a level between entry and target, one
