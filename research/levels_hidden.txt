@@ -1,0 +1,28 @@
+Levels used less directly on the Donchian trades. $ a trade per contract; 2025 | 2026.
+
+A context: share of trend days (range >= ADR, close in the outer fifth) by where the RTH open sat
+  2025: inside value 25% of 73 | outside value 23% of 69 | outside range 21% of 105
+  2026: inside value 23% of 61 | outside value 13% of 53 | outside range 20% of 95
+
+25K donchian_1250: 276 | 198 trades; booked $6.81 | $16.40, re-run $2.24 | $22.36
+  A open vs yesterday's value/range    2025 +16.25 / +19.65 / -9.89 -> 2026 +10.57 / +41.88 / +9.58; skip outside range: gain +5.24 p 0.224 | 2026-learned skip outside range, 2025 gain +9.94
+  A IB width / ADR (thirds)            2025 +10.80 / +4.10 / +10.50 -> 2026 -0.14 / +1.94 / +22.58; skip mid: gain +4.89 p 0.143 | 2026-learned skip narrow, 2025 gain -1.29
+  B1 target just short of the next level 2025: -3.36 on 264 of 276 trades (shuffled distances as good: p 0.75) | 2026: -16.77 on 185 of 198 trades (shuffled distances as good: p 0.66)
+  B2 target through the next level       2025: +0.36 on 264 of 276 trades (shuffled distances as good: p 0.37) | 2026: -12.87 on 185 of 198 trades (shuffled distances as good: p 0.73)
+  C stop behind the level just cleared   2025: -2.02 on 276 of 276 trades (shuffled distances as good: p 0.46) | 2026: -15.11 on 198 of 198 trades (shuffled distances as good: p 0.05)
+
+25K donchian_shipped: 279 | 203 trades; booked $6.61 | $8.99, re-run $8.43 | $12.64
+  A open vs yesterday's value/range    2025 +20.01 / +2.73 / +0.64 -> 2026 -4.00 / +38.78 / +4.31; skip outside range: gain +3.95 p 0.309 | 2026-learned skip inside value, 2025 gain -5.77
+  A IB width / ADR (thirds)            2025 +22.75 / -12.38 / +17.85 -> 2026 -11.02 / -0.33 / +14.36; skip mid: gain +1.81 p 0.301 | 2026-learned skip mid, 2025 gain +0.76
+  B1 target just short of the next level 2025: -2.22 on 271 of 279 trades (shuffled distances as good: p 0.29) | 2026: -14.93 on 194 of 203 trades (shuffled distances as good: p 0.61)
+  B2 target through the next level       2025: +1.63 on 271 of 279 trades (shuffled distances as good: p 0.08) | 2026: -11.21 on 194 of 203 trades (shuffled distances as good: p 0.63)
+  C stop behind the level just cleared   2025: -8.14 on 279 of 279 trades (shuffled distances as good: p 0.79) | 2026: -16.36 on 203 of 203 trades (shuffled distances as good: p 0.51)
+
+50K donchian_shipped: 320 | 244 trades; booked $12.09 | $6.59, re-run $10.07 | $15.40
+  A open vs yesterday's value/range    2025 +23.35 / +8.42 / +7.86 -> 2026 +6.81 / +17.35 / +4.38; skip outside range: gain +1.84 p 0.396 | 2026-learned skip outside range, 2025 gain +2.93
+  A IB width / ADR (thirds)            2025 +15.10 / -2.71 / +20.32 -> 2026 -4.05 / -0.65 / -5.04; skip mid: gain +1.42 p 0.325 | 2026-learned skip wide, 2025 gain -2.04
+  B1 target just short of the next level 2025: -4.66 on 310 of 320 trades (shuffled distances as good: p 0.55) | 2026: -13.31 on 232 of 244 trades (shuffled distances as good: p 0.34)
+  B2 target through the next level       2025: -1.29 on 310 of 320 trades (shuffled distances as good: p 0.30) | 2026: -10.89 on 232 of 244 trades (shuffled distances as good: p 0.54)
+  C stop behind the level just cleared   2025: -9.33 on 320 of 320 trades (shuffled distances as good: p 0.59) | 2026: -14.85 on 244 of 244 trades (shuffled distances as good: p 0.41)
+
+rules: 15; holding: 0

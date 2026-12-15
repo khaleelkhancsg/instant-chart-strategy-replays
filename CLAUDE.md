@@ -711,6 +711,10 @@ is the study, on `data/topstepx_raw_1m.bin` for the forward bars (`lib_pct.mjs` 
   `research/donchian_levels.mjs`: 15 level families around each Donchian signal (a level between entry and target, one
   just cleared): 5 of 99 rules hold, luck's count. Only round 100s carry a thread: just through one did better in
   2019-24, 2025 and 2026 for donchian_1250 and the 25K shipped (`research/donchian_round100_check.mjs`); a lead.
+  `research/levels_hidden.mjs`: levels used indirectly, 0 of 15 hold: the open against yesterday's value / range as a day
+  type (it does not change trend-day frequency), targets at or through the next level, stops behind the level cleared
+  (worse than the fixed brackets, and no better than the same distances at random). 95-100% of entries have a level
+  within 3 ATR ahead and 5 behind: nearness to a level is everywhere, so it sorts nothing.
 - **The learned databox** (2026-12-14): the person labels stretches of the chart with what the whole box
   should read (✎ Label in the toolbar: drag across time, pick Long / Potentially short / Short / Potentially long /
   Neutral; click a label to change or remove it), and **Recalculate** fits a model to every label.
