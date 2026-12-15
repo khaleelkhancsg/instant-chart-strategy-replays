@@ -698,6 +698,11 @@ is the study, on `data/topstepx_raw_1m.bin` for the forward bars (`lib_pct.mjs` 
   it. 264 strategies against 100 placebo markets: 2026 passes 1 (placebo median 2), not confirmed on 2025. Fading the
   extreme does worse than placebo in 2025 and 2026 (expansion days keep going); the through-VWAP family leans right in
   both years (a lead) but its best, frozen, is placebo-level on NQ 2010-2018.
+- **VWAP as an exit, and the context at a Donchian signal** (2026-12-15). `research/vwap_exit.mjs`: a stop at RTH
+  VWAP, 0.25 ATR past it, leaving on a close through it, or a target at it, on the three shipped set-ups: every one lowers
+  2026's pass rate, worse than 188-200 of 200 random charts in most cells (Donchian trades that return to VWAP recover).
+  `research/donchian_context.mjs`: seven context readings at entry, thirds learned on 2025 and read on 2026: 3 of 24 hold
+  (luck 1.2); the best (skip entries far past VWAP) failed frozen on NQ 2010-2018.
 - **The learned databox** (2026-12-14): the person labels stretches of the chart with what the whole box
   should read (✎ Label in the toolbar: drag across time, pick Long / Potentially short / Short / Potentially long /
   Neutral; click a label to change or remove it), and **Recalculate** fits a model to every label.

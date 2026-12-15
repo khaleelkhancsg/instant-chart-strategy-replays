@@ -1,0 +1,34 @@
+Donchian trades by their context at entry: rule learned on one year, read on the other unchanged.
+gain = $ a trade per contract of the trades kept minus all trades; p = random skips of as many trades doing as well
+
+25K donchian_1250: 2025 231 trades ($7.97 a contract), 2026 159 ($15.63); outside RTH, left out: 45 / 39
+  vwapDist   skip 2025's worst third (mid; 2025 thirds +15.01 / +2.61 / +6.29): 2026 thirds +37.16 / +7.64 / -0.31, gain +2.34 (skips 36), p 0.309   | reverse: gain +2.74, p 0.228
+  vwapSlope  skip 2025's worst third (high; 2025 thirds +6.88 / +15.91 / +1.11): 2026 thirds -1.00 / +23.36 / +21.28, gain -2.75 (skips 52), p 0.673   | reverse: gain -3.88, p 0.766
+  rangeUsed  skip 2025's worst third (high; 2025 thirds +9.72 / +16.63 / -2.45): 2026 thirds +28.49 / +4.00 / +11.36, gain +1.69 (skips 45), p 0.374   | reverse: gain +2.77, p 0.300
+  fromOpen   skip 2025's worst third (low; 2025 thirds +2.94 / +3.09 / +17.88): 2026 thirds +1.63 / +27.33 / +18.15, gain +7.83 (skips 57), p 0.118   | reverse: gain +3.05, p 0.245
+  ema313     skip 2025's worst third (low; 2025 thirds +0.09 / +13.42 / +10.39): 2026 thirds +31.07 / -9.46 / +26.17, gain -8.86 (skips 58), p 0.909   | reverse: gain +1.75, p 0.359
+  yesterday  skip 2025's worst third (mid; 2025 thirds +9.97 / +5.11 / +5.99): 2026 thirds +12.50 / - / +19.13, gain - (skips 0), p NaN   | reverse: gain -1.99, p 0.619
+  time       skip 2025's worst third (high; 2025 thirds +6.42 / +28.98 / -11.50): 2026 thirds +39.57 / +2.27 / +1.55, gain +7.24 (skips 54), p 0.125   | reverse: gain +9.73, p 0.018
+  all seven (ridge on 2025, skip 2026's worst-rated third): gain +0.22, p 0.474; weights vwapDist +4.90, vwapSlope -22.90, rangeUsed -16.15, fromOpen +10.31, ema313 -1.01, yesterday -0.05, time -21.35
+
+25K donchian_shipped: 2025 214 trades ($9.90 a contract), 2026 148 ($6.01); outside RTH, left out: 65 / 55
+  vwapDist   skip 2025's worst third (high; 2025 thirds +9.72 / +14.60 / +5.44): 2026 thirds -2.30 / +24.84 / -6.44, gain +7.80 (skips 57), p 0.149   | reverse: gain +1.45, p 0.357
+  vwapSlope  skip 2025's worst third (high; 2025 thirds +6.34 / +19.10 / +4.33): 2026 thirds +20.96 / -13.45 / +16.14, gain -4.43 (skips 45), p 0.758   | reverse: gain -7.05, p 0.966
+  rangeUsed  skip 2025's worst third (mid; 2025 thirds +10.03 / +6.23 / +13.39): 2026 thirds +6.46 / +6.43 / +5.14, gain -0.28 (skips 60), p 0.517   | reverse: gain -1.77, p 0.644
+  fromOpen   skip 2025's worst third (mid; 2025 thirds +18.05 / -4.89 / +16.44): 2026 thirds +6.85 / +0.29 / +13.41, gain +4.12 (skips 62), p 0.309   | reverse: gain -4.15, p 0.806
+  ema313     skip 2025's worst third (mid; 2025 thirds +8.11 / -4.07 / +25.43): 2026 thirds +11.20 / -20.17 / +26.57, gain +12.57 (skips 48), p 0.029  <-- holds   | reverse: gain +9.11, p 0.025
+  yesterday  skip 2025's worst third (high; 2025 thirds +14.82 / - / +4.07): 2026 thirds +3.68 / - / +8.67, gain -2.33 (skips 69), p 0.605   | reverse: gain -5.83, p 0.796
+  time       skip 2025's worst third (high; 2025 thirds +11.48 / +18.28 / +0.08): 2026 thirds +15.15 / +11.57 / -8.37, gain +7.12 (skips 49), p 0.143   | reverse: gain +4.74, p 0.158
+  all seven (ridge on 2025, skip 2026's worst-rated third): gain +12.11, p 0.035  <-- holds; weights vwapDist -5.42, vwapSlope -16.63, rangeUsed +3.06, fromOpen +7.93, ema313 +4.99, yesterday -6.28, time -14.72
+
+50K donchian_shipped: 2025 255 trades ($14.29 a contract), 2026 182 ($1.39); outside RTH, left out: 65 / 62
+  vwapDist   skip 2025's worst third (high; 2025 thirds +16.63 / +16.98 / +9.25): 2026 thirds +8.35 / +23.73 / -26.82, gain +15.30 (skips 64), p 0.005  <-- holds   | reverse: gain +0.57, p 0.430
+  vwapSlope  skip 2025's worst third (low; 2025 thirds +6.71 / +23.83 / +12.32): 2026 thirds +1.49 / -2.85 / +7.57, gain -0.04 (skips 53), p 0.506   | reverse: gain +3.11, p 0.236
+  rangeUsed  skip 2025's worst third (mid; 2025 thirds +13.87 / +11.13 / +17.86): 2026 thirds +10.16 / +8.98 / -18.71, gain -5.95 (skips 80), p 0.806   | reverse: gain -1.20, p 0.605
+  fromOpen   skip 2025's worst third (mid; 2025 thirds +15.43 / +0.27 / +27.16): 2026 thirds +5.25 / +0.39 / -1.25, gain +0.70 (skips 75), p 0.452   | reverse: gain -6.30, p 0.922
+  ema313     skip 2025's worst third (low; 2025 thirds +3.61 / +7.19 / +32.05): 2026 thirds +7.41 / -12.89 / +8.85, gain -3.51 (skips 67), p 0.725   | reverse: gain +5.40, p 0.090
+  yesterday  skip 2025's worst third (high; 2025 thirds +15.83 / - / +12.38): 2026 thirds +0.99 / - / +1.85, gain -0.40 (skips 85), p 0.516   | reverse: gain -1.91, p 0.621
+  time       skip 2025's worst third (high; 2025 thirds +21.42 / +17.11 / +4.62): 2026 thirds +21.68 / -6.34 / -9.04, gain +5.13 (skips 60), p 0.182   | reverse: gain +5.01, p 0.108
+  all seven (ridge on 2025, skip 2026's worst-rated third): gain +2.27, p 0.344; weights vwapDist -5.67, vwapSlope -5.49, rangeUsed +5.09, fromOpen +6.92, ema313 +10.25, yesterday -1.64, time -8.39
+
+rules holding at p 0.05 on 2026: 3 of 24 (luck gives about 1.2)

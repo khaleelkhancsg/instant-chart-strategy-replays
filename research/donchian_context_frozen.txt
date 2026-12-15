@@ -1,0 +1,13 @@
+Frozen 2026-12-15, after the 2025 -> 2026 table (research/donchian_context.txt), before any other data is read.
+
+The lead: skip a Donchian trade whose entry is far past RTH VWAP on its own side. vwapDist = (price - RTH VWAP) / 1m ATR 14,
+signed to the trade, from the last closed 1-minute bar before the entry. Skip when vwapDist >= 2025's upper tercile cut:
+  25K donchian_1250 7.987, 25K donchian_shipped 6.379, 50K donchian_shipped 6.643.
+On 2026 that third was the worst of the three in all three set-ups (-0.31, -6.44, -26.82 $ a contract); in 2025 the
+worst for the two shipped books. The 2025 -> 2026 test held only on the 50K (p 0.005); 3 of 24 rules held, where luck
+gives 1.2.
+
+Confirmation on NQ 2010-2018 (data/nq_1m.bin), never used for any of this, the books as shipped:
+- 50K donchian_shipped: gain > 0 at permutation p <= 0.05;
+- the other two: gain > 0.
+Then the 2026 forward bars from Nov 2026 on, when held.
