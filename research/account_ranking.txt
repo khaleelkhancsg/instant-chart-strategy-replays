@@ -1,0 +1,62 @@
+
+== $1,250 eval (25K): calendar pass %, live equity, 1 tick slippage; [coin-flip twin]
+                                    2025 H1          2025 H2   2026 to Jul 14  fwd Jul15-Sep30   2025-26 trades  net/trade
+donchian_1250                  50.8 [ 32.9]     37.5 [ 19.0]     63.1 [ 27.7]     44.2 [ 49.4]      474        43
+donchian_shipped               46.4 [ 29.1]     40.8 [ 23.3]     30.3 [ 28.3]     44.2 [ 24.4]      482        30
+donchian_eff_rth               30.4 [ 19.4]     29.3 [ 21.7]     12.8 [ 10.6]     22.1 [  9.9]     1416        22
+trend_pullback                 35.9 [ 19.3]     26.1 [ 25.7]     57.9 [ 22.4]     18.2 [ 19.0]      639        20
+orb_trend                      11.0 [ 15.5]     13.6 [ 17.2]     55.4 [ 28.0]     28.6 [ 28.3]      308        -1
+macd_fade_1250                 31.5 [ 26.4]     17.4 [ 27.7]     49.7 [ 31.4]     40.3 [ 24.9]      728        13
+macd_momentum                  43.1 [ 24.4]     21.7 [ 30.3]     47.2 [ 22.7]     49.4 [ 22.3]      355        25
+macd_cross                      2.8 [  6.2]     10.9 [ 10.9]     19.5 [ 10.7]     11.7 [  6.0]     9943       -16
+trend_neutev                    8.3 [  9.4]     22.3 [ 11.7]     21.0 [ 10.6]      9.1 [  6.5]     2715        25
+tpl_channel                     6.1 [  9.4]     27.7 [ 13.5]     16.9 [ 13.0]      9.1 [  6.0]     3197        22
+momentum_roc                   20.4 [ 12.5]     10.9 [ 14.7]     13.3 [ 12.4]      9.1 [ 17.1]     3781        -2
+macd_5m_quiet_anticipate       13.3 [ 14.9]     16.3 [ 11.3]      7.7 [  7.2]      9.1 [  4.7]     1760        19
+noise_area                     23.8 [  3.9]     10.3 [ 24.2]     24.6 [ 11.5]      7.8 [ 13.2]      499        38
+
+  ranked by the mean of 2025 H1, 2025 H2 and forward (out of sample for the 2026-tuned books):
+  donchian_1250               44.2%  twin  33.8%  edge over twin +10.4
+  donchian_shipped            43.8%  twin  25.6%  edge over twin +18.2
+  macd_momentum               38.1%  twin  25.7%  edge over twin +12.4
+  macd_fade_1250              29.7%  twin  26.4%  edge over twin +3.4
+  donchian_eff_rth            27.3%  twin  17.0%  edge over twin +10.3
+  trend_pullback              26.7%  twin  21.3%  edge over twin +5.4
+  orb_trend                   17.7%  twin  20.3%  edge over twin -2.6
+  tpl_channel                 14.3%  twin   9.6%  edge over twin +4.7
+  noise_area                  14.0%  twin  13.8%  edge over twin +0.2
+  momentum_roc                13.5%  twin  14.8%  edge over twin -1.3
+  trend_neutev                13.2%  twin   9.2%  edge over twin +4.0
+  macd_5m_quiet_anticipate    12.9%  twin  10.3%  edge over twin +2.6
+  macd_cross                   8.4%  twin   7.7%  edge over twin +0.8
+
+== $3,000 eval (50K): calendar pass %, live equity, 1 tick slippage; [coin-flip twin]
+                                    2025 H1          2025 H2   2026 to Jul 14  fwd Jul15-Sep30   2025-26 trades  net/trade
+donchian_1250                  36.5 [ 25.1]     25.5 [ 14.0]     59.5 [ 22.3]     44.2 [ 32.7]      453        83
+donchian_shipped               42.5 [ 27.0]     46.2 [ 19.1]     29.7 [ 18.8]     55.8 [ 25.7]      564        78
+donchian_eff_rth               49.7 [ 25.0]     35.3 [ 34.2]     21.0 [ 16.4]     36.4 [ 19.2]     1416        22
+trend_pullback                  2.2 [  5.2]     12.0 [ 12.4]     42.6 [ 11.3]      0.0 [ 10.9]      659        13
+orb_trend                      12.2 [  5.1]      1.6 [  0.5]     42.1 [ 24.2]      2.6 [ 11.4]      308        10
+macd_fade_1250                  5.0 [ 10.1]      0.5 [ 14.1]     39.5 [ 21.3]     26.0 [ 28.3]      749         5
+macd_momentum                  11.6 [  9.6]     15.8 [  3.6]     30.3 [ 21.0]      2.6 [ 12.7]      355         7
+macd_cross                      5.0 [  5.1]      4.3 [ 12.3]     33.8 [ 12.2]      7.8 [ 13.8]     9943       -16
+trend_neutev                   11.0 [ 10.5]     40.8 [ 11.3]     33.3 [  6.3]     18.2 [  6.2]     2715        25
+tpl_channel                    10.5 [ 13.1]     23.4 [ 12.6]     30.8 [  8.0]     14.3 [  8.3]     3197        22
+momentum_roc                   23.8 [ 15.8]     14.7 [ 22.0]     21.0 [ 12.2]      1.3 [ 22.6]     3781        -2
+macd_5m_quiet_anticipate       17.1 [ 18.3]     21.7 [ 20.9]     15.9 [  9.4]     10.4 [  8.6]     1760        19
+noise_area                     13.3 [  1.2]      3.3 [  7.6]     12.3 [  8.6]      7.8 [  6.8]      499        38
+
+  ranked by the mean of 2025 H1, 2025 H2 and forward (out of sample for the 2026-tuned books):
+  donchian_shipped            48.2%  twin  23.9%  edge over twin +24.3
+  donchian_eff_rth            40.5%  twin  26.1%  edge over twin +14.3
+  donchian_1250               35.4%  twin  23.9%  edge over twin +11.4
+  trend_neutev                23.3%  twin   9.3%  edge over twin +14.0
+  macd_5m_quiet_anticipate    16.4%  twin  15.9%  edge over twin +0.5
+  tpl_channel                 16.1%  twin  11.4%  edge over twin +4.7
+  momentum_roc                13.2%  twin  20.1%  edge over twin -6.9
+  macd_fade_1250              10.5%  twin  17.5%  edge over twin -7.0
+  macd_momentum               10.0%  twin   8.6%  edge over twin +1.3
+  noise_area                   8.1%  twin   5.2%  edge over twin +2.9
+  macd_cross                   5.7%  twin  10.4%  edge over twin -4.7
+  orb_trend                    5.5%  twin   5.7%  edge over twin -0.2
+  trend_pullback               4.7%  twin   9.5%  edge over twin -4.8
