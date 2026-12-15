@@ -1,0 +1,12 @@
+25K donchian_1250 (random skip of 31% of signals, 40 seeds):
+  2025       random skips: mean 37.0, range 14.2-55.3; the VWAP-distance skip 67.9 (0 of 40 random skips as high)
+  2026       random skips: mean 48.7, range 26.0-66.7; the VWAP-distance skip 66.7 (0 of 40 random skips as high)
+  held back  random skips: mean 49.3, range 25.6-75.6; the VWAP-distance skip 71.8 (2 of 40 random skips as high)
+25K donchian_shipped (random skip of 26% of signals, 40 seeds):
+  2025       random skips: mean 39.4, range 25.5-52.1; the VWAP-distance skip 24.4 (40 of 40 random skips as high)
+  2026       random skips: mean 38.2, range 26.0-50.9; the VWAP-distance skip 45.8 (6 of 40 random skips as high)
+  held back  random skips: mean 43.2, range 16.7-64.1; the VWAP-distance skip 55.1 (6 of 40 random skips as high)
+50K donchian_shipped (random skip of 13% of signals, 40 seeds):
+  2025       random skips: mean 39.5, range 29.6-51.2; the VWAP-distance skip 41.1 (14 of 40 random skips as high)
+  2026       random skips: mean 36.2, range 15.8-52.4; the VWAP-distance skip 13.6 (40 of 40 random skips as high)
+  held back  random skips: mean 50.1, range 28.2-61.5; the VWAP-distance skip 21.8 (40 of 40 random skips as high)

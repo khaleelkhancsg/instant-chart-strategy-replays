@@ -1,0 +1,14 @@
+Pass % on the 90-day clock: as shipped, and with each rule as a gate (cut and group learned on 2025)
+
+25K donchian_1250
+  as shipped                         2025 45.5 | 2026 57.9 | 2026 to Jul 14 63.6 | held back 43.6  (474 trades)
+  skip vwapDist (reference) group 2  2025 67.9 | 2026 66.7 | 2026 to Jul 14 64.6 | held back 71.8  (325 trades)
+
+25K donchian_shipped
+  as shipped                         2025 43.6 | 2026 34.1 | 2026 to Jul 14 30.3 | held back 43.6  (482 trades)
+  skip vwapDist (reference) group 2  2025 24.4 | 2026 45.8 | 2026 to Jul 14 42.1 | held back 55.1  (359 trades)
+
+50K donchian_shipped
+  as shipped                         2025 44.9 | 2026 37.4 | 2026 to Jul 14 29.7 | held back 56.4  (564 trades)
+  skip vwapDist (reference) group 0  2025 41.1 | 2026 13.6 | 2026 to Jul 14 10.3 | held back 21.8  (490 trades)
+

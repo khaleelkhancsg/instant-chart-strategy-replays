@@ -1,0 +1,14 @@
+25K donchian_1250: RTH trades 2025 276 ($6.81 a contract), 2026 198 ($16.40)
+  dist EMA 200 1m      skip high 2025 groups +4.19 / +20.24 / -4.00 -> 2026 +23.84 / +25.54 / +1.89  gain +8.11 p 0.082 | learned on 2026: skip high, 2025 gain +4.79 p 0.105
+  vwapDist (reference) skip high 2025 groups +9.54 / +12.86 / -1.97 -> 2026 +32.68 / +20.14 / -3.34  gain +10.79 p 0.030 | learned on 2026: skip high, 2025 gain +0.40 p 0.442  <-- HOLDS both ways
+  EMA rules: step (1) 0 of 30, hold both ways 0
+
+25K donchian_shipped: RTH trades 2025 279 ($6.61 a contract), 2026 203 ($8.99)
+  vwapDist (reference) skip high 2025 groups +2.74 / +15.92 / +1.16 -> 2026 +11.14 / +17.35 / +0.07  gain +4.90 p 0.198 | learned on 2026: skip high, 2025 gain +1.71 p 0.325
+  EMA rules: step (1) 0 of 30, hold both ways 0
+
+50K donchian_shipped: RTH trades 2025 320 ($12.09 a contract), 2026 244 ($6.59)
+  vwapDist (reference) skip low  2025 groups +7.48 / +19.93 / +8.81 -> 2026 +11.98 / +16.11 / -7.88  gain -2.93 p 0.718 | learned on 2026: skip high, 2025 gain +1.80 p 0.299
+  EMA rules: step (1) 0 of 30, hold both ways 0
+
+all set-ups: step (1) 0 of 90 (luck about 4.5); hold both ways 0
