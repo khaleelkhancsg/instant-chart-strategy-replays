@@ -1,0 +1,80 @@
+Pin bars on their own, 2026, 100 placebo markets, 72 strategies; 22s. Net points a trade after 1.25 of costs; [overall / H1 / H2] placebo markets beaten
+
+screen passes: 1 of 72 (0 with net > 0 both halves)
+  pin 1m, wick >= 1x body, range >= ATR, at the day's high/low, bracket 0.5 ATR n    459  net  -0.39 (placebo -1.96)  won 52.3% (placebo 46.4%)  halves -0.75 / +0.11  up [100/96/98] down [0/4/2]  SCREEN: better  overall (90): better
+
+every strategy, by timeframe:
+  pin 1m, wick >= 1x body, bracket 0.5 ATR                             n  22995  net  -1.77 (placebo -1.69)  won 47.1% (placebo 47.5%)  halves -1.72 / -1.85  up [8/33/7] down [92/67/93]  overall (90): worse
+  pin 1m, wick >= 1x body, bracket 1 ATR                               n  22995  net  -1.49 (placebo -1.28)  won 49.5% (placebo 49.8%)  halves -1.36 / -1.66  up [7/42/2] down [93/58/98]  overall (90): worse
+  pin 1m, wick >= 1x body, at the day's high/low, bracket 0.5 ATR      n   1071  net  -0.87 (placebo -1.78)  won 51.5% (placebo 47.5%)  halves -0.24 / -1.73  up [99/100/51] down [1/0/49]  overall (90): better
+  pin 1m, wick >= 1x body, at the day's high/low, bracket 1 ATR        n   1071  net  +0.14 (placebo -1.17)  won 52.9% (placebo 49.9%)  halves +0.82 / -0.79  up [95/98/66] down [5/2/34]  overall (90): better
+  pin 1m, wick >= 1x body, range >= ATR, bracket 0.5 ATR               n   6343  net  -1.79 (placebo -1.78)  won 46.3% (placebo 46.7%)  halves -1.97 / -1.52  up [44/9/86] down [56/91/14]
+  pin 1m, wick >= 1x body, range >= ATR, bracket 1 ATR                 n   6343  net  -1.32 (placebo -1.29)  won 49.5% (placebo 49.8%)  halves -1.31 / -1.34  up [44/49/46] down [56/51/54]
+  pin 1m, wick >= 1x body, range >= ATR, at the day's high/low, bracket 0.5 ATR n    459  net  -0.39 (placebo -1.96)  won 52.3% (placebo 46.4%)  halves -0.75 / +0.11  up [100/96/98] down [0/4/2]  SCREEN: better  overall (90): better
+  pin 1m, wick >= 1x body, range >= ATR, at the day's high/low, bracket 1 ATR n    459  net  +0.75 (placebo -1.39)  won 54.0% (placebo 49.5%)  halves +0.92 / +0.51  up [96/95/84] down [4/5/16]  overall (90): better
+  pin 1m, wick >= 2x body, bracket 0.5 ATR                             n  13958  net  -1.63 (placebo -1.69)  won 47.7% (placebo 47.4%)  halves -1.54 / -1.78  up [74/93/24] down [26/7/76]
+  pin 1m, wick >= 2x body, bracket 1 ATR                               n  13958  net  -1.29 (placebo -1.31)  won 49.8% (placebo 49.7%)  halves -1.08 / -1.59  up [60/88/14] down [40/12/86]
+  pin 1m, wick >= 2x body, at the day's high/low, bracket 0.5 ATR      n    624  net  -0.76 (placebo -1.80)  won 52.1% (placebo 47.7%)  halves +0.24 / -2.25  up [100/100/27] down [0/0/73]  overall (90): better
+  pin 1m, wick >= 2x body, at the day's high/low, bracket 1 ATR        n    624  net  +0.67 (placebo -1.17)  won 54.2% (placebo 50.0%)  halves +1.81 / -1.02  up [96/98/64] down [4/2/36]  overall (90): better
+  pin 1m, wick >= 2x body, range >= ATR, bracket 0.5 ATR               n   3321  net  -1.71 (placebo -1.80)  won 46.7% (placebo 46.6%)  halves -1.71 / -1.70  up [80/73/66] down [20/27/34]
+  pin 1m, wick >= 2x body, range >= ATR, bracket 1 ATR                 n   3321  net  -1.04 (placebo -1.36)  won 50.3% (placebo 49.7%)  halves -0.79 / -1.41  up [83/88/47] down [17/12/53]
+  pin 1m, wick >= 2x body, range >= ATR, at the day's high/low, bracket 0.5 ATR n    230  net  -0.97 (placebo -2.16)  won 50.4% (placebo 46.2%)  halves -0.95 / -1.01  up [91/89/85] down [9/11/15]  overall (90): better
+  pin 1m, wick >= 2x body, range >= ATR, at the day's high/low, bracket 1 ATR n    230  net  +0.70 (placebo -1.41)  won 54.8% (placebo 49.8%)  halves +1.80 / -0.96  up [89/91/61] down [11/9/39]
+  pin 1m, wick >= 3x body, bracket 0.5 ATR                             n   9893  net  -1.61 (placebo -1.69)  won 47.8% (placebo 47.3%)  halves -1.55 / -1.70  up [78/89/44] down [22/11/56]
+  pin 1m, wick >= 3x body, bracket 1 ATR                               n   9893  net  -1.10 (placebo -1.34)  won 50.2% (placebo 49.8%)  halves -0.89 / -1.41  up [88/93/35] down [12/7/65]
+  pin 1m, wick >= 3x body, at the day's high/low, bracket 0.5 ATR      n    445  net  -0.67 (placebo -1.84)  won 52.8% (placebo 47.1%)  halves -0.05 / -1.62  up [98/99/64] down [2/1/36]  overall (90): better
+  pin 1m, wick >= 3x body, at the day's high/low, bracket 1 ATR        n    445  net  +0.63 (placebo -1.32)  won 54.4% (placebo 50.1%)  halves +1.26 / -0.32  up [92/95/76] down [8/5/24]  overall (90): better
+  pin 1m, wick >= 3x body, range >= ATR, bracket 0.5 ATR               n   2199  net  -1.65 (placebo -1.86)  won 47.2% (placebo 46.4%)  halves -1.68 / -1.60  up [89/71/83] down [11/29/17]
+  pin 1m, wick >= 3x body, range >= ATR, bracket 1 ATR                 n   2199  net  -0.85 (placebo -1.40)  won 50.7% (placebo 49.5%)  halves -0.25 / -1.71  up [93/98/35] down [7/2/65]  overall (90): better
+  pin 1m, wick >= 3x body, range >= ATR, at the day's high/low, bracket 0.5 ATR n    161  net  -0.53 (placebo -2.16)  won 53.4% (placebo 45.2%)  halves -0.48 / -0.61  up [99/91/89] down [1/9/11]
+  pin 1m, wick >= 3x body, range >= ATR, at the day's high/low, bracket 1 ATR n    161  net  +1.42 (placebo -1.42)  won 56.5% (placebo 49.7%)  halves +2.85 / -0.62  up [96/97/60] down [4/3/40]
+  pin 2m, wick >= 1x body, bracket 0.5 ATR                             n  11385  net  -1.27 (placebo -1.41)  won 49.7% (placebo 49.4%)  halves -1.13 / -1.46  up [88/93/45] down [12/7/55]
+  pin 2m, wick >= 1x body, bracket 1 ATR                               n  11385  net  -1.74 (placebo -1.27)  won 49.3% (placebo 50.0%)  halves -1.28 / -2.38  up [6/53/0] down [94/47/100]  overall (90): worse
+  pin 2m, wick >= 1x body, at the day's high/low, bracket 0.5 ATR      n    743  net  -0.85 (placebo -1.52)  won 49.9% (placebo 48.8%)  halves -0.76 / -0.97  up [89/83/77] down [11/17/23]
+  pin 2m, wick >= 1x body, at the day's high/low, bracket 1 ATR        n    743  net  -0.25 (placebo -1.20)  won 50.9% (placebo 49.9%)  halves -0.46 / +0.03  up [76/69/69] down [24/31/31]
+  pin 2m, wick >= 1x body, range >= ATR, bracket 0.5 ATR               n   2860  net  -1.28 (placebo -1.52)  won 49.2% (placebo 48.9%)  halves -1.16 / -1.45  up [80/80/54] down [20/20/46]
+  pin 2m, wick >= 1x body, range >= ATR, bracket 1 ATR                 n   2860  net  -1.27 (placebo -1.14)  won 49.7% (placebo 50.2%)  halves +0.14 / -3.23  up [42/98/0] down [58/2/100]
+  pin 2m, wick >= 1x body, range >= ATR, at the day's high/low, bracket 0.5 ATR n    296  net  -0.34 (placebo -1.72)  won 51.4% (placebo 48.2%)  halves -0.70 / +0.19  up [89/77/90] down [11/23/10]
+  pin 2m, wick >= 1x body, range >= ATR, at the day's high/low, bracket 1 ATR n    296  net  +1.41 (placebo -1.21)  won 53.0% (placebo 50.3%)  halves +1.56 / +1.20  up [86/85/73] down [14/15/27]
+  pin 2m, wick >= 2x body, bracket 0.5 ATR                             n   6869  net  -1.17 (placebo -1.40)  won 50.0% (placebo 49.3%)  halves -1.00 / -1.41  up [89/95/49] down [11/5/51]
+  pin 2m, wick >= 2x body, bracket 1 ATR                               n   6869  net  -1.76 (placebo -1.25)  won 49.1% (placebo 50.1%)  halves -1.43 / -2.24  up [8/47/1] down [92/53/99]  overall (90): worse
+  pin 2m, wick >= 2x body, at the day's high/low, bracket 0.5 ATR      n    458  net  -1.11 (placebo -1.60)  won 50.0% (placebo 48.6%)  halves -1.23 / -0.94  up [72/64/77] down [28/36/23]
+  pin 2m, wick >= 2x body, at the day's high/low, bracket 1 ATR        n    458  net  +0.51 (placebo -1.10)  won 52.8% (placebo 50.1%)  halves -1.20 / +2.85  up [87/49/91] down [13/51/9]
+  pin 2m, wick >= 2x body, range >= ATR, bracket 0.5 ATR               n   1502  net  -1.25 (placebo -1.52)  won 49.3% (placebo 48.9%)  halves -1.23 / -1.28  up [74/70/61] down [26/30/39]
+  pin 2m, wick >= 2x body, range >= ATR, bracket 1 ATR                 n   1502  net  -1.23 (placebo -1.03)  won 50.2% (placebo 50.1%)  halves +0.11 / -3.09  up [44/93/3] down [56/7/97]
+  pin 2m, wick >= 2x body, range >= ATR, at the day's high/low, bracket 0.5 ATR n    163  net  -0.47 (placebo -1.65)  won 51.5% (placebo 48.2%)  halves -1.80 / +1.65  up [87/55/92] down [13/45/8]
+  pin 2m, wick >= 2x body, range >= ATR, at the day's high/low, bracket 1 ATR n    163  net  +3.24 (placebo -1.14)  won 55.8% (placebo 50.6%)  halves +1.79 / +5.55  up [95/85/90] down [5/15/10]
+  pin 2m, wick >= 3x body, bracket 0.5 ATR                             n   4830  net  -1.12 (placebo -1.41)  won 50.0% (placebo 49.2%)  halves -1.05 / -1.21  up [90/91/71] down [10/9/29]  overall (90): better
+  pin 2m, wick >= 3x body, bracket 1 ATR                               n   4830  net  -1.73 (placebo -1.24)  won 48.9% (placebo 50.0%)  halves -1.08 / -2.62  up [15/61/2] down [85/39/98]
+  pin 2m, wick >= 3x body, at the day's high/low, bracket 0.5 ATR      n    319  net  -0.84 (placebo -1.53)  won 51.1% (placebo 48.6%)  halves -1.23 / -0.32  up [80/66/81] down [20/34/19]
+  pin 2m, wick >= 3x body, at the day's high/low, bracket 1 ATR        n    319  net  +0.74 (placebo -1.12)  won 53.0% (placebo 49.7%)  halves +0.46 / +1.13  up [87/76/79] down [13/24/21]
+  pin 2m, wick >= 3x body, range >= ATR, bracket 0.5 ATR               n    989  net  -1.09 (placebo -1.47)  won 49.9% (placebo 48.9%)  halves -1.17 / -0.99  up [84/67/77] down [16/33/23]
+  pin 2m, wick >= 3x body, range >= ATR, bracket 1 ATR                 n    989  net  -1.62 (placebo -1.18)  won 49.2% (placebo 50.1%)  halves +0.76 / -4.71  up [30/93/0] down [70/7/100]
+  pin 2m, wick >= 3x body, range >= ATR, at the day's high/low, bracket 0.5 ATR n    102  net  +0.63 (placebo -2.00)  won 54.9% (placebo 46.9%)  halves -1.26 / +3.45  up [96/63/99] down [4/37/1]
+  pin 2m, wick >= 3x body, range >= ATR, at the day's high/low, bracket 1 ATR n    102  net  +5.69 (placebo -1.39)  won 57.8% (placebo 50.0%)  halves +7.95 / +2.32  up [99/100/72] down [1/0/28]
+  pin 5m, wick >= 1x body, bracket 0.5 ATR                             n   4346  net  -1.91 (placebo -1.33)  won 48.5% (placebo 49.7%)  halves -1.24 / -2.91  up [6/53/0] down [94/47/100]  overall (90): worse
+  pin 5m, wick >= 1x body, bracket 1 ATR                               n   4346  net  -2.29 (placebo -1.44)  won 49.0% (placebo 49.7%)  halves -1.04 / -4.14  up [10/67/0] down [90/33/100]  overall (90): worse
+  pin 5m, wick >= 1x body, at the day's high/low, bracket 0.5 ATR      n    489  net  -0.69 (placebo -1.39)  won 49.1% (placebo 49.8%)  halves -0.21 / -1.39  up [72/72/46] down [28/28/54]
+  pin 5m, wick >= 1x body, at the day's high/low, bracket 1 ATR        n    489  net  +0.07 (placebo -1.24)  won 51.3% (placebo 49.9%)  halves +3.43 / -4.87  up [70/93/17] down [30/7/83]
+  pin 5m, wick >= 1x body, range >= ATR, bracket 0.5 ATR               n   1048  net  -2.71 (placebo -1.46)  won 46.4% (placebo 49.4%)  halves -2.27 / -3.41  up [4/19/6] down [96/81/94]  overall (90): worse
+  pin 5m, wick >= 1x body, range >= ATR, bracket 1 ATR                 n   1048  net  -5.06 (placebo -1.69)  won 45.6% (placebo 49.8%)  halves -3.23 / -7.91  up [0/20/0] down [100/80/100]  overall (90): worse
+  pin 5m, wick >= 1x body, range >= ATR, at the day's high/low, bracket 0.5 ATR n    201  net  -1.15 (placebo -1.58)  won 47.8% (placebo 49.7%)  halves -1.69 / -0.38  up [58/53/64] down [42/47/36]
+  pin 5m, wick >= 1x body, range >= ATR, at the day's high/low, bracket 1 ATR n    201  net  -2.87 (placebo -0.85)  won 47.8% (placebo 50.0%)  halves +1.01 / -8.49  up [36/70/6] down [64/30/94]
+  pin 5m, wick >= 2x body, bracket 0.5 ATR                             n   2550  net  -1.70 (placebo -1.32)  won 48.8% (placebo 49.7%)  halves -1.05 / -2.64  up [18/63/1] down [82/37/99]
+  pin 5m, wick >= 2x body, bracket 1 ATR                               n   2550  net  -2.82 (placebo -1.39)  won 48.0% (placebo 49.7%)  halves -1.51 / -4.74  up [8/50/2] down [92/50/98]  overall (90): worse
+  pin 5m, wick >= 2x body, at the day's high/low, bracket 0.5 ATR      n    292  net  -1.06 (placebo -1.52)  won 48.3% (placebo 49.2%)  halves -1.00 / -1.15  up [64/60/54] down [36/40/46]
+  pin 5m, wick >= 2x body, at the day's high/low, bracket 1 ATR        n    292  net  -1.60 (placebo -0.82)  won 50.0% (placebo 49.8%)  halves +3.18 / -8.64  up [43/92/5] down [57/8/95]
+  pin 5m, wick >= 2x body, range >= ATR, bracket 0.5 ATR               n    534  net  -2.67 (placebo -1.58)  won 46.4% (placebo 49.2%)  halves -3.26 / -1.83  up [11/6/30] down [89/94/70]
+  pin 5m, wick >= 2x body, range >= ATR, bracket 1 ATR                 n    534  net  -5.13 (placebo -1.71)  won 44.8% (placebo 49.5%)  halves -5.04 / -5.26  up [2/10/12] down [98/90/88]  overall (90): worse
+  pin 5m, wick >= 2x body, range >= ATR, at the day's high/low, bracket 0.5 ATR n    107  net  -2.07 (placebo -1.53)  won 46.7% (placebo 49.5%)  halves -4.05 / +0.11  up [39/22/62] down [61/78/38]
+  pin 5m, wick >= 2x body, range >= ATR, at the day's high/low, bracket 1 ATR n    107  net  -1.73 (placebo -1.43)  won 49.5% (placebo 49.1%)  halves +4.41 / -8.46  up [47/88/17] down [53/12/83]
+  pin 5m, wick >= 3x body, bracket 0.5 ATR                             n   1809  net  -1.23 (placebo -1.35)  won 49.9% (placebo 49.7%)  halves -0.83 / -1.82  up [58/72/30] down [42/28/70]
+  pin 5m, wick >= 3x body, bracket 1 ATR                               n   1809  net  -3.57 (placebo -1.52)  won 47.2% (placebo 49.7%)  halves -2.83 / -4.63  up [2/17/4] down [98/83/96]  overall (90): worse
+  pin 5m, wick >= 3x body, at the day's high/low, bracket 0.5 ATR      n    188  net  -1.87 (placebo -1.37)  won 46.8% (placebo 49.3%)  halves -3.95 / +0.80  up [43/17/81] down [57/83/19]
+  pin 5m, wick >= 3x body, at the day's high/low, bracket 1 ATR        n    188  net  -6.26 (placebo -1.45)  won 45.2% (placebo 49.3%)  halves -5.48 / -7.25  up [9/25/9] down [91/75/91]
+  pin 5m, wick >= 3x body, range >= ATR, bracket 0.5 ATR               n    350  net  -1.26 (placebo -1.59)  won 49.4% (placebo 49.1%)  halves -2.93 / +1.14  up [62/25/96] down [38/75/4]
+  pin 5m, wick >= 3x body, range >= ATR, bracket 1 ATR                 n    350  net  -4.21 (placebo -2.08)  won 46.6% (placebo 49.9%)  halves -4.06 / -4.42  up [20/29/18] down [80/71/82]
+  pin 5m, wick >= 3x body, range >= ATR, at the day's high/low, bracket 0.5 ATR n     69  net  -1.84 (placebo -1.82)  won 47.8% (placebo 49.3%)  halves -9.25 / +5.35  up [50/0/91] down [50/100/9]
+  pin 5m, wick >= 3x body, range >= ATR, at the day's high/low, bracket 1 ATR n     69  net  -4.79 (placebo -1.51)  won 47.8% (placebo 49.3%)  halves +0.11 / -9.54  up [26/62/21] down [74/38/79]
+
+screen passes on each placebo market (against the other 99): median 1, 90th pct 4; the real market: 1

@@ -719,6 +719,9 @@ is the study, on `data/topstepx_raw_1m.bin` for the forward bars (`lib_pct.mjs` 
   volume, the range's tightness, edge tests, volume nodes ahead on 5-day / week / month profiles, the signal against the
   developing day / week / month value area): 0 of 33. The steadiest lean: breakouts from inside the day's developing value
   did worse than ones already outside it their way, in all six book-years, not significant.
+  `research/pin_bars.mjs`: pin bars (one wick >= 1-3x the body) as a turn call on 1 / 2 / 5 minutes win what placebo
+  markets' pins win (2026 screen 1 of 72, at a loss; pins at the day's extreme leaned right in 2026, not in 2025). Before a
+  Donchian breakout, a pin against it in the five bars before marked better shipped-book trades both years (lead).
 - **The learned databox** (2026-12-14): the person labels stretches of the chart with what the whole box
   should read (✎ Label in the toolbar: drag across time, pick Long / Potentially short / Short / Potentially long /
   Neutral; click a label to change or remove it), and **Recalculate** fits a model to every label.

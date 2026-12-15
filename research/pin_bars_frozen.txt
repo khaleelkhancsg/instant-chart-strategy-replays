@@ -1,0 +1,7 @@
+Frozen 2026-12-15, before the 2025 run. The only 2026 screen pass (1 of 72; placebo markets median 1, 90th pct 4), net
+below 0 in 2026 (-0.39 a trade), so not an edge even if it confirms:
+pin 1m, wick >= 1x body, range >= ATR, at the day's high/low, bracket 0.5 ATR
+Also read on 2025 as a lead (added after looking at 2026, not a verdict): the four "pin 1m ... at the day's high/low" rows.
+
+2025 result: the frozen pass nets -2.30 a trade, beating 16 of 100 placebo markets: NOT CONFIRMED. The four other
+'at the day's high/low' rows: 19-39 of 100, all below placebo. The 2026 lean of pins at the day's extreme was 2026's.

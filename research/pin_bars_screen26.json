@@ -1,0 +1,1951 @@
+{
+ "run": "2026-12-15T22:52:44.742Z",
+ "year": 2026,
+ "placebos": 100,
+ "rows": [
+  {
+   "name": "pin 1m, wick >= 1x body, bracket 0.5 ATR",
+   "nh": [
+    13436,
+    9559
+   ],
+   "n": 22995,
+   "h1": -1.7155177303766285,
+   "h2": -1.845768173512683,
+   "edge": -1.769662717805963,
+   "win": 0.47127636442704934,
+   "placeboMedian": -1.688937909971004,
+   "placeboWin": 0.4745814307458143,
+   "beatsUp": [
+    8,
+    33,
+    7
+   ],
+   "beatsDn": [
+    92,
+    67,
+    93
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "worse"
+  },
+  {
+   "name": "pin 1m, wick >= 1x body, bracket 1 ATR",
+   "nh": [
+    13436,
+    9559
+   ],
+   "n": 22995,
+   "h1": -1.364942251601981,
+   "h2": -1.6632278706330739,
+   "edge": -1.488939304540368,
+   "win": 0.49480321809088934,
+   "placeboMedian": -1.2837222602290088,
+   "placeboWin": 0.4984126984126984,
+   "beatsUp": [
+    7,
+    42,
+    2
+   ],
+   "beatsDn": [
+    93,
+    58,
+    98
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "worse"
+  },
+  {
+   "name": "pin 1m, wick >= 1x body, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    620,
+    451
+   ],
+   "n": 1071,
+   "h1": -0.23816894207871542,
+   "h2": -1.7335447939136392,
+   "edge": -0.8678743661473901,
+   "win": 0.5154061624649859,
+   "placeboMedian": -1.7801382354241182,
+   "placeboWin": 0.47539543057996486,
+   "beatsUp": [
+    99,
+    100,
+    51
+   ],
+   "beatsDn": [
+    1,
+    0,
+    49
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "better"
+  },
+  {
+   "name": "pin 1m, wick >= 1x body, at the day's high/low, bracket 1 ATR",
+   "nh": [
+    620,
+    451
+   ],
+   "n": 1071,
+   "h1": 0.8164863319592933,
+   "h2": -0.7874220818087154,
+   "edge": 0.1410776535191701,
+   "win": 0.5294117647058824,
+   "placeboMedian": -1.1736314207621663,
+   "placeboWin": 0.4991596638655462,
+   "beatsUp": [
+    95,
+    98,
+    66
+   ],
+   "beatsDn": [
+    5,
+    2,
+    34
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "better"
+  },
+  {
+   "name": "pin 1m, wick >= 1x body, range >= ATR, bracket 0.5 ATR",
+   "nh": [
+    3760,
+    2583
+   ],
+   "n": 6343,
+   "h1": -1.9735528776807838,
+   "h2": -1.5203407055118103,
+   "edge": -1.7889955639944433,
+   "win": 0.46318776604130535,
+   "placeboMedian": -1.775988540053164,
+   "placeboWin": 0.46744442692732147,
+   "beatsUp": [
+    44,
+    9,
+    86
+   ],
+   "beatsDn": [
+    56,
+    91,
+    14
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 1m, wick >= 1x body, range >= ATR, bracket 1 ATR",
+   "nh": [
+    3760,
+    2583
+   ],
+   "n": 6343,
+   "h1": -1.3097923803943579,
+   "h2": -1.3416424895057066,
+   "edge": -1.322762399602085,
+   "win": 0.4950338956329812,
+   "placeboMedian": -1.2882712562664622,
+   "placeboWin": 0.49771401545010246,
+   "beatsUp": [
+    44,
+    49,
+    46
+   ],
+   "beatsDn": [
+    56,
+    51,
+    54
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 1m, wick >= 1x body, range >= ATR, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    267,
+    192
+   ],
+   "n": 459,
+   "h1": -0.7507905199507914,
+   "h2": 0.11097475992052236,
+   "edge": -0.39031354013533986,
+   "win": 0.5228758169934641,
+   "placeboMedian": -1.9553834162809975,
+   "placeboWin": 0.46436781609195404,
+   "beatsUp": [
+    100,
+    96,
+    98
+   ],
+   "beatsDn": [
+    0,
+    4,
+    2
+   ],
+   "screen": "better",
+   "edgeOk": false,
+   "overall": "better"
+  },
+  {
+   "name": "pin 1m, wick >= 1x body, range >= ATR, at the day's high/low, bracket 1 ATR",
+   "nh": [
+    267,
+    192
+   ],
+   "n": 459,
+   "h1": 0.9160284899335398,
+   "h2": 0.511378626167251,
+   "edge": 0.746763187443066,
+   "win": 0.5403050108932462,
+   "placeboMedian": -1.386387060049907,
+   "placeboWin": 0.49478079331941544,
+   "beatsUp": [
+    96,
+    95,
+    84
+   ],
+   "beatsDn": [
+    4,
+    5,
+    16
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "better"
+  },
+  {
+   "name": "pin 1m, wick >= 2x body, bracket 0.5 ATR",
+   "nh": [
+    8171,
+    5787
+   ],
+   "n": 13958,
+   "h1": -1.535335482248829,
+   "h2": -1.775464689965564,
+   "edge": -1.6348932788569925,
+   "win": 0.4766442183693939,
+   "placeboMedian": -1.6878023829735065,
+   "placeboWin": 0.4736351912881502,
+   "beatsUp": [
+    74,
+    93,
+    24
+   ],
+   "beatsDn": [
+    26,
+    7,
+    76
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 1m, wick >= 2x body, bracket 1 ATR",
+   "nh": [
+    8171,
+    5787
+   ],
+   "n": 13958,
+   "h1": -1.0812100081553453,
+   "h2": -1.5858855644580374,
+   "edge": -1.2904489710672007,
+   "win": 0.4983521994555094,
+   "placeboMedian": -1.3148097513048838,
+   "placeboWin": 0.4972775469264938,
+   "beatsUp": [
+    60,
+    88,
+    14
+   ],
+   "beatsDn": [
+    40,
+    12,
+    86
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 1m, wick >= 2x body, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    373,
+    251
+   ],
+   "n": 624,
+   "h1": 0.24005889800973562,
+   "h2": -2.251809164057096,
+   "edge": -0.7622790564434291,
+   "win": 0.5208333333333334,
+   "placeboMedian": -1.7994458616126165,
+   "placeboWin": 0.4765840220385675,
+   "beatsUp": [
+    100,
+    100,
+    27
+   ],
+   "beatsDn": [
+    0,
+    0,
+    73
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "better"
+  },
+  {
+   "name": "pin 1m, wick >= 2x body, at the day's high/low, bracket 1 ATR",
+   "nh": [
+    373,
+    251
+   ],
+   "n": 624,
+   "h1": 1.8135417541992656,
+   "h2": -1.0238070903113778,
+   "edge": 0.672236369628478,
+   "win": 0.5416666666666666,
+   "placeboMedian": -1.1734341146112406,
+   "placeboWin": 0.5,
+   "beatsUp": [
+    96,
+    98,
+    64
+   ],
+   "beatsDn": [
+    4,
+    2,
+    36
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "better"
+  },
+  {
+   "name": "pin 1m, wick >= 2x body, range >= ATR, bracket 0.5 ATR",
+   "nh": [
+    1982,
+    1339
+   ],
+   "n": 3321,
+   "h1": -1.7109041914797922,
+   "h2": -1.701142826313395,
+   "edge": -1.7069684889932502,
+   "win": 0.4670280036133695,
+   "placeboMedian": -1.8002338397941158,
+   "placeboWin": 0.46612466124661245,
+   "beatsUp": [
+    80,
+    73,
+    66
+   ],
+   "beatsDn": [
+    20,
+    27,
+    34
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 1m, wick >= 2x body, range >= ATR, bracket 1 ATR",
+   "nh": [
+    1982,
+    1339
+   ],
+   "n": 3321,
+   "h1": -0.7941778758085904,
+   "h2": -1.4094981287780128,
+   "edge": -1.0422699621458553,
+   "win": 0.5028605841613971,
+   "placeboMedian": -1.3621178359716846,
+   "placeboWin": 0.4971394158386028,
+   "beatsUp": [
+    83,
+    88,
+    47
+   ],
+   "beatsDn": [
+    17,
+    12,
+    53
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 1m, wick >= 2x body, range >= ATR, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    138,
+    92
+   ],
+   "n": 230,
+   "h1": -0.9457977892886581,
+   "h2": -1.0096368788689858,
+   "edge": -0.971333425120789,
+   "win": 0.5043478260869565,
+   "placeboMedian": -2.1606692936870378,
+   "placeboWin": 0.4621212121212121,
+   "beatsUp": [
+    91,
+    89,
+    85
+   ],
+   "beatsDn": [
+    9,
+    11,
+    15
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "better"
+  },
+  {
+   "name": "pin 1m, wick >= 2x body, range >= ATR, at the day's high/low, bracket 1 ATR",
+   "nh": [
+    138,
+    92
+   ],
+   "n": 230,
+   "h1": 1.8027002392404552,
+   "h2": -0.9600113792254666,
+   "edge": 0.6976155918540864,
+   "win": 0.5478260869565217,
+   "placeboMedian": -1.406672985645071,
+   "placeboWin": 0.49765258215962443,
+   "beatsUp": [
+    89,
+    91,
+    61
+   ],
+   "beatsDn": [
+    11,
+    9,
+    39
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 1m, wick >= 3x body, bracket 0.5 ATR",
+   "nh": [
+    5786,
+    4107
+   ],
+   "n": 9893,
+   "h1": -1.5549772200180858,
+   "h2": -1.6987654341210325,
+   "edge": -1.6146697496168732,
+   "win": 0.47801475790963305,
+   "placeboMedian": -1.691974575704551,
+   "placeboWin": 0.4733650055594865,
+   "beatsUp": [
+    78,
+    89,
+    44
+   ],
+   "beatsDn": [
+    22,
+    11,
+    56
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 1m, wick >= 3x body, bracket 1 ATR",
+   "nh": [
+    5786,
+    4107
+   ],
+   "n": 9893,
+   "h1": -0.8856660454423232,
+   "h2": -1.413266072874695,
+   "edge": -1.1046949863767972,
+   "win": 0.501667845951683,
+   "placeboMedian": -1.3375088243038284,
+   "placeboWin": 0.4977256646113414,
+   "beatsUp": [
+    88,
+    93,
+    35
+   ],
+   "beatsDn": [
+    12,
+    7,
+    65
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 1m, wick >= 3x body, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    268,
+    177
+   ],
+   "n": 445,
+   "h1": -0.05111688417296785,
+   "h2": -1.6179219360987236,
+   "edge": -0.6743179947142235,
+   "win": 0.5280898876404494,
+   "placeboMedian": -1.835951052443645,
+   "placeboWin": 0.47096774193548385,
+   "beatsUp": [
+    98,
+    99,
+    64
+   ],
+   "beatsDn": [
+    2,
+    1,
+    36
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "better"
+  },
+  {
+   "name": "pin 1m, wick >= 3x body, at the day's high/low, bracket 1 ATR",
+   "nh": [
+    268,
+    177
+   ],
+   "n": 445,
+   "h1": 1.262139811058675,
+   "h2": -0.3246021494037023,
+   "edge": 0.631008739144426,
+   "win": 0.5438202247191011,
+   "placeboMedian": -1.3199394038601306,
+   "placeboWin": 0.500998003992016,
+   "beatsUp": [
+    92,
+    95,
+    76
+   ],
+   "beatsDn": [
+    8,
+    5,
+    24
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "better"
+  },
+  {
+   "name": "pin 1m, wick >= 3x body, range >= ATR, bracket 0.5 ATR",
+   "nh": [
+    1295,
+    904
+   ],
+   "n": 2199,
+   "h1": -1.6789180029091781,
+   "h2": -1.598537126155594,
+   "edge": -1.645873749800838,
+   "win": 0.472487494315598,
+   "placeboMedian": -1.864942298805353,
+   "placeboWin": 0.4643019554342883,
+   "beatsUp": [
+    89,
+    71,
+    83
+   ],
+   "beatsDn": [
+    11,
+    29,
+    17
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 1m, wick >= 3x body, range >= ATR, bracket 1 ATR",
+   "nh": [
+    1295,
+    904
+   ],
+   "n": 2199,
+   "h1": -0.24785390117820943,
+   "h2": -1.710699705590666,
+   "edge": -0.8492238908047947,
+   "win": 0.5070486584811278,
+   "placeboMedian": -1.40368955952956,
+   "placeboWin": 0.49477035015916326,
+   "beatsUp": [
+    93,
+    98,
+    35
+   ],
+   "beatsDn": [
+    7,
+    2,
+    65
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "better"
+  },
+  {
+   "name": "pin 1m, wick >= 3x body, range >= ATR, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    95,
+    66
+   ],
+   "n": 161,
+   "h1": -0.4815296236532215,
+   "h2": -0.6081095981529498,
+   "edge": -0.5334195510878927,
+   "win": 0.5341614906832298,
+   "placeboMedian": -2.1632927402258284,
+   "placeboWin": 0.45161290322580644,
+   "beatsUp": [
+    99,
+    91,
+    89
+   ],
+   "beatsDn": [
+    1,
+    9,
+    11
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 1m, wick >= 3x body, range >= ATR, at the day's high/low, bracket 1 ATR",
+   "nh": [
+    95,
+    66
+   ],
+   "n": 161,
+   "h1": 2.846071336398983,
+   "h2": -0.6207506947720022,
+   "edge": 1.4248896341798216,
+   "win": 0.5652173913043478,
+   "placeboMedian": -1.4187959223701412,
+   "placeboWin": 0.49710982658959535,
+   "beatsUp": [
+    96,
+    97,
+    60
+   ],
+   "beatsDn": [
+    4,
+    3,
+    40
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 1x body, bracket 0.5 ATR",
+   "nh": [
+    6682,
+    4703
+   ],
+   "n": 11385,
+   "h1": -1.130777734321852,
+   "h2": -1.4590268213718032,
+   "edge": -1.266373294830936,
+   "win": 0.49679402722880983,
+   "placeboMedian": -1.4117816522426496,
+   "placeboWin": 0.4935822637106184,
+   "beatsUp": [
+    88,
+    93,
+    45
+   ],
+   "beatsDn": [
+    12,
+    7,
+    55
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 1x body, bracket 1 ATR",
+   "nh": [
+    6682,
+    4703
+   ],
+   "n": 11385,
+   "h1": -1.2792922368948434,
+   "h2": -2.3829492384779587,
+   "edge": -1.7351990334205698,
+   "win": 0.4930171277997365,
+   "placeboMedian": -1.2737720107200619,
+   "placeboWin": 0.5000888415067519,
+   "beatsUp": [
+    6,
+    53,
+    0
+   ],
+   "beatsDn": [
+    94,
+    47,
+    100
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "worse"
+  },
+  {
+   "name": "pin 2m, wick >= 1x body, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    425,
+    318
+   ],
+   "n": 743,
+   "h1": -0.7646976387856628,
+   "h2": -0.9663786718806715,
+   "edge": -0.8510160351843341,
+   "win": 0.4993270524899058,
+   "placeboMedian": -1.5187591186533087,
+   "placeboWin": 0.4884020618556701,
+   "beatsUp": [
+    89,
+    83,
+    77
+   ],
+   "beatsDn": [
+    11,
+    17,
+    23
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 1x body, at the day's high/low, bracket 1 ATR",
+   "nh": [
+    425,
+    318
+   ],
+   "n": 743,
+   "h1": -0.46347140337429704,
+   "h2": 0.03269799951165678,
+   "edge": -0.2511135701068229,
+   "win": 0.5087483176312247,
+   "placeboMedian": -1.1962573691549385,
+   "placeboWin": 0.4988009592326139,
+   "beatsUp": [
+    76,
+    69,
+    69
+   ],
+   "beatsDn": [
+    24,
+    31,
+    31
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 1x body, range >= ATR, bracket 0.5 ATR",
+   "nh": [
+    1668,
+    1192
+   ],
+   "n": 2860,
+   "h1": -1.1604132413200487,
+   "h2": -1.4469171599595874,
+   "edge": -1.2798232661516329,
+   "win": 0.49195804195804194,
+   "placeboMedian": -1.5228041833112806,
+   "placeboWin": 0.488809946714032,
+   "beatsUp": [
+    80,
+    80,
+    54
+   ],
+   "beatsDn": [
+    20,
+    20,
+    46
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 1x body, range >= ATR, bracket 1 ATR",
+   "nh": [
+    1668,
+    1192
+   ],
+   "n": 2860,
+   "h1": 0.13535092815631766,
+   "h2": -3.2324129577378713,
+   "edge": -1.2682765375730085,
+   "win": 0.49685314685314685,
+   "placeboMedian": -1.143125011342768,
+   "placeboWin": 0.5015817223198594,
+   "beatsUp": [
+    42,
+    98,
+    0
+   ],
+   "beatsDn": [
+    58,
+    2,
+    100
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 1x body, range >= ATR, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    175,
+    121
+   ],
+   "n": 296,
+   "h1": -0.698875547065493,
+   "h2": 0.1873429267555495,
+   "edge": -0.33660380607783713,
+   "win": 0.5135135135135135,
+   "placeboMedian": -1.7233062564153934,
+   "placeboWin": 0.48226950354609927,
+   "beatsUp": [
+    89,
+    77,
+    90
+   ],
+   "beatsDn": [
+    11,
+    23,
+    10
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 1x body, range >= ATR, at the day's high/low, bracket 1 ATR",
+   "nh": [
+    175,
+    121
+   ],
+   "n": 296,
+   "h1": 1.5620298620428288,
+   "h2": 1.2006024784264175,
+   "edge": 1.414284208605039,
+   "win": 0.5304054054054054,
+   "placeboMedian": -1.2140850758302812,
+   "placeboWin": 0.5032679738562091,
+   "beatsUp": [
+    86,
+    85,
+    73
+   ],
+   "beatsDn": [
+    14,
+    15,
+    27
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 2x body, bracket 0.5 ATR",
+   "nh": [
+    4032,
+    2837
+   ],
+   "n": 6869,
+   "h1": -0.9996219799838195,
+   "h2": -1.413857830661116,
+   "edge": -1.170707597740624,
+   "win": 0.5000727907992429,
+   "placeboMedian": -1.4013720800694214,
+   "placeboWin": 0.4932574168414744,
+   "beatsUp": [
+    89,
+    95,
+    49
+   ],
+   "beatsDn": [
+    11,
+    5,
+    51
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 2x body, bracket 1 ATR",
+   "nh": [
+    4032,
+    2837
+   ],
+   "n": 6869,
+   "h1": -1.4254877364289145,
+   "h2": -2.2378332148729476,
+   "edge": -1.7609986000692874,
+   "win": 0.4913378948900859,
+   "placeboMedian": -1.2491489915699927,
+   "placeboWin": 0.5006727462998953,
+   "beatsUp": [
+    8,
+    47,
+    1
+   ],
+   "beatsDn": [
+    92,
+    53,
+    99
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "worse"
+  },
+  {
+   "name": "pin 2m, wick >= 2x body, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    265,
+    193
+   ],
+   "n": 458,
+   "h1": -1.234730845471166,
+   "h2": -0.9442799515981958,
+   "edge": -1.1123355997998052,
+   "win": 0.5,
+   "placeboMedian": -1.596658374210508,
+   "placeboWin": 0.4857142857142857,
+   "beatsUp": [
+    72,
+    64,
+    77
+   ],
+   "beatsDn": [
+    28,
+    36,
+    23
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 2x body, at the day's high/low, bracket 1 ATR",
+   "nh": [
+    265,
+    193
+   ],
+   "n": 458,
+   "h1": -1.1951515009483409,
+   "h2": 2.8494033344661247,
+   "edge": 0.50921330960841,
+   "win": 0.5283842794759825,
+   "placeboMedian": -1.1039139627028058,
+   "placeboWin": 0.5009174311926605,
+   "beatsUp": [
+    87,
+    49,
+    91
+   ],
+   "beatsDn": [
+    13,
+    51,
+    9
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 2x body, range >= ATR, bracket 0.5 ATR",
+   "nh": [
+    873,
+    629
+   ],
+   "n": 1502,
+   "h1": -1.2310099418286213,
+   "h2": -1.27939270835758,
+   "edge": -1.2512714332711745,
+   "win": 0.4933422103861518,
+   "placeboMedian": -1.5242225555874458,
+   "placeboWin": 0.48879837067209775,
+   "beatsUp": [
+    74,
+    70,
+    61
+   ],
+   "beatsDn": [
+    26,
+    30,
+    39
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 2x body, range >= ATR, bracket 1 ATR",
+   "nh": [
+    873,
+    629
+   ],
+   "n": 1502,
+   "h1": 0.11450632247904328,
+   "h2": -3.094224263343141,
+   "edge": -1.2292297217833763,
+   "win": 0.5019973368841545,
+   "placeboMedian": -1.0336866566286211,
+   "placeboWin": 0.5006983240223464,
+   "beatsUp": [
+    44,
+    93,
+    3
+   ],
+   "beatsDn": [
+    56,
+    7,
+    97
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 2x body, range >= ATR, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    100,
+    63
+   ],
+   "n": 163,
+   "h1": -1.8014352094268355,
+   "h2": 1.648572117200134,
+   "edge": -0.4679967948409516,
+   "win": 0.5153374233128835,
+   "placeboMedian": -1.6459468894118998,
+   "placeboWin": 0.4817073170731707,
+   "beatsUp": [
+    87,
+    55,
+    92
+   ],
+   "beatsDn": [
+    13,
+    45,
+    8
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 2x body, range >= ATR, at the day's high/low, bracket 1 ATR",
+   "nh": [
+    100,
+    63
+   ],
+   "n": 163,
+   "h1": 1.7887914510957554,
+   "h2": 5.547404954181073,
+   "edge": 3.241507099527504,
+   "win": 0.558282208588957,
+   "placeboMedian": -1.142529929790058,
+   "placeboWin": 0.5055555555555555,
+   "beatsUp": [
+    95,
+    85,
+    90
+   ],
+   "beatsDn": [
+    5,
+    15,
+    10
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 3x body, bracket 0.5 ATR",
+   "nh": [
+    2799,
+    2031
+   ],
+   "n": 4830,
+   "h1": -1.0514890338139211,
+   "h2": -1.2075757467158565,
+   "edge": -1.1171230118478404,
+   "win": 0.49958592132505175,
+   "placeboMedian": -1.4062084174212464,
+   "placeboWin": 0.4922455916719779,
+   "beatsUp": [
+    90,
+    91,
+    71
+   ],
+   "beatsDn": [
+    10,
+    9,
+    29
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "better"
+  },
+  {
+   "name": "pin 2m, wick >= 3x body, bracket 1 ATR",
+   "nh": [
+    2799,
+    2031
+   ],
+   "n": 4830,
+   "h1": -1.0829074590370917,
+   "h2": -2.61504645643166,
+   "edge": -1.7271671492458633,
+   "win": 0.4894409937888199,
+   "placeboMedian": -1.2438018788654492,
+   "placeboWin": 0.49989207856680334,
+   "beatsUp": [
+    15,
+    61,
+    2
+   ],
+   "beatsDn": [
+    85,
+    39,
+    98
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 3x body, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    184,
+    135
+   ],
+   "n": 319,
+   "h1": -1.2310411095503921,
+   "h2": -0.3156103770097592,
+   "edge": -0.8436331192902496,
+   "win": 0.5109717868338558,
+   "placeboMedian": -1.5328027046666404,
+   "placeboWin": 0.48554913294797686,
+   "beatsUp": [
+    80,
+    66,
+    81
+   ],
+   "beatsDn": [
+    20,
+    34,
+    19
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 3x body, at the day's high/low, bracket 1 ATR",
+   "nh": [
+    184,
+    135
+   ],
+   "n": 319,
+   "h1": 0.4568468636817917,
+   "h2": 1.12542446875377,
+   "edge": 0.7397872294646038,
+   "win": 0.5297805642633229,
+   "placeboMedian": -1.121934417975655,
+   "placeboWin": 0.4971751412429379,
+   "beatsUp": [
+    87,
+    76,
+    79
+   ],
+   "beatsDn": [
+    13,
+    24,
+    21
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 3x body, range >= ATR, bracket 0.5 ATR",
+   "nh": [
+    558,
+    431
+   ],
+   "n": 989,
+   "h1": -1.1666578589574672,
+   "h2": -0.9887079836193473,
+   "edge": -1.0891084188455062,
+   "win": 0.4994944388270981,
+   "placeboMedian": -1.469267237242153,
+   "placeboWin": 0.4892367906066536,
+   "beatsUp": [
+    84,
+    67,
+    77
+   ],
+   "beatsDn": [
+    16,
+    33,
+    23
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 3x body, range >= ATR, bracket 1 ATR",
+   "nh": [
+    558,
+    431
+   ],
+   "n": 989,
+   "h1": 0.7581757270411146,
+   "h2": -4.708475370640691,
+   "edge": -1.6241565511195106,
+   "win": 0.4924165824064712,
+   "placeboMedian": -1.177488153586475,
+   "placeboWin": 0.501010101010101,
+   "beatsUp": [
+    30,
+    93,
+    0
+   ],
+   "beatsDn": [
+    70,
+    7,
+    100
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 3x body, range >= ATR, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    61,
+    41
+   ],
+   "n": 102,
+   "h1": -1.2634166670974825,
+   "h2": 3.454930236032054,
+   "edge": 0.6331737547487037,
+   "win": 0.5490196078431373,
+   "placeboMedian": -2.0028576396706073,
+   "placeboWin": 0.4690265486725664,
+   "beatsUp": [
+    96,
+    63,
+    99
+   ],
+   "beatsDn": [
+    4,
+    37,
+    1
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 2m, wick >= 3x body, range >= ATR, at the day's high/low, bracket 1 ATR",
+   "nh": [
+    61,
+    41
+   ],
+   "n": 102,
+   "h1": 7.9544373910275885,
+   "h2": 2.323971443106978,
+   "edge": 5.691210882549696,
+   "win": 0.5784313725490197,
+   "placeboMedian": -1.389497881447489,
+   "placeboWin": 0.5,
+   "beatsUp": [
+    99,
+    100,
+    72
+   ],
+   "beatsDn": [
+    1,
+    0,
+    28
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 5m, wick >= 1x body, bracket 0.5 ATR",
+   "nh": [
+    2586,
+    1760
+   ],
+   "n": 4346,
+   "h1": -1.2368217934181298,
+   "h2": -2.9091405039170293,
+   "edge": -1.9140608478309376,
+   "win": 0.48481362172112286,
+   "placeboMedian": -1.3299348347594042,
+   "placeboWin": 0.4969297248123721,
+   "beatsUp": [
+    6,
+    53,
+    0
+   ],
+   "beatsDn": [
+    94,
+    47,
+    100
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "worse"
+  },
+  {
+   "name": "pin 5m, wick >= 1x body, bracket 1 ATR",
+   "nh": [
+    2586,
+    1760
+   ],
+   "n": 4346,
+   "h1": -1.0363837775348226,
+   "h2": -4.138598255050355,
+   "edge": -2.292687845741757,
+   "win": 0.48964565117349285,
+   "placeboMedian": -1.4448872856160864,
+   "placeboWin": 0.4970183486238532,
+   "beatsUp": [
+    10,
+    67,
+    0
+   ],
+   "beatsDn": [
+    90,
+    33,
+    100
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "worse"
+  },
+  {
+   "name": "pin 5m, wick >= 1x body, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    291,
+    198
+   ],
+   "n": 489,
+   "h1": -0.20694444455003935,
+   "h2": -1.394431614619834,
+   "edge": -0.6877674704678702,
+   "win": 0.49079754601226994,
+   "placeboMedian": -1.3940919142045063,
+   "placeboWin": 0.49793388429752067,
+   "beatsUp": [
+    72,
+    72,
+    46
+   ],
+   "beatsDn": [
+    28,
+    28,
+    54
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 5m, wick >= 1x body, at the day's high/low, bracket 1 ATR",
+   "nh": [
+    291,
+    198
+   ],
+   "n": 489,
+   "h1": 3.4330576390516723,
+   "h2": -4.866817182492902,
+   "edge": 0.07237212848761156,
+   "win": 0.5132924335378323,
+   "placeboMedian": -1.2380895089024637,
+   "placeboWin": 0.49889135254988914,
+   "beatsUp": [
+    70,
+    93,
+    17
+   ],
+   "beatsDn": [
+    30,
+    7,
+    83
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 5m, wick >= 1x body, range >= ATR, bracket 0.5 ATR",
+   "nh": [
+    638,
+    410
+   ],
+   "n": 1048,
+   "h1": -2.268816943224671,
+   "h2": -3.408396071661627,
+   "edge": -2.7146446556856936,
+   "win": 0.4637404580152672,
+   "placeboMedian": -1.463048771865675,
+   "placeboWin": 0.4939759036144578,
+   "beatsUp": [
+    4,
+    19,
+    6
+   ],
+   "beatsDn": [
+    96,
+    81,
+    94
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "worse"
+  },
+  {
+   "name": "pin 5m, wick >= 1x body, range >= ATR, bracket 1 ATR",
+   "nh": [
+    638,
+    410
+   ],
+   "n": 1048,
+   "h1": -3.226524137132719,
+   "h2": -7.914592793692045,
+   "edge": -5.060596798572913,
+   "win": 0.45610687022900764,
+   "placeboMedian": -1.6890743034500917,
+   "placeboWin": 0.4975798644724105,
+   "beatsUp": [
+    0,
+    20,
+    0
+   ],
+   "beatsDn": [
+    100,
+    80,
+    100
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "worse"
+  },
+  {
+   "name": "pin 5m, wick >= 1x body, range >= ATR, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    119,
+    82
+   ],
+   "n": 201,
+   "h1": -1.6891850250026499,
+   "h2": -0.3750549231617145,
+   "edge": -1.1530722471371937,
+   "win": 0.47761194029850745,
+   "placeboMedian": -1.5775790058535524,
+   "placeboWin": 0.49743589743589745,
+   "beatsUp": [
+    58,
+    53,
+    64
+   ],
+   "beatsDn": [
+    42,
+    47,
+    36
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 5m, wick >= 1x body, range >= ATR, at the day's high/low, bracket 1 ATR",
+   "nh": [
+    119,
+    82
+   ],
+   "n": 201,
+   "h1": 1.0096221783495116,
+   "h2": -8.494371090251228,
+   "edge": -2.8676288068507905,
+   "win": 0.47761194029850745,
+   "placeboMedian": -0.8450475509258826,
+   "placeboWin": 0.5,
+   "beatsUp": [
+    36,
+    70,
+    6
+   ],
+   "beatsDn": [
+    64,
+    30,
+    94
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 5m, wick >= 2x body, bracket 0.5 ATR",
+   "nh": [
+    1514,
+    1036
+   ],
+   "n": 2550,
+   "h1": -1.0471973140065522,
+   "h2": -2.643651689397888,
+   "edge": -1.6957960327929928,
+   "win": 0.48823529411764705,
+   "placeboMedian": -1.3247531106319126,
+   "placeboWin": 0.4967741935483871,
+   "beatsUp": [
+    18,
+    63,
+    1
+   ],
+   "beatsDn": [
+    82,
+    37,
+    99
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 5m, wick >= 2x body, bracket 1 ATR",
+   "nh": [
+    1514,
+    1036
+   ],
+   "n": 2550,
+   "h1": -1.5110750076195303,
+   "h2": -4.743296520964998,
+   "edge": -2.8242442185316503,
+   "win": 0.4803921568627451,
+   "placeboMedian": -1.3929216226026164,
+   "placeboWin": 0.4972783825816485,
+   "beatsUp": [
+    8,
+    50,
+    2
+   ],
+   "beatsDn": [
+    92,
+    50,
+    98
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "worse"
+  },
+  {
+   "name": "pin 5m, wick >= 2x body, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    174,
+    118
+   ],
+   "n": 292,
+   "h1": -0.99698136082593,
+   "h2": -1.1533080557498427,
+   "edge": -1.0601544772677851,
+   "win": 0.4828767123287671,
+   "placeboMedian": -1.524509533018791,
+   "placeboWin": 0.4923547400611621,
+   "beatsUp": [
+    64,
+    60,
+    54
+   ],
+   "beatsDn": [
+    36,
+    40,
+    46
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 5m, wick >= 2x body, at the day's high/low, bracket 1 ATR",
+   "nh": [
+    174,
+    118
+   ],
+   "n": 292,
+   "h1": 3.180501982391912,
+   "h2": -8.64218992780431,
+   "edge": -1.5971611867969722,
+   "win": 0.5,
+   "placeboMedian": -0.8244312496483319,
+   "placeboWin": 0.4984126984126984,
+   "beatsUp": [
+    43,
+    92,
+    5
+   ],
+   "beatsDn": [
+    57,
+    8,
+    95
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 5m, wick >= 2x body, range >= ATR, bracket 0.5 ATR",
+   "nh": [
+    313,
+    221
+   ],
+   "n": 534,
+   "h1": -3.261256713480306,
+   "h2": -1.8279311740697752,
+   "edge": -2.668063934061341,
+   "win": 0.46441947565543074,
+   "placeboMedian": -1.582038167855081,
+   "placeboWin": 0.4923954372623574,
+   "beatsUp": [
+    11,
+    6,
+    30
+   ],
+   "beatsDn": [
+    89,
+    94,
+    70
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 5m, wick >= 2x body, range >= ATR, bracket 1 ATR",
+   "nh": [
+    313,
+    221
+   ],
+   "n": 534,
+   "h1": -5.036379534266749,
+   "h2": -5.261150063641638,
+   "edge": -5.129402543614783,
+   "win": 0.44756554307116103,
+   "placeboMedian": -1.711189266388052,
+   "placeboWin": 0.49534450651769085,
+   "beatsUp": [
+    2,
+    10,
+    12
+   ],
+   "beatsDn": [
+    98,
+    90,
+    88
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "worse"
+  },
+  {
+   "name": "pin 5m, wick >= 2x body, range >= ATR, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    56,
+    51
+   ],
+   "n": 107,
+   "h1": -4.052572879135615,
+   "h2": 0.1099115698470709,
+   "edge": -2.068584964199942,
+   "win": 0.4672897196261682,
+   "placeboMedian": -1.5349237081604994,
+   "placeboWin": 0.4948453608247423,
+   "beatsUp": [
+    39,
+    22,
+    62
+   ],
+   "beatsDn": [
+    61,
+    78,
+    38
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 5m, wick >= 2x body, range >= ATR, at the day's high/low, bracket 1 ATR",
+   "nh": [
+    56,
+    51
+   ],
+   "n": 107,
+   "h1": 4.406347779324689,
+   "h2": -8.4633433445644,
+   "edge": -1.7278040647719803,
+   "win": 0.4953271028037383,
+   "placeboMedian": -1.428410607947068,
+   "placeboWin": 0.49056603773584906,
+   "beatsUp": [
+    47,
+    88,
+    17
+   ],
+   "beatsDn": [
+    53,
+    12,
+    83
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 5m, wick >= 3x body, bracket 0.5 ATR",
+   "nh": [
+    1070,
+    739
+   ],
+   "n": 1809,
+   "h1": -0.8323660489398488,
+   "h2": -1.817107786436659,
+   "edge": -1.234645841095815,
+   "win": 0.49917081260364843,
+   "placeboMedian": -1.353080779840304,
+   "placeboWin": 0.49700598802395207,
+   "beatsUp": [
+    58,
+    72,
+    30
+   ],
+   "beatsDn": [
+    42,
+    28,
+    70
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 5m, wick >= 3x body, bracket 1 ATR",
+   "nh": [
+    1070,
+    739
+   ],
+   "n": 1809,
+   "h1": -2.8296003189158303,
+   "h2": -4.630700688009319,
+   "edge": -3.565373217069555,
+   "win": 0.4720840243228303,
+   "placeboMedian": -1.5233630520401438,
+   "placeboWin": 0.49736008447729674,
+   "beatsUp": [
+    2,
+    17,
+    4
+   ],
+   "beatsDn": [
+    98,
+    83,
+    96
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": "worse"
+  },
+  {
+   "name": "pin 5m, wick >= 3x body, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    106,
+    82
+   ],
+   "n": 188,
+   "h1": -3.945421050954965,
+   "h2": 0.8039064512690881,
+   "edge": -1.8739058638146868,
+   "win": 0.46808510638297873,
+   "placeboMedian": -1.370858630442212,
+   "placeboWin": 0.49295774647887325,
+   "beatsUp": [
+    43,
+    17,
+    81
+   ],
+   "beatsDn": [
+    57,
+    83,
+    19
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 5m, wick >= 3x body, at the day's high/low, bracket 1 ATR",
+   "nh": [
+    106,
+    82
+   ],
+   "n": 188,
+   "h1": -5.483725783467865,
+   "h2": -7.2539842897170805,
+   "edge": -6.255859812789331,
+   "win": 0.4521276595744681,
+   "placeboMedian": -1.452099224244465,
+   "placeboWin": 0.4930875576036866,
+   "beatsUp": [
+    9,
+    25,
+    9
+   ],
+   "beatsDn": [
+    91,
+    75,
+    91
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 5m, wick >= 3x body, range >= ATR, bracket 0.5 ATR",
+   "nh": [
+    206,
+    144
+   ],
+   "n": 350,
+   "h1": -2.9349952709642144,
+   "h2": 1.1434441426868254,
+   "edge": -1.2570087693477867,
+   "win": 0.4942857142857143,
+   "placeboMedian": -1.5894320713661862,
+   "placeboWin": 0.49056603773584906,
+   "beatsUp": [
+    62,
+    25,
+    96
+   ],
+   "beatsDn": [
+    38,
+    75,
+    4
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 5m, wick >= 3x body, range >= ATR, bracket 1 ATR",
+   "nh": [
+    206,
+    144
+   ],
+   "n": 350,
+   "h1": -4.06397381829892,
+   "h2": -4.424441075284184,
+   "edge": -4.212280346887143,
+   "win": 0.4657142857142857,
+   "placeboMedian": -2.0825162495946605,
+   "placeboWin": 0.4986301369863014,
+   "beatsUp": [
+    20,
+    29,
+    18
+   ],
+   "beatsDn": [
+    80,
+    71,
+    82
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 5m, wick >= 3x body, range >= ATR, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    34,
+    35
+   ],
+   "n": 69,
+   "h1": -9.247586856596474,
+   "h2": 5.35407102751924,
+   "edge": -1.8409487994363296,
+   "win": 0.4782608695652174,
+   "placeboMedian": -1.8187625378768364,
+   "placeboWin": 0.49295774647887325,
+   "beatsUp": [
+    50,
+    0,
+    91
+   ],
+   "beatsDn": [
+    50,
+    100,
+    9
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 5m, wick >= 3x body, range >= ATR, at the day's high/low, bracket 1 ATR",
+   "nh": [
+    34,
+    35
+   ],
+   "n": 69,
+   "h1": 0.10911227354567915,
+   "h2": -9.539785971444536,
+   "edge": -4.785256401449357,
+   "win": 0.4782608695652174,
+   "placeboMedian": -1.5107799676017024,
+   "placeboWin": 0.49295774647887325,
+   "beatsUp": [
+    26,
+    62,
+    21
+   ],
+   "beatsDn": [
+    74,
+    38,
+    79
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  }
+ ]
+}

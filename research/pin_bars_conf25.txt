@@ -1,0 +1,7 @@
+Pin bars on their own, 2025, 100 placebo markets, 5 strategies; 17s. Net points a trade after 1.25 of costs; [overall / H1 / H2] placebo markets beaten
+
+  pin 1m, wick >= 1x body, at the day's high/low, bracket 0.5 ATR      n   1448  net  -1.87 (placebo -1.74)  won 47.1% (placebo 47.1%)  halves -2.28 / -1.37  up [38/13/78] down [62/87/22]
+  pin 1m, wick >= 1x body, at the day's high/low, bracket 1 ATR        n   1448  net  -1.58 (placebo -1.43)  won 49.0% (placebo 49.8%)  halves -2.16 / -0.86  up [39/19/73] down [61/81/27]
+  pin 1m, wick >= 1x body, range >= ATR, at the day's high/low, bracket 0.5 ATR n    731  net  -2.30 (placebo -1.87)  won 44.9% (placebo 45.8%)  halves -2.64 / -1.90  up [16/13/36] down [84/87/64]
+  pin 1m, wick >= 2x body, at the day's high/low, bracket 0.5 ATR      n    850  net  -2.03 (placebo -1.73)  won 45.6% (placebo 47.1%)  halves -2.15 / -1.88  up [19/26/33] down [81/74/67]
+  pin 1m, wick >= 2x body, at the day's high/low, bracket 1 ATR        n    850  net  -1.80 (placebo -1.24)  won 48.5% (placebo 50.0%)  halves -2.35 / -1.09  up [25/19/59] down [75/81/41]

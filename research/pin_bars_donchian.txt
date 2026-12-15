@@ -1,0 +1,21 @@
+Pin bars before a Donchian breakout: $ a trade per contract, groups no / yes; learned on one year, worse group skipped in the other
+
+25K donchian_1250: 276 | 198 trades
+  pin (wick >= 1x body) against the breakout in the 5 bars before 2025 +6.63 / +6.91 -> 2026 +15.96 / +16.87 (yes 48%); skip no: gain +0.47 p 0.478 | 2026-learned skip no, 2025 gain +0.10
+  pin (wick >= 1x body) with the breakout in the 5 bars before 2025 +0.27 / +12.80 -> 2026 +26.50 / +9.84 (yes 61%); skip no: gain -6.56 p 0.855 | 2026-learned skip yes, 2025 gain -6.54
+  pin (wick >= 2x body) against the breakout in the 5 bars before 2025 +8.80 / +4.37 -> 2026 +18.28 / +12.73 (yes 34%); skip yes: gain +1.88 p 0.369 | 2026-learned skip yes, 2025 gain +1.99
+  pin (wick >= 2x body) with the breakout in the 5 bars before 2025 +4.66 / +10.77 -> 2026 +14.63 / +18.17 (yes 50%); skip no: gain +1.77 p 0.404 | 2026-learned skip no, 2025 gain +3.96
+
+25K donchian_shipped: 279 | 203 trades
+  pin (wick >= 1x body) against the breakout in the 5 bars before 2025 +1.36 / +9.73 -> 2026 +2.06 / +17.18 (yes 46%); skip no: gain +8.19 p 0.176 | 2026-learned skip no, 2025 gain +3.12
+  pin (wick >= 1x body) with the breakout in the 5 bars before 2025 -2.32 / +14.29 -> 2026 +11.79 / +7.12 (yes 60%); skip no: gain -1.86 p 0.622 | 2026-learned skip yes, 2025 gain -8.93
+  pin (wick >= 2x body) against the breakout in the 5 bars before 2025 +8.17 / +4.41 -> 2026 +8.79 / +9.39 (yes 33%); skip yes: gain -0.20 p 0.515 | 2026-learned skip no, 2025 gain -2.19
+  pin (wick >= 2x body) with the breakout in the 5 bars before 2025 +3.02 / +12.46 -> 2026 +8.82 / +9.17 (yes 47%); skip no: gain +0.19 p 0.497 | 2026-learned skip no, 2025 gain +5.86
+
+50K donchian_shipped: 320 | 244 trades
+  pin (wick >= 1x body) against the breakout in the 5 bars before 2025 +11.17 / +12.63 -> 2026 -6.91 / +20.77 (yes 49%); skip no: gain +14.18 p 0.021 | 2026-learned skip no, 2025 gain +0.54  <-- HOLDS
+  pin (wick >= 1x body) with the breakout in the 5 bars before 2025 +2.22 / +20.68 -> 2026 +11.62 / +3.27 (yes 60%); skip no: gain -3.32 p 0.723 | 2026-learned skip yes, 2025 gain -9.86
+  pin (wick >= 2x body) against the breakout in the 5 bars before 2025 +13.39 / +10.28 -> 2026 +0.49 / +17.20 (yes 36%); skip yes: gain -6.09 p 0.884 | 2026-learned skip no, 2025 gain -1.81
+  pin (wick >= 2x body) with the breakout in the 5 bars before 2025 +5.64 / +22.55 -> 2026 +9.53 / +3.01 (yes 45%); skip no: gain -3.58 p 0.685 | 2026-learned skip yes, 2025 gain -6.44
+
+rules 12; step (1) 1 (luck 0.6); hold both ways 1

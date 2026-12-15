@@ -1,0 +1,142 @@
+{
+ "run": "2026-12-15T22:53:14.438Z",
+ "year": 2025,
+ "placebos": 100,
+ "rows": [
+  {
+   "name": "pin 1m, wick >= 1x body, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    801,
+    647
+   ],
+   "n": 1448,
+   "h1": -2.276902252319343,
+   "h2": -1.3746548879664735,
+   "edge": -1.8737571937997943,
+   "win": 0.47099447513812154,
+   "placeboMedian": -1.7420784720904783,
+   "placeboWin": 0.47115384615384615,
+   "beatsUp": [
+    38,
+    13,
+    78
+   ],
+   "beatsDn": [
+    62,
+    87,
+    22
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 1m, wick >= 1x body, at the day's high/low, bracket 1 ATR",
+   "nh": [
+    801,
+    647
+   ],
+   "n": 1448,
+   "h1": -2.1564538527429993,
+   "h2": -0.8618122724509394,
+   "edge": -1.5779779532616713,
+   "win": 0.48964088397790057,
+   "placeboMedian": -1.4290685499803895,
+   "placeboWin": 0.4979166666666667,
+   "beatsUp": [
+    39,
+    19,
+    73
+   ],
+   "beatsDn": [
+    61,
+    81,
+    27
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 1m, wick >= 1x body, range >= ATR, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    397,
+    334
+   ],
+   "n": 731,
+   "h1": -2.6396136345171506,
+   "h2": -1.8963455693232112,
+   "edge": -2.300008253156308,
+   "win": 0.4487004103967168,
+   "placeboMedian": -1.8670916486866205,
+   "placeboWin": 0.45751633986928103,
+   "beatsUp": [
+    16,
+    13,
+    36
+   ],
+   "beatsDn": [
+    84,
+    87,
+    64
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 1m, wick >= 2x body, at the day's high/low, bracket 0.5 ATR",
+   "nh": [
+    479,
+    371
+   ],
+   "n": 850,
+   "h1": -2.1533550238431025,
+   "h2": -1.8775842253264878,
+   "edge": -2.032989181196439,
+   "win": 0.45647058823529413,
+   "placeboMedian": -1.726800265883755,
+   "placeboWin": 0.47125140924464487,
+   "beatsUp": [
+    19,
+    26,
+    33
+   ],
+   "beatsDn": [
+    81,
+    74,
+    67
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  },
+  {
+   "name": "pin 1m, wick >= 2x body, at the day's high/low, bracket 1 ATR",
+   "nh": [
+    479,
+    371
+   ],
+   "n": 850,
+   "h1": -2.3511067617723076,
+   "h2": -1.0890608831638957,
+   "edge": -1.8002608547561656,
+   "win": 0.48470588235294115,
+   "placeboMedian": -1.2352282747298136,
+   "placeboWin": 0.5,
+   "beatsUp": [
+    25,
+    19,
+    59
+   ],
+   "beatsDn": [
+    75,
+    81,
+    41
+   ],
+   "screen": "",
+   "edgeOk": false,
+   "overall": ""
+  }
+ ]
+}
