@@ -12,6 +12,10 @@
 //   4. a forming bar: map() re-called with half-built bars before each final call, "close" and "live" updates,
 //      gives the same trades
 //   5. the 25K pressing: 1 lot, 2 after a winning trade, on its own trades
+//   6. the $1,250 bot preset with the VWAP skip off = donchian_1250 ($1,250 eval), every trade from 2026-01-01
+//   7. the $1,250 bot preset with the VWAP skip on = donchian_1250 with a gate refusing signals whose last closed 1-minute
+//      bar is 7.3+ 1-minute ATRs (lab atr 14) past the RTH VWAP on the signal's side, read from the 1-minute bars
+//   8. the $1,250 bot (skip off) on 2-minute bars = on 1-minute bars; half-built bars with the skip on
 // Trades are matched by the 2-minute bar they entered and left on, side, size and dollars (to the cent).
 
 import fs from "node:fs";
@@ -23,6 +27,7 @@ import { runStrategy } from "../src/run.mjs";
 import { loadIndicator as loadWith } from "./mock/runtime.mjs";
 import { loadTools } from "./mock/library.mjs";
 import * as L from "../mcp/lab.mjs";
+import { atr } from "../src/indicators.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, "..");
 const SRC = path.join(ROOT, "..", "TradingCustomIndicators", "tradovate", "mnqDonchian1m.js");
@@ -99,6 +104,29 @@ const pr = runInd(B1, { preset: "best25k", __dayLossLimit: 0 });
 let bad = 0, last = false;
 for (const t of pr) { if (t.lots !== (last ? 2 : 1)) bad++; last = t.pnl > 0; }
 check("25K best pressing: 1 lot, 2 after a winning trade", bad === 0 && pr.length > 100, `${bad} off of ${pr.length}; 2-lot trades ${pr.filter((t) => t.lots === 2).length}`);
+
+// 6-8. the $1,250 bot preset
+const c1250 = await L.resolveConfig({ strategy: "donchian_1250", eval: "1250" });
+const ind1250off = runInd(B1, { preset: "bot1250", vwapSkip: "off" });
+compare("$1,250 bot, VWAP skip off, 1-minute bars = donchian_1250 ($1,250 eval), every trade from 2026-01-01", ind1250off, labTrades(c1250));
+{
+  const H = ALL.high, Lo = ALL.low, C = ALL.close, CT = ALL.ctMin, TD = ALL.tday, V = ALL.volume, n = ALL.count;
+  const A = atr(H, Lo, C, 14), vw = new Float64Array(n).fill(NaN);
+  let td = -1, sv = 0, spv = 0;
+  for (let i = 0; i < n; i++) { if (TD[i] !== td) { td = TD[i]; sv = 0; spv = 0; } if (CT[i] < 510 || CT[i] >= 900) continue; const p = (H[i] + Lo[i] + C[i]) / 3, v = V[i] || 0; sv += v; spv += p * v; vw[i] = sv > 0 ? spv / sv : p; }
+  const s0 = c1250.s, gatedCfg = { ...c1250, s: { ...s0, compute(b, p) {
+    const o = s0.compute(b, p), N = b.close.length, sm = Float64Array.from(o.sizeMult || new Float64Array(N).fill(1));
+    for (let k = 0; k < N; k++) { if (!o.sig[k]) continue; const i = indexAtOrAfter(ALL.ts, b.ts[k] + 120000) - 1;
+      if (i >= 0 && Number.isFinite(vw[i]) && A[i] > 0 && (o.sig[k] * (C[i] - vw[i])) / A[i] >= 7.3) sm[k] = 0; }
+    return { ...o, sizeMult: sm }; } } };
+  const ind1250 = runInd(B1, { preset: "bot1250" }), labG = labTrades(gatedCfg);
+  compare("$1,250 bot, VWAP skip on, 1-minute bars = donchian_1250 with the VWAP gate, every trade from 2026-01-01", ind1250, labG);
+  check("the VWAP skip changes the trades", JSON.stringify(ind1250.map((t) => t.inB)) !== JSON.stringify(ind1250off.map((t) => t.inB)), `${ind1250off.length} trades without it, ${ind1250.length} with it`);
+  sameTrades("$1,250 bot (skip off): 2-minute bars give the 1-minute bars' trades", runInd(B2, { preset: "bot1250", vwapSkip: "off" }), ind1250off);
+  const plain = runInd(S1, { preset: "bot1250" });
+  sameTrades(`$1,250 bot (skip on): half-built bars re-mapped before each final call, "close" updates`, runInd(S1, { preset: "bot1250" }, { forming: true }), plain);
+  sameTrades(`$1,250 bot (skip on): the same, "live" updates`, runInd(S1, { preset: "bot1250", updates: "live" }, { forming: true }), plain);
+}
 
 console.log(`\n${results.filter(Boolean).length} of ${results.length} checks pass`);
 process.exit(results.every(Boolean) ? 0 : 1);
