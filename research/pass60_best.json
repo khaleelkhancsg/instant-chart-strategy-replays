@@ -1,0 +1,89 @@
+{
+ "3000|donchian_shipped": {
+  "params": {},
+  "exec": {
+   "contracts": 7,
+   "dayBreakerUsd": 300,
+   "dayProfitBlockUsd": 750,
+   "tpAtrMult": 1.75,
+   "slAtrMult": 4,
+   "staleBars": 40
+  },
+  "filter": {},
+  "rules": {},
+  "from": "50K donchian_shipped contracts=7 dayBreakerUsd=300 dayProfitBlockUsd=750 tpAtrMult=1.75 slAtrMult=4 staleBars=40",
+  "worst": 44.8
+ },
+ "3000|donchian_1250": {
+  "params": {},
+  "exec": {
+   "contracts": 8,
+   "dayBreakerUsd": 300,
+   "dayProfitBlockUsd": 1000
+  },
+  "filter": {},
+  "rules": {},
+  "from": "50K donchian_1250 contracts=8 dayBreakerUsd=300 dayProfitBlockUsd=1000",
+  "worst": 38
+ },
+ "3000|donchian_eff_rth": {
+  "params": {},
+  "exec": {
+   "contracts": 4,
+   "dayBreakerUsd": 0,
+   "dayProfitBlockUsd": 1000,
+   "tpAtrMult": 1.75,
+   "slAtrMult": 5,
+   "staleBars": 40
+  },
+  "filter": {},
+  "rules": {},
+  "from": "50K donchian_eff_rth contracts=4 dayBreakerUsd=0 dayProfitBlockUsd=1000 tpAtrMult=1.75 slAtrMult=5 staleBars=40",
+  "worst": 29.3
+ },
+ "1250|donchian_shipped": {
+  "params": {},
+  "exec": {
+   "contracts": 3,
+   "dayBreakerUsd": 200,
+   "dayProfitBlockUsd": 400,
+   "tpAtrMult": 1.75,
+   "slAtrMult": 4,
+   "staleBars": 20
+  },
+  "filter": {},
+  "rules": {},
+  "from": "25K donchian_shipped contracts=3 dayBreakerUsd=200 dayProfitBlockUsd=400 tpAtrMult=1.75 slAtrMult=4 staleBars=20",
+  "worst": 40.8
+ },
+ "1250|donchian_1250": {
+  "params": {},
+  "exec": {
+   "contracts": 3,
+   "dayBreakerUsd": 0,
+   "dayProfitBlockUsd": 250,
+   "tpAtrMult": 1.25,
+   "slAtrMult": 7,
+   "staleBars": 20
+  },
+  "filter": {},
+  "rules": {},
+  "from": "25K donchian_1250 contracts=3 dayBreakerUsd=0 dayProfitBlockUsd=250 tpAtrMult=1.25 slAtrMult=7 staleBars=20",
+  "worst": 41.9
+ },
+ "1250|donchian_eff_rth": {
+  "params": {},
+  "exec": {
+   "contracts": 2,
+   "dayBreakerUsd": 0,
+   "dayProfitBlockUsd": 400,
+   "tpAtrMult": 2.25,
+   "slAtrMult": 5,
+   "staleBars": 20
+  },
+  "filter": {},
+  "rules": {},
+  "from": "25K donchian_eff_rth contracts=2 dayBreakerUsd=0 dayProfitBlockUsd=400 tpAtrMult=2.25 slAtrMult=5 staleBars=20",
+  "worst": 39.7
+ }
+}

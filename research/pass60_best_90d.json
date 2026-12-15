@@ -1,0 +1,102 @@
+{
+ "3000|donchian_shipped": {
+  "params": {
+   "period": 20,
+   "adxMin": 25,
+   "effMin": 0.5
+  },
+  "exec": {
+   "contracts": 7,
+   "dayBreakerUsd": 300,
+   "dayProfitBlockUsd": 750,
+   "tpAtrMult": 1.75,
+   "slAtrMult": 5,
+   "staleBars": 20
+  },
+  "filter": {},
+  "rules": {},
+  "from": "50K donchian_shipped period=20 adxMin=25 effMin=0.5 contracts=7 dayBreakerUsd=300 dayProfitBlockUsd=750 tpAtrMult=1.75 slAtrMult=5 staleBars=20 GATE swings:5/5@1m:with RISK maxLosses=2 SIZE kind=press,L0=6,step=1,steps=1",
+  "worst": 54.1
+ },
+ "3000|donchian_1250": {
+  "params": {},
+  "exec": {
+   "contracts": 7,
+   "dayBreakerUsd": 300,
+   "dayProfitBlockUsd": 400,
+   "tpAtrMult": 1.75,
+   "slAtrMult": 2,
+   "staleBars": 20
+  },
+  "filter": {
+   "startCt": 510,
+   "endCt": 840
+  },
+  "rules": {},
+  "from": "50K donchian_1250 contracts=7 dayBreakerUsd=300 dayProfitBlockUsd=400 tpAtrMult=1.75 slAtrMult=2 staleBars=20 startCt=510 endCt=840 GATE vwap:session@1m:with RISK maxLosses=2 SIZE kind=both,L0=6,step=1,steps=2,f=0.5",
+  "worst": 56.9
+ },
+ "3000|donchian_eff_rth": {
+  "params": {},
+  "exec": {
+   "contracts": 4,
+   "dayBreakerUsd": 0,
+   "dayProfitBlockUsd": 1000,
+   "tpAtrMult": 1,
+   "slAtrMult": 4,
+   "staleBars": 40
+  },
+  "filter": {
+   "startCt": 510,
+   "endCt": 660
+  },
+  "rules": {},
+  "from": "50K donchian_eff_rth contracts=4 dayBreakerUsd=0 dayProfitBlockUsd=1000 tpAtrMult=1 slAtrMult=4 staleBars=40 startCt=510 endCt=660 RISK maxLosses=2 SIZE kind=both,L0=3,step=1,steps=2,f=0.5",
+  "worst": 52.6
+ },
+ "1250|donchian_shipped": {
+  "params": {},
+  "exec": {
+   "contracts": 3,
+   "dayBreakerUsd": 200,
+   "dayProfitBlockUsd": 400,
+   "tpAtrMult": 1.75,
+   "slAtrMult": 4,
+   "staleBars": 20
+  },
+  "filter": {},
+  "rules": {},
+  "from": "25K donchian_shipped contracts=3 dayBreakerUsd=200 dayProfitBlockUsd=400 tpAtrMult=1.75 slAtrMult=4 staleBars=20 RISK maxLosses=1 SIZE kind=clock,L0=2,a=2,f=0.25,max=20",
+  "worst": 49.2
+ },
+ "1250|donchian_1250": {
+  "params": {},
+  "exec": {
+   "contracts": 3,
+   "dayBreakerUsd": 0,
+   "dayProfitBlockUsd": 250,
+   "tpAtrMult": 1.25,
+   "slAtrMult": 7,
+   "staleBars": 20
+  },
+  "filter": {},
+  "rules": {},
+  "from": "25K donchian_1250 contracts=3 dayBreakerUsd=0 dayProfitBlockUsd=250 tpAtrMult=1.25 slAtrMult=7 staleBars=20 GATE pivots:floor/day@1m:inside SIZE kind=need,G=400,H=400",
+  "worst": 68.2
+ },
+ "1250|donchian_eff_rth": {
+  "params": {},
+  "exec": {
+   "contracts": 2,
+   "dayBreakerUsd": 0,
+   "dayProfitBlockUsd": 400,
+   "tpAtrMult": 1.25,
+   "slAtrMult": 5,
+   "staleBars": 40
+  },
+  "filter": {},
+  "rules": {},
+  "from": "25K donchian_eff_rth contracts=2 dayBreakerUsd=0 dayProfitBlockUsd=400 tpAtrMult=1.25 slAtrMult=5 staleBars=40 GATE daylevels@1m:nochase RISK maxLosses=1 SIZE kind=clock,L0=2,a=2,f=0.25,max=20",
+  "worst": 58.3
+ }
+}

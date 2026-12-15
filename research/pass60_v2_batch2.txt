@@ -1,0 +1,45 @@
+batch 2: 540 new trials (1104 in all), 79s. Selection pass %: 2025 H1 / 2025 H2 / 2026 Q1 / 2026 Apr-Jul14, worst; [fail %]
+
+50K donchian_shipped: 218 trials; best by the worst period:
+   44.8  46.7  51.1  53.3  worst  44.8  mean 49.0  [55.2/53.3/48.9/46.7] open 0/0/0/0 days 12/18/14/12  529 tr +$34674  50K donchian_shipped contracts=7 dayBreakerUsd=300 dayProfitBlockUsd=750 tpAtrMult=1.75 slAtrMult=5 staleBars=20
+   44.8  48.4  50.0  51.4  worst  44.8  mean 48.6  [55.2/51.6/50/48.6] open 0/0/0/0 days 12/17/14/12  528 tr +$34827  50K donchian_shipped contracts=7 dayBreakerUsd=300 dayProfitBlockUsd=750 tpAtrMult=1.75 slAtrMult=4 staleBars=20
+   44.8  47.8  50.0  50.5  worst  44.8  mean 48.3  [55.2/52.2/50/49.5] open 0/0/0/0 days 10/17/15/12  510 tr +$35286  50K donchian_shipped contracts=7 dayBreakerUsd=300 dayProfitBlockUsd=750 tpAtrMult=1.75 slAtrMult=4 staleBars=40
+   49.2  47.8  50.0  44.8  worst  44.8  mean 47.9  [50.8/52.2/50/55.2] open 0/0/0/0 days 10/15/15/11  506 tr +$33728  50K donchian_shipped contracts=7 dayBreakerUsd=300 dayProfitBlockUsd=750
+   49.2  47.8  50.0  44.8  worst  44.8  mean 47.9  [50.8/52.2/50/55.2] open 0/0/0/0 days 10/15/15/11  506 tr +$33728  50K donchian_shipped contracts=7 dayBreakerUsd=300 dayProfitBlockUsd=750 tpAtrMult=1.75 slAtrMult=5 staleBars=0
+
+50K donchian_1250: 218 trials; best by the worst period:
+   47.0  52.7  62.2  63.8  worst  47.0  mean 56.4  [53/47.3/37.8/36.2] open 0/0/0/0 days 19/30/28/17  369 tr +$26428  50K donchian_1250 contracts=7 dayBreakerUsd=300 dayProfitBlockUsd=400 tpAtrMult=1.75 slAtrMult=2 staleBars=20
+   42.5  47.8  72.2  63.8  worst  42.5  mean 56.6  [57.5/52.2/27.8/36.2] open 0/0/0/0 days 17/26/26/13  381 tr +$31872  50K donchian_1250 contracts=7 dayBreakerUsd=300 dayProfitBlockUsd=400 tpAtrMult=1.75 slAtrMult=7 staleBars=20
+   44.2  42.4  72.2  63.8  worst  42.4  mean 55.7  [55.8/57.6/27.8/36.2] open 0/0/0/0 days 18/23/25/13  381 tr +$31418  50K donchian_1250 contracts=7 dayBreakerUsd=300 dayProfitBlockUsd=400 tpAtrMult=1.75 slAtrMult=4 staleBars=20
+   44.2  41.3  72.2  63.8  worst  41.3  mean 55.4  [55.8/58.7/27.8/36.2] open 0/0/0/0 days 18/23/26/13  381 tr +$30937  50K donchian_1250 contracts=7 dayBreakerUsd=300 dayProfitBlockUsd=400
+   44.2  41.3  72.2  63.8  worst  41.3  mean 55.4  [55.8/58.7/27.8/36.2] open 0/0/0/0 days 18/23/26/13  385 tr +$31075  50K donchian_1250 contracts=7 dayBreakerUsd=500 dayProfitBlockUsd=400
+
+50K donchian_eff_rth: 218 trials; best by the worst period:
+   59.1  54.3  35.6  41.0  worst  35.6  mean 47.5  [40.9/45.7/64.4/59] open 0/0/0/0 days 19/31/18/14  1224 tr +$3194  50K donchian_eff_rth contracts=4 dayBreakerUsd=0 dayProfitBlockUsd=1000 tpAtrMult=1 slAtrMult=4 staleBars=40
+   49.7  43.5  35.6  36.2  worst  35.6  mean 41.2  [50.3/54.3/64.4/63.8] open 0/2.2/0/0 days 13/34/18/14  1222 tr $-1662  50K donchian_eff_rth contracts=4 dayBreakerUsd=0 dayProfitBlockUsd=1000 tpAtrMult=1 slAtrMult=7 staleBars=40
+   48.1  41.3  35.6  37.1  worst  35.6  mean 40.5  [51.9/58.7/64.4/62.9] open 0/0/0/0 days 13/30/18/13  1222 tr $-523  50K donchian_eff_rth contracts=4 dayBreakerUsd=0 dayProfitBlockUsd=1000 tpAtrMult=1 slAtrMult=5 staleBars=40
+   45.3  46.2  36.7  35.2  worst  35.2  mean 40.9  [54.1/52.7/63.3/64.8] open 0.6/1.1/0/0 days 18/35/13/14  1230 tr $-2284  50K donchian_eff_rth contracts=4 dayBreakerUsd=0 dayProfitBlockUsd=1000 tpAtrMult=1 slAtrMult=4 staleBars=20
+   50.3  55.4  34.4  41.0  worst  34.4  mean 45.3  [49.7/44.6/65.6/59] open 0/0/0/0 days 13/31/17/12  1017 tr +$7706  50K donchian_eff_rth contracts=4 dayBreakerUsd=0 dayProfitBlockUsd=1000 tpAtrMult=1.5 slAtrMult=4 staleBars=40
+
+25K donchian_shipped: 150 trials; best by the worst period:
+   46.4  47.8  66.7  52.4  worst  46.4  mean 53.3  [53.6/52.2/33.3/47.6] open 0/0/0/0 days 11/18/15/10  602 tr +$8348  25K donchian_shipped contracts=3 dayBreakerUsd=200 dayProfitBlockUsd=400 tpAtrMult=1.75 slAtrMult=4 staleBars=20
+   46.4  40.8  66.7  56.2  worst  40.8  mean 52.5  [53.6/59.2/33.3/43.8] open 0/0/0/0 days 12/17/13/9  598 tr +$6811  25K donchian_shipped contracts=3 dayBreakerUsd=200 dayProfitBlockUsd=400 tpAtrMult=1.75 slAtrMult=7 staleBars=20
+   37.6  43.5  66.7  56.2  worst  37.6  mean 51.0  [62.4/56.5/33.3/43.8] open 0/0/0/0 days 11/20/13/9  599 tr +$7403  25K donchian_shipped contracts=3 dayBreakerUsd=200 dayProfitBlockUsd=400 tpAtrMult=1.75 slAtrMult=5 staleBars=20
+   35.9  37.0  47.8  41.0  worst  35.9  mean 40.4  [64.1/63/52.2/59] open 0/0/0/0 days 12/15/14/12  792 tr +$957  25K donchian_shipped contracts=3 dayBreakerUsd=200 dayProfitBlockUsd=400 tpAtrMult=1 slAtrMult=4 staleBars=20
+   49.2  37.0  35.6  46.7  worst  35.6  mean 42.1  [50.8/63/64.4/53.3] open 0/0/0/0 days 10/11/12/10  563 tr +$5135  25K donchian_shipped contracts=3 dayBreakerUsd=200 dayProfitBlockUsd=400
+
+25K donchian_1250: 150 trials; best by the worst period:
+   50.3  50.5  57.8  42.9  worst  42.9  mean 50.4  [49.7/49.5/42.2/57.1] open 0/0/0/0 days 17/17/25/14  564 tr +$12634  25K donchian_1250 contracts=3 dayBreakerUsd=0 dayProfitBlockUsd=250 tpAtrMult=1.25 slAtrMult=7 staleBars=20
+   50.3  47.3  53.3  42.9  worst  42.9  mean 48.4  [49.7/52.7/46.7/57.1] open 0/0/0/0 days 16/16/25/14  568 tr +$12582  25K donchian_1250 contracts=3 dayBreakerUsd=0 dayProfitBlockUsd=250 tpAtrMult=1.25 slAtrMult=5 staleBars=20
+   42.5  59.8  55.6  73.3  worst  42.5  mean 57.8  [57.5/40.2/44.4/26.7] open 0/0/0/0 days 14/18/19/14  468 tr +$11094  25K donchian_1250 contracts=3 dayBreakerUsd=0 dayProfitBlockUsd=250
+   42.5  59.8  55.6  73.3  worst  42.5  mean 57.8  [57.5/40.2/44.4/26.7] open 0/0/0/0 days 14/18/19/14  468 tr +$11094  25K donchian_1250 contracts=3 dayBreakerUsd=0 dayProfitBlockUsd=250 tpAtrMult=1.75 slAtrMult=5 staleBars=20
+   42.5  59.8  55.6  73.3  worst  42.5  mean 57.8  [57.5/40.2/44.4/26.7] open 0/0/0/0 days 13/18/19/12  460 tr +$10862  25K donchian_1250 contracts=3 dayBreakerUsd=0 dayProfitBlockUsd=250 tpAtrMult=1.75 slAtrMult=7 staleBars=20
+
+25K donchian_eff_rth: 150 trials; best by the worst period:
+   47.5  67.4  58.9  49.5  worst  47.5  mean 55.8  [52.5/32.6/41.1/50.5] open 0/0/0/0 days 11/36/17/16  1028 tr +$3758  25K donchian_eff_rth contracts=2 dayBreakerUsd=0 dayProfitBlockUsd=400 tpAtrMult=1.25 slAtrMult=5 staleBars=40
+   43.1  47.3  40.0  45.7  worst  40.0  mean 44.0  [56.9/52.7/60/54.3] open 0/0/0/0 days 11/17/14/17  799 tr +$8305  25K donchian_eff_rth contracts=2 dayBreakerUsd=0 dayProfitBlockUsd=400 tpAtrMult=2.25 slAtrMult=5 staleBars=20
+   48.6  47.3  50.0  38.1  worst  38.1  mean 46.0  [51.4/52.7/50/61.9] open 0/0/0/0 days 10/17/16/10  791 tr +$6757  25K donchian_eff_rth contracts=2 dayBreakerUsd=0 dayProfitBlockUsd=400 tpAtrMult=2.25 slAtrMult=5 staleBars=40
+   50.8  58.2  36.7  47.6  worst  36.7  mean 48.3  [49.2/41.8/63.3/52.4] open 0/0/0/0 days 11/22/13/13  958 tr +$6986  25K donchian_eff_rth contracts=2 dayBreakerUsd=0 dayProfitBlockUsd=400 tpAtrMult=1.5 slAtrMult=5 staleBars=40
+   50.8  76.1  64.4  36.2  worst  36.2  mean 56.9  [49.2/22.8/35.6/63.8] open 0/1.1/0/0 days 12/41/19/13  1032 tr +$4321  25K donchian_eff_rth contracts=2 dayBreakerUsd=0 dayProfitBlockUsd=400 tpAtrMult=1.25 slAtrMult=4 staleBars=40
+
+CANDIDATES (worst period >= 60%): 0
