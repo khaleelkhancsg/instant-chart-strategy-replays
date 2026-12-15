@@ -657,12 +657,13 @@ is the study, on `data/topstepx_raw_1m.bin` for the forward bars (`lib_pct.mjs` 
   - It gates and splits trades as a `trend` study.
   - test/mock.test.mjs holds its lanes equal to the indicator's states after the warm-up.
   - It uses the lab's EMAs, seeded on the first value; Tradovate seeds on the first n.
-- **The Tradovate box reads the forming bar by default since 2026-11-23** (`updates`: `live` or
-  `close`; it replaced `readFormingBar`, off).
-  - It moves with each tick and sits in any `corner`. Indicators get no mouse input, so it can't
-    be dragged.
-  - The research reads `calc.st`, each bar's state once it has closed, which is what the live box
-    ends on. A mid-bar flip that flips back by the close was never tested.
+- **The Tradovate box reads the last finished bar by default since 2026-12-15** (`updates`: `close`
+  or `live`; live was the default from 2026-11-23, and it replaced `readFormingBar`, off).
+  - Why: every test read finished bars (`calc.st`), and `research/databox_live.mjs` found reading
+    the forming bar adds what random markets add, with 60% of live flips undone by the minute close.
+  - It sits in any `corner`. Indicators get no mouse input, so it can't be dragged.
+  - test/mock.test.mjs states `updates: "live"` wherever its expectations read the forming bar, and
+    switches the Learned row off where it measures the box (a fitted model adds that row).
 - **The idea loop** (`research/idea_lab.mjs`; ledger `research/idea_lab_ledger.md`) screened about 300
   ideas for the box's warnings on 2026 and confirmed two on 2025. Both say one thing: warnings calling the
   way the RTH VWAP moved over 15 minutes are the weaker kind.

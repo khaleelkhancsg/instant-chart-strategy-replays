@@ -270,12 +270,12 @@ console.log("\nthe EMA + MACD databox against Tradovate's own EMA and MACD");
   // The rows' arithmetic is checked with the VWAP-slope marking off (it changes only the text of a
   // warning, and has its own test below); a test that sets vwapSlope keeps its own.
   const boxAt = (k, props) => {
-    const r = new Run(box, { props: { vwapSlope: "off", ...props } }).compute(BARS.slice(0, k + 1));
+    const r = new Run(box, { props: { updates: "live", vwapSlope: "off", ...props } }).compute(BARS.slice(0, k + 1));
     return Object.fromEntries(r[k].graphics.items.map((it) => [it.key, it]));
   };
 
   t("its EMA lines are Tradovate's EMA, to the bit", () => {
-    const mine = new Run(box, { props: { showEmas: true } }).compute(BARS);
+    const mine = new Run(box, { props: { updates: "live", showEmas: true } }).compute(BARS);
     for (const [n, field] of [[12, "emaFast"], [26, "emaSlow"]]) {
       const theirs = new Run(vendor("ema.js"), { props: { period: n } }).compute(BARS);
       for (let i = 26; i < BARS.length; i++) eq(mine[i][field], theirs[i].value, `${field} on bar ${i}:`);
@@ -292,22 +292,27 @@ console.log("\nthe EMA + MACD databox against Tradovate's own EMA and MACD");
     }
     for (const s of ["Long", "Short", "Potentially short", "Potentially long"]) if (!seen.has(s)) throw new Error(`never saw "${s}"`);
   });
-  t("live, the default, reads the forming bar, and a saved \"read forming bar: off\" no longer holds it at the close", () => {
+  t("at bar close is the default (since 2026-12-15); live reads the forming bar; a saved \"read forming bar\" is not read", () => {
+    const raw = (k, props) => Object.fromEntries(new Run(box, { props: { vwapSlope: "off", ...props } }).compute(BARS.slice(0, k + 1))[k].graphics.items.map((it) => [it.key, it]));
     for (const k of [300, 1234, 5000]) {
-      for (const props of [{}, { updates: "live" }, { readFormingBar: false }]) {
+      for (const props of [{}, { readFormingBar: true }, { updates: "close" }]) {
+        const b = raw(k, props), m = expected(hMacd, k - 1, true, "shrink"), e = expected(hEma, k - 1, true, "speed");
+        eq(b.dbState1.text, m.text, `MACD row at bar ${k}, at close:`); eq(b.dbBars1.text, m.bars, `MACD count at bar ${k}, at close:`);
+        eq(b.dbState0.text, e.text, `EMA row at bar ${k}, at close:`); eq(b.dbHead.text, "EMA + MACD, at bar close");
+      }
+      for (const props of [{ updates: "live" }, { updates: "live", readFormingBar: false }]) {
         const b = boxAt(k, props), m = expected(hMacd, k, true, "shrink"), e = expected(hEma, k, true, "speed");
         eq(b.dbState1.text, m.text, `MACD row at bar ${k}:`); eq(b.dbBars1.text, m.bars, `MACD count at bar ${k}:`);
         eq(b.dbState0.text, e.text, `EMA row at bar ${k}:`); eq(b.dbBars0.text, e.bars, `EMA count at bar ${k}:`);
         eq(b.dbHead.text, "EMA + MACD, live");
       }
-      eq(boxAt(k, { updates: "close" }).dbHead.text, "EMA + MACD, at bar close");
     }
   });
   t("live, a bar read as it forms ends where the at-close box reads it, once the next bar starts", () => {
     // the forming bar k, mapped tick by tick: at each tick the live box reads that tick;
     // once bar k + 1 starts, the at-close box reads bar k as it finished
     for (const k of [400, 2222]) {
-      const r = new Run(box, { props: {} }), base = BARS.slice(0, k), bar = BARS[k];
+      const r = new Run(box, { props: { updates: "live" } }), base = BARS.slice(0, k), bar = BARS[k];
       const ticks = [bar.o, bar.h, bar.l, bar.c].map((c, n) => ({ ...bar, c, h: Math.max(bar.o, c), l: Math.min(bar.o, c), v: Math.round((bar.v * (n + 1)) / 4) }));
       let last = null;
       for (const tick of ticks) last = r.compute([...base, tick])[k];
@@ -318,7 +323,7 @@ console.log("\nthe EMA + MACD databox against Tradovate's own EMA and MACD");
   });
   t("the box sits in the corner asked for, boxX and boxY in from it, inside the chart", () => {
     const at = (props) => {
-      const r = new Run(box, { props }).compute(BARS.slice(0, 501));
+      const r = new Run(box, { props: { updates: "live", ...props } }).compute(BARS.slice(0, 501));
       const list = r.map((o) => ({ graphics: o.graphics }));
       const out = graphicsPrims(list, A, 400, 499);
       const box0 = out.find((q) => q.key === "dbBox"), xs = box0.pts.map((q) => q.x), ys = box0.pts.map((q) => q.y);
@@ -340,7 +345,7 @@ console.log("\nthe EMA + MACD databox against Tradovate's own EMA and MACD");
     const rel = (b) => b.out.filter((q) => q.t === "text").map((q) => `${q.key}:${(q.x - b.left).toFixed(2)},${(q.y - b.top).toFixed(2)}`).sort().join(" ");
     eq(rel(tr), rel(tl)); eq(rel(br), rel(at({ corner: "topLeft", boxX: 12, boxY: 20 })));
     // the top-left box carries no origin, and the default corner is the top right
-    const items = new Run(box, { props: { corner: "topLeft" } }).compute(BARS.slice(0, 301))[300].graphics.items;
+    const items = new Run(box, { props: { updates: "live", corner: "topLeft" } }).compute(BARS.slice(0, 301))[300].graphics.items;
     if (items.some((it) => it.origin)) throw new Error("the top-left box carries an origin");
     const dflt = at({});
     near(dflt.right, tr.right); near(dflt.top, tr.top);
@@ -349,7 +354,7 @@ console.log("\nthe EMA + MACD databox against Tradovate's own EMA and MACD");
     const WIDE = (p) => p.text.length * p.size * (p.weight === "bold" ? 0.58 : 0.52) * 1.15;
     let lines = 0;
     for (const corner of ["topLeft", "topRight", "bottomLeft", "bottomRight"]) for (const k of [300, 2500, 5000]) for (const showBars of [true, false]) for (const vwapSlope of ["off", "mark", "adaptive"]) {
-      const r = new Run(box, { props: { corner, showBars, vwapSlope } }).compute(BARS.slice(0, k + 1));
+      const r = new Run(box, { props: { updates: "live", corner, showBars, vwapSlope } }).compute(BARS.slice(0, k + 1));
       const out = graphicsPrims(r.map((o) => ({ graphics: o.graphics })), A, k - 99, k);
       const b0 = out.find((q) => q.key === "dbBox"), xs = b0.pts.map((q) => q.x), ys = b0.pts.map((q) => q.y);
       const L = Math.min(...xs), R = Math.max(...xs), T = Math.min(...ys), B = Math.max(...ys);
@@ -426,7 +431,7 @@ console.log("\nthe EMA + MACD databox against Tradovate's own EMA and MACD");
       const p = { ...Object.fromEntries(st.params.map((d) => [d.key, d.default])), emaRule: rule };
       const lanes = st.compute(T, p).lanes, warm = st.warmup(p);
       // the indicator's own state on every bar
-      const run = new Run(box, { props: { emaWarning: rule } }), map = run.calc.map.bind(run.calc), mine = [];
+      const run = new Run(box, { props: { updates: "live", emaWarning: rule } }), map = run.calc.map.bind(run.calc), mine = [];
       const code = (r, ready) => (!ready || !r || r.side === 0 ? 0 : r.side === 1 ? (r.warn ? 2 : 1) : r.warn ? 4 : 3);
       run.calc.map = (d, i) => { const out = map(d, i), S = run.calc.st[i]; mine[i] = [code(S.ema, S.emaReady), code(S.macd, S.macdReady)]; return out; };
       run.compute(BARS);
@@ -459,7 +464,7 @@ console.log("\nthe EMA + MACD databox against Tradovate's own EMA and MACD");
     for (let k = 60; k < BARS.length; k += 13) {
       const off = boxAt(k, { vwapSlope: "off" }), mark = boxAt(k, { vwapSlope: "mark" }), hide = boxAt(k, { vwapSlope: "hide" });
       eq(boxAt(k, {}).dbState0.text, off.dbState0.text, `the tests' helper reads off at ${k}:`);
-      const dflt = Object.fromEntries(new Run(box, { props: {} }).compute(BARS.slice(0, k + 1))[k].graphics.items.map((it) => [it.key, it]));
+      const dflt = Object.fromEntries(new Run(box, { props: { updates: "live" } }).compute(BARS.slice(0, k + 1))[k].graphics.items.map((it) => [it.key, it]));
       for (const key of ["dbState0", "dbState1"]) {
         eq(dflt[key].text, off[key].text, `the default (adaptive) reads as off in the first 60 sessions (${key} at ${k}):`);
         const c = call(off[key].text), s = slope(k);
@@ -481,7 +486,7 @@ console.log("\nthe EMA + MACD databox against Tradovate's own EMA and MACD");
       for (const key of ["dbState0", "dbState1"]) eq(ad[key].text, off[key].text, `nothing marked in the first sessions (${key} at ${k}):`);
     }
     const LONG = market(70 * 1380 + 600), st = [];
-    const run = new Run(box, { props: { vwapSlope: "adaptive" } }), map = run.calc.map.bind(run.calc);
+    const run = new Run(box, { props: { updates: "live", vwapSlope: "adaptive" } }), map = run.calc.map.bind(run.calc);
     run.calc.map = (d, i) => { const out = map(d, i), S = run.calc.st[i]; st[i] = S.ad ? { day: S.ad.curDay, mode: S.ad.mode, slope: S.slope, e: S.ema.warn, m: S.macd ? S.macd.warn : 0 } : null; return out; };
     run.compute(LONG);
     const days = [], modeOf = new Map();
@@ -493,7 +498,7 @@ console.log("\nthe EMA + MACD databox against Tradovate's own EMA and MACD");
     for (let k = st.length - 1; k > st.length - 1200 && weak + plain < 60; k -= 7) {
       const z = st[k];
       if (!z || !z.slope || !modeOf.get(z.day)) continue;
-      const ad = new Run(box, { props: { vwapSlope: "adaptive" } }).compute(LONG.slice(0, k + 1))[k].graphics.items, txt = (key) => ad.find((it) => it.key === key).text;
+      const ad = new Run(box, { props: { updates: "live", vwapSlope: "adaptive" } }).compute(LONG.slice(0, k + 1))[k].graphics.items, txt = (key) => ad.find((it) => it.key === key).text;
       for (const [key, w] of [["dbState0", z.e], ["dbState1", z.m]]) {
         if (!w) continue;
         const isWeak = w === -modeOf.get(z.day) * z.slope;
@@ -524,16 +529,17 @@ console.log("\nthe EMA + MACD databox against Tradovate's own EMA and MACD");
   t("a chart saved before the fast row and VWAP-slope settings existed reads them as the defaults, not undefined", () => {
     const old = { fastEmaFast: undefined, fastEmaSlow: undefined, fastRow: undefined, vwapSlope: undefined };
     for (const k of [40, 700, 2900]) {
-      const a = Object.fromEntries(new Run(box, { props: old }).compute(BARS.slice(0, k + 1))[k].graphics.items.map((it) => [it.key, it]));
-      const b = Object.fromEntries(new Run(box, { props: {} }).compute(BARS.slice(0, k + 1))[k].graphics.items.map((it) => [it.key, it]));
+      const a = Object.fromEntries(new Run(box, { props: { updates: "live", ...old } }).compute(BARS.slice(0, k + 1))[k].graphics.items.map((it) => [it.key, it]));
+      const b = Object.fromEntries(new Run(box, { props: { updates: "live" } }).compute(BARS.slice(0, k + 1))[k].graphics.items.map((it) => [it.key, it]));
       eq(a.dbLabel2.text, "Fast EMA 3/13", `label at ${k}:`);
       for (const key of ["dbState0", "dbState1", "dbState2", "dbBars0", "dbBars1"]) eq(a[key].text, b[key].text, `${key} at ${k}:`);
     }
-    if (/Warming up/.test(Object.fromEntries(new Run(box, { props: old }).compute(BARS.slice(0, 2901))[2900].graphics.items.map((it) => [it.key, it])).dbState2.text)) throw new Error("the fast row never warms up");
+    if (/Warming up/.test(Object.fromEntries(new Run(box, { props: { updates: "live", ...old } }).compute(BARS.slice(0, 2901))[2900].graphics.items.map((it) => [it.key, it])).dbState2.text)) throw new Error("the fast row never warms up");
   });
   t("the fast row: auto shows it on 1-minute bars only, on / off force it, and the box shrinks without it", () => {
     const five = BARS.map((b, i) => ({ ...b, ts: BARS[0].ts + i * 300000 }));
-    const at = (bars, props, k = 500) => Object.fromEntries(new Run(box, { props: { vwapSlope: "off", ...props } }).compute(bars.slice(0, k + 1))[k].graphics.items.map((it) => [it.key, it]));
+    // the Learned row off: a model the person has fitted adds that row on 1-minute bars, which this test does not measure
+    const at = (bars, props, k = 500) => Object.fromEntries(new Run(box, { props: { updates: "live", vwapSlope: "off", learnedRow: "off", ...props } }).compute(bars.slice(0, k + 1))[k].graphics.items.map((it) => [it.key, it]));
     const h = (b) => { const ys = b.dbBox.primitives[0].points.map((q) => q.y.value); return Math.max(...ys) - Math.min(...ys); };
     eq(at(BARS, {}).dbLabel2.text, "Fast EMA 3/13");
     eq(at(five, {}).dbLabel2.text, "", "auto on 5-minute bars:"); eq(at(five, {}).dbState2.text, "");
