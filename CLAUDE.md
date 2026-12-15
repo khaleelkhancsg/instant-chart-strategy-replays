@@ -387,7 +387,8 @@ Nothing external is involved: no API, and no page outside the chart.
   eval, `best25k` = the 60% loop's 25K setting, `bot1250` = donchian_1250 plus the VWAP skip at 7.3 1m ATRs). `npm run
   verify:1m` (tradovate/verify_1m.mjs) holds every 2026 trade to the engine's (241, 365, 195, and 130 with the skip, to
   the cent), its display-only tags (round 100 cleared / into, developing RTH value side, a pin against the signal in the 5
-  bars before) to the lab's own readings on all 1,298 2026 signals, 1- against 2-minute bars, and half-built bars in both update modes. Two
+  bars before; signed + / - with a net) to the lab's own readings on all 1,298 2026 signals, its 5-session HVN lines to
+  compositeLevels on all 216 2026 sessions, 1- against 2-minute bars, and half-built bars in both update modes. Two
   things the engine does that an indicator must copy: a session that closes early is flattened at its last bar, and a
   stop whose loss passes the exact day limit once commission is counted is booked at the limit.
 

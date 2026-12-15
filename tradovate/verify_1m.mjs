@@ -18,6 +18,7 @@
 //   8. the $1,250 bot (skip off) on 2-minute bars = on 1-minute bars; half-built bars with the skip on
 //   9. the display tags on every 2026 signal = the lab's own readings: the side of the developing RTH value area
 //      (src/levels.mjs developingProfile), a pin bar against the signal in the 5 two-minute bars before, the round 100s
+//  10. the HVN lines: each 2026 session's nodes = the lab's compositeLevels (5 sessions, 4 nodes) at its first bar
 // Trades are matched by the 2-minute bar they entered and left on, side, size and dollars (to the cent).
 
 import fs from "node:fs";
@@ -30,7 +31,7 @@ import { loadIndicator as loadWith } from "./mock/runtime.mjs";
 import { loadTools } from "./mock/library.mjs";
 import * as L from "../mcp/lab.mjs";
 import { atr } from "../src/indicators.mjs";
-import { developingProfile } from "../src/levels.mjs";
+import { developingProfile, compositeLevels } from "../src/levels.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, "..");
 const SRC = path.join(ROOT, "..", "TradingCustomIndicators", "tradovate", "mnqDonchian1m.js");
@@ -144,11 +145,25 @@ compare("$1,250 bot, VWAP skip off, 1-minute bars = donchian_1250 ($1,250 eval),
     if (Number.isFinite(vp.vah[i])) { vN++; const above = B.c > vp.vah[i], below = B.c < vp.val[i], side = !above && !below ? 1 : (d > 0 ? above : below) ? 0 : 2; if (side === B.valueSide) vOk++; else if (!first) first = { ms: B.ms, lab: side, indicator: B.valueSide, vah: vp.vah[i], val: vp.val[i], c: B.c }; }
     let ref = false; for (let j = k - 5; j < k; j++) if (j >= 0 && pin(j) === -d) ref = true; if (ref === B.refused) pOk++;
     const behind = d > 0 ? Math.floor(B.c / 100) * 100 : Math.ceil(B.c / 100) * 100, back = d * (B.c - behind), want = back > 0 && back <= 0.5 * B.atr;
-    if (want === B.tags.some((t) => t.startsWith("cleared"))) rOk++;
+    if (want === B.tags.some((t) => t.t.startsWith("cleared") && t.s === 1)) rOk++;
   }
   check("tags: inside / outside the developing RTH value area = the lab's developingProfile, every 2026 signal in RTH", vOk === vN && vN > 100, `${vOk} of ${vN}` + (first ? `; first difference ${JSON.stringify(first)}` : ""));
   check("tags: 'broke a refusal' = a pin bar against it in the 5 two-minute bars before", pOk === sigs.length, `${pOk} of ${sigs.length}; ${sigs.filter((B) => B.refused).length} tagged`);
-  check("tags: 'cleared' a round 100 within 0.5 ATR behind", rOk === sigs.length, `${rOk} of ${sigs.length}; ${sigs.filter((B) => B.tags.some((t) => t.startsWith("cleared"))).length} tagged`);
+  // 10. HVNs, session by session
+  {
+    const c2 = new MOD.calculator(); c2.props = { ...defaults, preset: "bot1250", __research: true }; c2.init();
+    const lab = compositeLevels(B1, { sessions: 5, nodes: 4 });
+    let same = 0, nS = 0, firstH = null, lastSk = null;
+    for (let i = 0; i < B1.count; i++) {
+      c2.map(mkD(B1, i, false, false), i);
+      if (c2.cp.sk === lastSk) continue; lastSk = c2.cp.sk;
+      if (B1.ts[i] < FROM) continue;
+      const mine = c2.cp.hvn ? c2.cp.hvn.prices : [], theirs = lab.hvn.map((h) => h[i]).filter(Number.isFinite).sort((a, b) => a - b);
+      nS++; if (JSON.stringify(mine.map((p) => p.toFixed(2))) === JSON.stringify(theirs.map((p) => p.toFixed(2)))) same++; else if (!firstH) firstH = { at: new Date(B1.ts[i]).toISOString(), mine, theirs };
+    }
+    check("HVN lines: every 2026 session's 4 nodes = the lab's compositeLevels (5 sessions)", same === nS && nS > 150, `${same} of ${nS} sessions` + (firstH ? `; first difference ${JSON.stringify(firstH)}` : ""));
+  }
+  check("tags: 'cleared' a round 100 within 0.5 ATR behind", rOk === sigs.length, `${rOk} of ${sigs.length}; ${sigs.filter((B) => B.tags.some((t) => t.t.startsWith("cleared") && t.s === 1)).length} tagged`);
 }
 
 console.log(`\n${results.filter(Boolean).length} of ${results.length} checks pass`);
