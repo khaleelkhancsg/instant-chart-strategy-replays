@@ -59,7 +59,9 @@ function legibility(mod, run, rows, td, width = 1300) {
   [lo, hi] = fieldRange(run.rows, fieldsOf(mod), a, b, lo, hi);
   const barW = width / (b - a + 8);
   const A = paneAxes({ left: 0, right: width, top: 0, bottom: 640, first: a - 4, barW, lo: lo - (hi - lo) * 0.06, hi: hi + (hi - lo) * 0.06 });
-  const prims = graphicsPrims(run.rows, A, a, b), clash = overlaps(prims);
+  // only what lands on this day's screen: a global item from another day is drawn too, off to the side, and is not read here
+  const onScreen = (p) => p.t !== "text" || (p.x >= -50 && p.x <= width + 50 && p.y >= -20 && p.y <= 660);
+  const prims = graphicsPrims(run.rows, A, a, b).filter(onScreen), clash = overlaps(prims);
   return { barW: Math.round(barW * 10) / 10, labels: prims.filter((p) => p.t === "text").length, overlapping: clash.length,
            examples: clash.slice(0, 4).map(([x, y]) => [x.text, y.text]) };
 }
