@@ -131,9 +131,14 @@ function checkShape(s) {
   }
 }
 
+// The furthest bar an x reaches (its du parts), or -Infinity.
+const maxDu = (b) => (b && typeof b === "object" ? ("unit" in b ? (b.unit === "du" ? b.value : -Infinity) : Math.max(maxDu(b.a), maxDu(b.b))) : -Infinity);
 // One graphics item against typescript/graphics/*.d.ts.
 function checkItem(it, bar, problems) {
   const bad = (text) => problems.add("error", "graphics", `${(it && it.tag) || "item"} ${text}`, bar);
+  // 2026-12-16: labels drawn at a bar that had not happened yet left mnqDonchian1m showing nothing at all on the platform
+  const xs = it && it.tag === "Text" && it.point ? [it.point.x] : it && it.tag === "LineSegments" && Array.isArray(it.lines) ? it.lines.flatMap((l) => [l && l.a && l.a.x, l && l.b && l.b.x]) : [];
+  if (xs.some((x) => maxDu(x) > bar + 1e-9)) problems.add("warn", "graphics", `${it.tag} points at a bar after the one being mapped: such items left an indicator drawing nothing on Tradovate`, bar);
   if (!it || typeof it !== "object") return bad("is not an object");
   if (typeof it.key !== "string" || !it.key) bad("has no key");
   const o = it.origin;
