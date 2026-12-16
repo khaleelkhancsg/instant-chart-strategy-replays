@@ -18,6 +18,9 @@
 //   8. the $1,250 bot (skip off) on 2-minute bars = on 1-minute bars; half-built bars with the skip on
 //   9. the display tags on every 2026 signal = the lab's own readings: the side of the developing RTH value area
 //      (src/levels.mjs developingProfile), a pin bar against the signal in the 5 two-minute bars before, the round 100s
+//  12. a 30-second chart: each 1-minute bar split into two 30-second bars that keep its open, high, low, close and volume
+//      gives the 1-minute chart's trades exactly (the 2-minute bars and the 1-minute bars the VWAP skip reads rebuild the
+//      same), with half-built bars changing nothing
 //  11. dayStops "show" (the indicator's default): each day's trades up to the bot's day stop are the bot's own, it goes on
 //      trading after the bot's stops, and never opens a trade after the platform's daily loss limit that day
 //  10. the HVN lines: each 2026 session's nodes = the lab's compositeLevels (5 sessions, 4 nodes) at its first bar
@@ -180,6 +183,25 @@ compare("$1,250 bot, VWAP skip off, 1-minute bars = donchian_1250 ($1,250 eval),
     check(`${name}, dayStops "show": each day's trades begin with the bot's, it trades on after the bot's stops, never past the daily loss limit`, prefixOk === days && more > 0 && pastLimit === 0,
       `${prefixOk} of ${days} days begin with the bot's trades; ${more} days trade on; ${show.length - bot.length} more trades; ${pastLimit} opened past the limit`);
   }
+}
+
+// 12. 30-second charts
+{
+  const split = (T) => {
+    const n = T.count * 2, o = new Float64Array(n), hh = new Float64Array(n), ll = new Float64Array(n), cc = new Float64Array(n), vv = new Float64Array(n), ts = new Float64Array(n);
+    for (let i = 0; i < T.count; i++) {
+      const m = Math.round(((T.open[i] + T.close[i]) / 2) * 4) / 4, j = 2 * i, v1 = Math.floor(T.volume[i] / 2);
+      ts[j] = T.ts[i]; o[j] = T.open[i]; cc[j] = m; hh[j] = T.high[i]; ll[j] = Math.min(T.open[i], m); vv[j] = v1;
+      ts[j + 1] = T.ts[i] + 30000; o[j + 1] = m; cc[j + 1] = T.close[i]; hh[j + 1] = Math.max(m, T.close[i]); ll[j + 1] = T.low[i]; vv[j + 1] = T.volume[i] - v1;
+    }
+    return { ts, open: o, high: hh, low: ll, close: cc, volume: vv, count: n };
+  };
+  const S30 = split(B1);
+  sameTrades("30-second chart: the $1,250 bot (VWAP skip on) trades as on the 1-minute chart", runInd(S30, { preset: "bot1250" }), runInd(B1, { preset: "bot1250" }));
+  sameTrades("30-second chart: 50K shipped trades as on the 1-minute chart", runInd(S30, { preset: "shipped50k" }), ind50);
+  const s30 = split(S1), p0 = runInd(s30, { preset: "bot1250" });
+  sameTrades(`30-second chart: half-built bars re-mapped before each final call, "close" updates`, runInd(s30, { preset: "bot1250" }, { forming: true }), p0);
+  sameTrades(`30-second chart: the same, "live" updates`, runInd(s30, { preset: "bot1250", updates: "live" }, { forming: true }), p0);
 }
 
 console.log(`\n${results.filter(Boolean).length} of ${results.length} checks pass`);
