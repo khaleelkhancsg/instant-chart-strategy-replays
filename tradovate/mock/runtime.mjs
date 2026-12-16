@@ -153,10 +153,10 @@ function checkItem(it, bar, problems) {
     case "Text":
       if (!pointOk(it.point)) bad("has a bad point: " + JSON.stringify(it.point));
       if (typeof it.text !== "string") bad("has no text string");
-      // 2026-12-16: mnqDonchian1m's labels with op() on both x and y drew no text at all on the platform (every label that
-      // has drawn there offsets one axis only); the definitions allow it, so this is a warning, not an error
+      // 2026-12-16: suspected when mnqDonchian1m drew no text on the platform; NOT confirmed (other indicators do it on their
+      // last-bar global labels), so a note
       if (it.point && it.point.x && typeof it.point.x === "object" && "op" in it.point.x && it.point.y && typeof it.point.y === "object" && "op" in it.point.y)
-        problems.add("warn", "graphics", "Text point offsets both x and y with op(): such labels drew nothing on Tradovate; offset one axis only", bar);
+        problems.add("note", "graphics", "Text point offsets both x and y with op(): suspected (not confirmed) when mnqDonchian1m drew no text; cammyValueLevels and evidenceSRLevels do it on last-bar global labels", bar);
       if (!it.style || !Number.isFinite(it.style.fontSize)) bad("has no style.fontSize: such labels have not drawn on the platform");
       if (it.style && typeof it.style.fill === "string" && /^[0-9a-f]{3,8}$/i.test(it.style.fill)) bad(`fill "${it.style.fill}" needs a leading #`);
       if (!TEXT_ALIGN.has(it.textAlignment)) bad(`has an unknown textAlignment "${it.textAlignment}"`);
@@ -189,7 +189,7 @@ function checkItem(it, bar, problems) {
   }
 }
 
-export function checkOutput(out, bar, mod, problems) {
+export function checkOutput(out, bar, mod, problems, last = true) {
   const declared = mod.plots ? new Set(Object.keys(mod.plots)) : null;
   for (const k of Object.keys(out)) {
     if (RESERVED.has(k)) continue;
@@ -203,6 +203,9 @@ export function checkOutput(out, bar, mod, problems) {
   const g = out.graphics;
   if (g && g.items) {
     const keys = new Set();
+    // 2026-12-16: mnqDonchian1m with global items on historical bars drew no labels at all on the platform; the indicators
+    // that work there (cammyValueLevels, evidenceSRLevels, emaMacdDatabox) emit global items on the last bar only
+    if (!last && g.items.some((it) => it && it.global)) problems.add("warn", "graphics", "global items on a bar that is not the last: such items drew nothing on Tradovate; emit global items on the last bar only", bar);
     for (const it of g.items) {
       checkItem(it, bar, problems);
       if (it && keys.has(it.key)) problems.add("warn", "graphics", `two items on one bar share the key "${it.key}": one may replace the other`, bar);
@@ -265,7 +268,7 @@ export class Run {
       this.problems.add("error", "map", `map() returned a ${typeof out}`, i);
       out = {};
     }
-    if (this.check) checkOutput(out, i, this.mod, this.problems);
+    if (this.check) checkOutput(out, i, this.mod, this.problems, typeof e.isLast === "function" ? e.isLast() : true);
     if (this.calc.filter) {
       let keep = true;
       // filter(d, i): Tradovate's EMA, Bollinger Bands and others read the bar's index
