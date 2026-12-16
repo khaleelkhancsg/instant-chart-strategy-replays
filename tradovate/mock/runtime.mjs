@@ -148,6 +148,10 @@ function checkItem(it, bar, problems) {
     case "Text":
       if (!pointOk(it.point)) bad("has a bad point: " + JSON.stringify(it.point));
       if (typeof it.text !== "string") bad("has no text string");
+      // 2026-12-16: mnqDonchian1m's labels with op() on both x and y drew no text at all on the platform (every label that
+      // has drawn there offsets one axis only); the definitions allow it, so this is a warning, not an error
+      if (it.point && it.point.x && typeof it.point.x === "object" && "op" in it.point.x && it.point.y && typeof it.point.y === "object" && "op" in it.point.y)
+        problems.add("warn", "graphics", "Text point offsets both x and y with op(): such labels drew nothing on Tradovate; offset one axis only", bar);
       if (!it.style || !Number.isFinite(it.style.fontSize)) bad("has no style.fontSize: such labels have not drawn on the platform");
       if (it.style && typeof it.style.fill === "string" && /^[0-9a-f]{3,8}$/i.test(it.style.fill)) bad(`fill "${it.style.fill}" needs a leading #`);
       if (!TEXT_ALIGN.has(it.textAlignment)) bad(`has an unknown textAlignment "${it.textAlignment}"`);
