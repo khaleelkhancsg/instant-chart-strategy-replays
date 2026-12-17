@@ -61,7 +61,9 @@ function legibility(mod, run, rows, td, width = 1300) {
   const A = paneAxes({ left: 0, right: width, top: 0, bottom: 640, first: a - 4, barW, lo: lo - (hi - lo) * 0.06, hi: hi + (hi - lo) * 0.06 });
   // only what lands on this day's screen: a global item from another day is drawn too, off to the side, and is not read here
   const onScreen = (p) => p.t !== "text" || (p.x >= -50 && p.x <= width + 50 && p.y >= -20 && p.y <= 660);
-  const prims = graphicsPrims(run.rows, A, a, b).filter(onScreen), clash = overlaps(prims);
+  // the same text at the same place draws as one label (an indicator may send a global copy of a bar's own label)
+  const seen = new Set(), same = (p) => { if (p.t !== "text") return true; const k = p.text + "|" + Math.round(p.x) + "|" + Math.round(p.y); if (seen.has(k)) return false; seen.add(k); return true; };
+  const prims = graphicsPrims(run.rows, A, a, b).filter(onScreen).filter(same), clash = overlaps(prims);
   return { barW: Math.round(barW * 10) / 10, labels: prims.filter((p) => p.t === "text").length, overlapping: clash.length,
            examples: clash.slice(0, 4).map(([x, y]) => [x.text, y.text]) };
 }
